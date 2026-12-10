@@ -1,0 +1,276 @@
+{
+  "title": "JAVA基础学习",
+  "date": "2025-07-16T21:07:15+08:00",
+  "lastmod": "2025-07-16T21:07:15+08:00",
+  "draft": false,
+  "url": "/2025/07/16/java基础学习/",
+  "wordpress_id": 555,
+  "wordpress_source": "https://sun1028.top/2025/07/16/java%e5%9f%ba%e7%a1%80%e5%ad%a6%e4%b9%a0/",
+  "description": "java基础语法 一个java程序可以认为是一系列对象的集合，而对这些对象通过调用彼此的方法来协同工作 对象： […]",
+  "categories": [
+    "JAVA"
+  ],
+  "tags": []
+}
+
+<h1 class="wp-block-heading">java基础语法</h1>
+<p class="wp-block-paragraph">一个java程序可以认为是一系列对象的集合，而对这些对象通过调用彼此的方法来协同工作</p>
+<p class="wp-block-paragraph">对象：对象是类的一个实例，有状态和行为，比如，一条狗是一个对象，他的状态：颜色。名字，品种等，行为有：摇尾巴，叫等</p>
+<p class="wp-block-paragraph">类：类是一个模版，他描述一类对象的行为和状态</p>
+<p class="wp-block-paragraph">方法：方法就是行为，一个类可以有很多方法，逻辑运算，数据修改以及所有动作都是在方法中完成的</p>
+<p class="wp-block-paragraph">实例变量：每一个对象都有独特的实例变量，对象的状态由这个实例变量的值决定</p>
+<h1 class="wp-block-heading">HelloWord</h1>
+<pre class="wp-block-preformatted">public class HelloWorld {<br/>    /* 第一个Java程序<br/>     * 它将输出字符串 Hello World<br/>     */<br/>    public static void main(String[] args) {<br/>        System.out.println("Hello World"); // 输出 Hello World<br/>    }<br/>}</pre>
+<figure class="wp-block-image size-full"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/wp-content/uploads/2025/07/image-20250611205110111.png"><img alt="" class="wp-image-556" data-original="/wp-content/uploads/2025/07/image-20250611205110111.png" decoding="async" height="326" loading="lazy" sizes="auto, (max-width: 853px) 100vw, 853px" src="/wp-content/uploads/2025/07/image-20250611205110111.png" width="853"/></div></figure>
+<h1 class="wp-block-heading">基本语法</h1>
+<p class="wp-block-paragraph">大小写敏感</p>
+<p class="wp-block-paragraph">类名：对于所有类来说，类名的首字母应该大写，如果类名由若干个单词组成，那么每个单词的首字母应该大写</p>
+<p class="wp-block-paragraph">方法名：所有的方法名都应该以小写字母开头，如果方法名含有若干个单词，则后面的每个单词首字母大写</p>
+<p class="wp-block-paragraph">源文件名：源文件名必须和类名相同，当保存文件的时候，应该使用类名作为文件名保存，文件名后缀为<code>.java</code></p>
+<p class="wp-block-paragraph">主方法入口：所有的java程序由`public static void main(String[] args)方法开始执行</p>
+<h1 class="wp-block-heading">java标识符</h1>
+<p class="wp-block-paragraph">java所有的组成部分都需要名字，类名，变量名以及方法名都被称为标识符</p>
+<p class="wp-block-paragraph">关于标识符：</p>
+<p class="wp-block-paragraph">所有标识符都应该以字母，<code>$</code>或者<code>_</code>开始</p>
+<p class="wp-block-paragraph">首字符之后可以是字母，<code>$</code>，<code>_</code>或数字的任意字符组合</p>
+<p class="wp-block-paragraph">关键字不能用作标识符</p>
+<p class="wp-block-paragraph">标识符大小写敏感</p>
+<h1 class="wp-block-heading">java修饰符</h1>
+<p class="wp-block-paragraph">java可以使用修饰符来修饰类中方法和属性，主要有两类修饰符：</p>
+<p class="wp-block-paragraph">访问控制修饰符：default，public，protected，private</p>
+<p class="wp-block-paragraph">非访问控制修饰符：final，abstract，static，synchronized</p>
+<h1 class="wp-block-heading">java变量</h1>
+<p class="wp-block-paragraph">局部变量</p>
+<p class="wp-block-paragraph">类变量（静态变量）</p>
+<p class="wp-block-paragraph">成员变量（非静态变量）</p>
+<h1 class="wp-block-heading">java数组</h1>
+<p class="wp-block-paragraph">数组是储存在堆上的对象，可以保存多个同类型变量</p>
+<h1 class="wp-block-heading">java枚举</h1>
+<pre class="wp-block-preformatted">class FreshJuice {<br/>   enum FreshJuiceSize{ SMALL, MEDIUM , LARGE }<br/>   FreshJuiceSize size;<br/>}<br/> <br/>public class FreshJuiceTest {<br/>   public static void main(String[] args){<br/>      FreshJuice juice = new FreshJuice();<br/>      juice.size = FreshJuice.FreshJuiceSize.MEDIUM  ;<br/>   }<br/>}</pre>
+<p class="wp-block-paragraph">枚举可以单独声明或者声明在类里面。方法、变量、构造函数也可以在枚举中定义</p>
+<h1 class="wp-block-heading">java关键字</h1>
+<p class="wp-block-paragraph">下面列出了 Java 关键字。这些保留字不能用于常量、变量、和任何标识符的名称</p>
+<p class="wp-block-paragraph">基本类型</p>
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>关键字</th><th>含义</th></tr></thead><tbody><tr><td><code>boolean</code></td><td>布尔型</td></tr><tr><td><code>byte</code></td><td>字节型</td></tr><tr><td><code>char</code></td><td>字符型</td></tr><tr><td><code>double</code></td><td>双精度浮点</td></tr><tr><td><code>float</code></td><td>单精度浮点</td></tr><tr><td><code>int</code></td><td>整型</td></tr><tr><td><code>long</code></td><td>长整型</td></tr><tr><td><code>short</code></td><td>短整型</td></tr></tbody></table></figure>
+<p class="wp-block-paragraph">变量引用</p>
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>关键字</th><th>含义</th></tr></thead><tbody><tr><td><code>super</code></td><td>父类、超类</td></tr><tr><td><code>this</code></td><td>本类</td></tr><tr><td><code>void</code></td><td>无返回值</td></tr></tbody></table></figure>
+<p class="wp-block-paragraph">保留关键字</p>
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>关键字</th><th>含义</th></tr></thead><tbody><tr><td><code>goto</code></td><td>是关键字，但不能使用</td></tr><tr><td><code>const</code></td><td>是关键字，但不能使用</td></tr></tbody></table></figure>
+<p class="wp-block-paragraph">类与对象相关</p>
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>关键字</th><th>中文含义</th></tr></thead><tbody><tr><td><code>class</code></td><td>类</td></tr><tr><td><code>interface</code></td><td>接口</td></tr><tr><td><code>extends</code></td><td>继承（类）</td></tr><tr><td><code>implements</code></td><td>实现（接口）</td></tr><tr><td><code>new</code></td><td>创建新对象</td></tr><tr><td><code>package</code></td><td>包</td></tr><tr><td><code>import</code></td><td>导入</td></tr><tr><td><code>this</code></td><td>当前对象</td></tr><tr><td><code>super</code></td><td>父类</td></tr><tr><td>abstract</td><td>抽象</td></tr></tbody></table></figure>
+<p class="wp-block-paragraph">控制流程</p>
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>关键字</th><th>中文含义</th></tr></thead><tbody><tr><td><code>if</code></td><td>如果</td></tr><tr><td><code>else</code></td><td>否则</td></tr><tr><td><code>switch</code></td><td>多分支选择</td></tr><tr><td><code>case</code></td><td>分支条件</td></tr><tr><td><code>default</code></td><td>默认</td></tr><tr><td><code>while</code></td><td>当……时循环</td></tr><tr><td><code>do</code></td><td>先执行后判断</td></tr><tr><td><code>for</code></td><td>循环</td></tr><tr><td><code>break</code></td><td>跳出循环</td></tr><tr><td><code>continue</code></td><td>继续下一次循环</td></tr><tr><td><code>return</code></td><td>返回</td></tr></tbody></table></figure>
+<p class="wp-block-paragraph">异常与断言</p>
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>关键字</th><th>中文含义</th></tr></thead><tbody><tr><td><code>try</code></td><td>尝试执行</td></tr><tr><td><code>catch</code></td><td>捕获异常</td></tr><tr><td><code>finally</code></td><td>最终执行</td></tr><tr><td><code>throw</code></td><td>抛出异常</td></tr><tr><td><code>throws</code></td><td>声明抛出异常</td></tr><tr><td><code>assert</code></td><td>断言</td></tr></tbody></table></figure>
+<p class="wp-block-paragraph">其他关键字</p>
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>关键字</th><th>中文含义</th></tr></thead><tbody><tr><td><code>static</code></td><td>静态的</td></tr><tr><td><code>final</code></td><td>最终的/不可修改的</td></tr><tr><td><code>abstract</code></td><td>抽象的</td></tr><tr><td><code>synchronized</code></td><td>同步的</td></tr><tr><td><code>native</code></td><td>本地方法（C/C++）</td></tr><tr><td><code>transient</code></td><td>瞬时的（不序列化）</td></tr><tr><td><code>volatile</code></td><td>易变的（线程共享）</td></tr><tr><td><code>strictfp</code></td><td>精确浮点</td></tr><tr><td><code>instanceof</code></td><td>实例判断</td></tr></tbody></table></figure>
+<h1 class="wp-block-heading">java注释</h1>
+<p class="wp-block-paragraph">单行注释：//</p>
+<p class="wp-block-paragraph">多行注释：以<code>/*</code>开始，以<code>*/</code>结束</p>
+<p class="wp-block-paragraph">文档注释：文档注释以 <strong>/**</strong> 开始，以 *<strong>/</strong> 结束，通常出现在类、方法、字段等的声明前面，用于生成代码文档，这种注释可以被工具提取并生成 API 文档</p>
+<pre class="wp-block-preformatted">public class HelloWorld {<br/>   /* 这是第一个Java程序<br/>    * 它将输出 Hello World<br/>    * 这是一个多行注释的示例<br/>    */<br/>    public static void main(String[] args){<br/>       // 这是单行注释的示例<br/>       /* 这个也是单行注释的示例 */<br/>       System.out.println("Hello World"); <br/>    }<br/>}</pre>
+<h1 class="wp-block-heading">继承</h1>
+<p class="wp-block-paragraph">在java中，一个类可以由其他类派生，如果你创建一个类，而且已经存在一个类具有你所需要的属性和方法，那么你可以将创新的类继承该类</p>
+<p class="wp-block-paragraph">利用继承的方法，可以重用已经存在类的方法和属性，而且不用重写代码，被继承的类成为超类，派生类称为子类</p>
+<h1 class="wp-block-heading">接口</h1>
+<p class="wp-block-paragraph">在java中，接口可理解为对象间相互通信的协议，接口在继承中扮演很重要的角色</p>
+<p class="wp-block-paragraph">接口只定义派生要用到的方法，但是方法的具体实现完全取决于派生类</p>
+<h1 class="wp-block-heading">源文件与编译型运行的区别</h1>
+<figure class="wp-block-image size-full"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/wp-content/uploads/2025/07/image-20250611212713992.png"><img alt="" class="wp-image-557" data-original="/wp-content/uploads/2025/07/image-20250611212713992.png" decoding="async" height="399" loading="lazy" sizes="auto, (max-width: 903px) 100vw, 903px" src="/wp-content/uploads/2025/07/image-20250611212713992.png" width="903"/></div></figure>
+<h1 class="wp-block-heading">java类与对象</h1>
+<p class="wp-block-paragraph">作为一个面向对象的编程语言</p>
+<h2 class="wp-block-heading">类：</h2>
+<p class="wp-block-paragraph">定义对象的蓝图，包括属性和方法</p>
+<p class="wp-block-paragraph"><code>public class Sun {...}</code></p>
+<h2 class="wp-block-heading">对象：</h2>
+<p class="wp-block-paragraph">类的实例，具有状态和行为</p>
+<p class="wp-block-paragraph"><code>Sun Sunsun = new Sun</code></p>
+<h2 class="wp-block-heading">继承：</h2>
+<p class="wp-block-paragraph">一个类可以继承另一个类的属性和方法</p>
+<p class="wp-block-paragraph"><code>public class Sun extends Empty {...}</code></p>
+<h2 class="wp-block-heading">封装：</h2>
+<p class="wp-block-paragraph">将对象的状态（字段）私有化，通过公共方法访问</p>
+<p class="wp-block-paragraph"><code>private String name;</code></p>
+<p class="wp-block-paragraph"><code>public String getName() { return name ; }</code></p>
+<h2 class="wp-block-heading">多态：</h2>
+<p class="wp-block-paragraph">对象可以表现为多种形态，主要通过方法重载和方法重写实现</p>
+<ul class="wp-block-list">
+<li>方法重载：<code>public int add(int a, int b) { ... }</code> 和 <code>public double add(double a, double b) { ... }</code></li>
+<li>方法重写：</li>
+</ul>
+<pre class="wp-block-preformatted">class Animal {<br/>    public void makeSound() {}<br/>}<br/>​<br/>class Cat extends Animal {<br/>    @Override<br/>    public void makeSound() {<br/>        System.out.println("Meow");<br/>    }<br/>}</pre>
+<h2 class="wp-block-heading">抽象：</h2>
+<p class="wp-block-paragraph">使用抽象类和接口来定义必须实现的方法，不提供具体实现</p>
+<ul class="wp-block-list">
+<li>抽象类：<code>public abstract class Shape { abstract void draw(); }</code></li>
+<li>接口：<code>public interface Animal { void eat(); }</code></li>
+</ul>
+<p class="wp-block-paragraph">抽象大概就是指只关心做什么，而不关心怎么做</p>
+<p class="wp-block-paragraph">通俗一点说：</p>
+<ul class="wp-block-list">
+<li>你在调用 <code>.draw()</code>、<code>.eat()</code> 方法时，并不需要知道它怎么实现的；</li>
+<li>你只关心“画图”、“吃东西”这件事本身；</li>
+<li>实际的“怎么画”、“怎么吃”留给具体类（子类）去实现。</li>
+</ul>
+<p class="wp-block-paragraph">抽象类不能直接实例化，可以有抽象方法和普通方法，子类必须实现抽象方法，除非子类也是抽象类</p>
+<h2 class="wp-block-heading">接口：</h2>
+<p class="wp-block-paragraph">定义类必须实现的方法，支持多重继承</p>
+<pre class="wp-block-preformatted">public interface Animal {<br/>    void eat();  // 接口中的方法默认就是抽象的（Java 8 以前）<br/>}</pre>
+<ul class="wp-block-list">
+<li>接口中定义的方法默认是 <code>public abstract</code></li>
+<li>接口用于定义一个规范、能力或功能</li>
+<li>类通过 <code>implements</code> 实现接口，必须实现方法</li>
+</ul>
+<p class="wp-block-paragraph">用于“定义行为”，比如“能吃”、“能跑”、“能飞”这种抽象能力</p>
+<h2 class="wp-block-heading">方法：</h2>
+<p class="wp-block-paragraph">定义类的行为，包括在类中的函数</p>
+<pre class="wp-block-preformatted">[修饰符] 返回类型 方法名([参数]) {<br/>    // 方法体：要执行的代码<br/>}</pre>
+<pre class="wp-block-preformatted">public void displayInfo() {<br/>    System.out.println("Info");<br/>}</pre>
+<h2 class="wp-block-heading">方法重载：</h2>
+<p class="wp-block-paragraph">同一个类中可以有多个同名的方法，但是参数不同</p>
+<pre class="wp-block-preformatted">public class MathUtils {<br/>    public int add(int a, int b) {<br/>        return a + b;<br/>    }<br/>​<br/>    public double add(double a, double b) {<br/>        return a + b;<br/>    }<br/>}</pre>
+<h1 class="wp-block-heading">对象</h1>
+<p class="wp-block-paragraph">对象是类的一个实例</p>
+<p class="wp-block-paragraph">类只是一个模版，可以描述一类对象的行为和状态</p>
+<pre class="wp-block-preformatted">public class Dog {<br/>    String breed;<br/>    int size;<br/>    String colour;<br/>    int age;<br/> <br/>    void eat() {<br/>    }<br/> <br/>    void run() {<br/>    }<br/> <br/>    void sleep(){<br/>    }<br/> <br/>    void name(){<br/>    }<br/>}</pre>
+<p class="wp-block-paragraph">一个类可以包含一下类型变量</p>
+<p class="wp-block-paragraph">局部变量：在方法，构造方法或者语句块中定义的变量被称为局部变量，变量声明和初始化都是在方法中，方法结束后，变量就会自动销毁</p>
+<p class="wp-block-paragraph">成员变量：成员变量是定义在类中，方法体之外的变量，这种变量在创建对象的时候实例化，成员变量可以被类中方法，构造方法和特定类的语句块访问</p>
+<p class="wp-block-paragraph">类变量：也声明在类中，方法体之外，但是必须少女革命为static类型</p>
+<h1 class="wp-block-heading">构造方法</h1>
+<p class="wp-block-paragraph">每个类都有构造方法</p>
+<p class="wp-block-paragraph">在创建一个对象的时候，至少要调用一个构造方法。构造方法的名称必须与类同名，一个类可以有多个构造方法</p>
+<pre class="wp-block-preformatted">public class Puppy{<br/>    public Puppy(){<br/>    }<br/> <br/>    public Puppy(String name){<br/>        // 这个构造器仅有一个参数：name<br/>    }<br/>}</pre>
+<h1 class="wp-block-heading">创建对象</h1>
+<p class="wp-block-paragraph">对象是根据类创建的，在java中，使用关键字new来创建一个新的对象，创建对象需要三个步骤</p>
+<p class="wp-block-paragraph">声明：声明一个对象，包括对象名称和对象类型</p>
+<p class="wp-block-paragraph">实例化：使用关键字new来创建一个对象</p>
+<p class="wp-block-paragraph">初始化：使用new创建对象时，会调用构造方法初始化对象</p>
+<pre class="wp-block-preformatted">public class Dog {<br/>    public  Dog(String name){<br/>        System.out.println("小狗的名字是 : " + name );<br/>    }<br/>    public static void main(String[] name) {<br/>        Dog myDog = new Dog("siri");<br/>    }<br/>}</pre>
+<h1 class="wp-block-heading">访问实例变量的方法</h1>
+<p class="wp-block-paragraph">通过已创建的对象来访问成员变量和成员方法</p>
+<pre class="wp-block-preformatted">/* 实例化对象 */<br/>Object referenceVariable = new Constructor();<br/>/* 访问类中的变量 */<br/>referenceVariable.variableName;<br/>/* 访问类中的方法 */<br/>referenceVariable.methodName();</pre>
+<p class="wp-block-paragraph">使用Object类型声明变量只能在编译时访问访问Object类中的方法和属性，但在运行时，可以通过强制类型转换将其转换为特定类型，以便访问特定类型的方法和属性</p>
+<p class="wp-block-paragraph"><strong>通过对象访问类的变量和方法</strong>，以及<strong>Object 类型引用的限制和类型转换</strong></p>
+<p class="wp-block-paragraph">Demo</p>
+<pre class="wp-block-preformatted">// 父类<br/>class Animal {<br/>    public void speak() {<br/>        System.out.println("动物发出声音");<br/>    }<br/>}<br/>​<br/>// 子类<br/>class Dog extends Animal {<br/>    public void bark() {<br/>        System.out.println("汪汪汪！");<br/>    }<br/>}<br/>​<br/>// 主类<br/>public class Demo {<br/>    public static void main(String[] args) {<br/>        // 使用 Object 保存 Dog 对象（向上转型）<br/>        Object obj = new Dog();<br/>​<br/>        // 只能访问 Object 的方法<br/>        System.out.println("obj.toString() = " + obj.toString()); // ✅ 合法<br/>        // obj.bark(); // ❌ 编译错误：Object 类型没这个方法<br/>​<br/>        // 正确做法：向下转型成 Dog 类型<br/>        if (obj instanceof Dog) { // 类型检查<br/>            Dog myDog = (Dog) obj; // 强制类型转换<br/>            myDog.speak();         // 继承的<br/>            myDog.bark();          // Dog 独有方法<br/>        }<br/>    }<br/>}<br/>​<br/>/*obj.toString() = Dog@2f4d3709<br/>动物发出声音<br/>汪汪汪！*/</pre>
+<pre class="wp-block-preformatted">Dog husky = new Dog();              // 原本你是用 Dog 类型引用，可以访问 bark()<br/>Object obj = new Dog();            // 你现在用 Object 保存它，就“看不到” bark() 了<br/>​<br/>// obj.bark();  编译器会说："我不知道 obj 是 Dog！"<br/>​<br/>Dog realDog = (Dog) obj;           //  强制告诉编译器：别怕！它真的是 Dog！<br/>realDog.bark();                    //  成功访问 Dog 独有方法<br/>所以这个就是向下转型</pre>
+<h1 class="wp-block-heading">实例</h1>
+<p class="wp-block-paragraph">举个例子</p>
+<pre class="wp-block-preformatted">public class Puppy {<br/>    private int age;<br/>    private String name;<br/>​<br/>    // 构造器<br/>    public Puppy(String name) {<br/>        this.name = name;<br/>        System.out.println("小狗的名字是 : " + name);<br/>    }<br/>​<br/>    // 设置 age 的值<br/>    public void setAge(int age) {<br/>        this.age = age;<br/>    }<br/>​<br/>    // 获取 age 的值<br/>    public int getAge() {<br/>        return age;<br/>    }<br/>​<br/>    // 获取 name 的值<br/>    public String getName() {<br/>        return name;<br/>    }<br/>​<br/>    // 主方法<br/>    public static void main(String[] args) {<br/>        // 创建对象<br/>        Puppy myPuppy = new Puppy("Salt_Fish");<br/>​<br/>        // 通过方法来设定 age<br/>        myPuppy.setAge(19);<br/>​<br/>        // 调用另一个方法获取 age<br/>        int age = myPuppy.getAge();<br/>        System.out.println("小狗的年龄为 : " + age);<br/>​<br/>        // 也可以直接访问成员变量（通过 getter 方法）<br/>        System.out.println("变量值 : " + myPuppy.getAge());<br/>    }<br/>}</pre>
+<pre class="wp-block-preformatted">小狗的名字是 : Salt_Fish<br/>小狗的年龄为 : 19<br/>变量值 : 19</pre>
+<h1 class="wp-block-heading">源文件声明规则</h1>
+<p class="wp-block-paragraph">学习源文件的声明规则，当在一个源文件中定义多个类，并且还有import语句和package语句时，要主要这些规则</p>
+<ul class="wp-block-list">
+<li>一个源文件中只能有一个 public 类</li>
+<li>一个源文件可以有多个非 public 类</li>
+<li>源文件的名称应该和 public 类的类名保持一致。例如：源文件中 public 类的类名是 Employee，那么源文件应该命名为Employee.java</li>
+<li>如果一个类定义在某个包中，那么 package 语句应该在源文件的首行</li>
+<li>如果源文件包含 import 语句，那么应该放在 package 语句和类定义之间。如果没有 package 语句，那么 import 语句应该在源文件中最前面</li>
+<li>import 语句和 package 语句对源文件中定义的所有类都有效。在同一源文件中，不能给不同的类不同的包声明</li>
+</ul>
+<h1 class="wp-block-heading">java基本数据类型</h1>
+<p class="wp-block-paragraph">变量就是申请内存来储值，当创建变量时，需要在内存中申请空间</p>
+<p class="wp-block-paragraph">Java 的两大数据类型:</p>
+<ul class="wp-block-list">
+<li>内置数据类型</li>
+<li>引用数据类型</li>
+</ul>
+<p class="wp-block-paragraph">Java语言提供了八种基本类型。六种数字类型（四个整数型，两个浮点型），一种字符类型，还有一种布尔型</p>
+<pre class="wp-block-preformatted">public class PrimitiveTypeTest {  <br/>    public static void main(String[] args) {  <br/>        // byte  <br/>        System.out.println("基本类型：byte 二进制位数：" + Byte.SIZE);  <br/>        System.out.println("包装类：java.lang.Byte");  <br/>        System.out.println("最小值：Byte.MIN_VALUE=" + Byte.MIN_VALUE);  <br/>        System.out.println("最大值：Byte.MAX_VALUE=" + Byte.MAX_VALUE);  <br/>        System.out.println();  <br/>  <br/>        // short  <br/>        System.out.println("基本类型：short 二进制位数：" + Short.SIZE);  <br/>        System.out.println("包装类：java.lang.Short");  <br/>        System.out.println("最小值：Short.MIN_VALUE=" + Short.MIN_VALUE);  <br/>        System.out.println("最大值：Short.MAX_VALUE=" + Short.MAX_VALUE);  <br/>        System.out.println();  <br/>  <br/>        // int  <br/>        System.out.println("基本类型：int 二进制位数：" + Integer.SIZE);  <br/>        System.out.println("包装类：java.lang.Integer");  <br/>        System.out.println("最小值：Integer.MIN_VALUE=" + Integer.MIN_VALUE);  <br/>        System.out.println("最大值：Integer.MAX_VALUE=" + Integer.MAX_VALUE);  <br/>        System.out.println();  <br/>  <br/>        // long  <br/>        System.out.println("基本类型：long 二进制位数：" + Long.SIZE);  <br/>        System.out.println("包装类：java.lang.Long");  <br/>        System.out.println("最小值：Long.MIN_VALUE=" + Long.MIN_VALUE);  <br/>        System.out.println("最大值：Long.MAX_VALUE=" + Long.MAX_VALUE);  <br/>        System.out.println();  <br/>  <br/>        // float  <br/>        System.out.println("基本类型：float 二进制位数：" + Float.SIZE);  <br/>        System.out.println("包装类：java.lang.Float");  <br/>        System.out.println("最小值：Float.MIN_VALUE=" + Float.MIN_VALUE);  <br/>        System.out.println("最大值：Float.MAX_VALUE=" + Float.MAX_VALUE);  <br/>        System.out.println();  <br/>  <br/>        // double  <br/>        System.out.println("基本类型：double 二进制位数：" + Double.SIZE);  <br/>        System.out.println("包装类：java.lang.Double");  <br/>        System.out.println("最小值：Double.MIN_VALUE=" + Double.MIN_VALUE);  <br/>        System.out.println("最大值：Double.MAX_VALUE=" + Double.MAX_VALUE);  <br/>        System.out.println();  <br/>  <br/>        // char  <br/>        System.out.println("基本类型：char 二进制位数：" + Character.SIZE);  <br/>        System.out.println("包装类：java.lang.Character");  <br/>        // 以数值形式而不是字符形式将Character.MIN_VALUE输出到控制台  <br/>        System.out.println("最小值：Character.MIN_VALUE="  <br/>                + (int) Character.MIN_VALUE);  <br/>        // 以数值形式而不是字符形式将Character.MAX_VALUE输出到控制台  <br/>        System.out.println("最大值：Character.MAX_VALUE="  <br/>                + (int) Character.MAX_VALUE);  <br/>    }  <br/>}</pre>
+<pre class="wp-block-preformatted">基本类型：byte 二进制位数：8<br/>包装类：java.lang.Byte<br/>最小值：Byte.MIN_VALUE=-128<br/>最大值：Byte.MAX_VALUE=127<br/>​<br/>基本类型：short 二进制位数：16<br/>包装类：java.lang.Short<br/>最小值：Short.MIN_VALUE=-32768<br/>最大值：Short.MAX_VALUE=32767<br/>​<br/>基本类型：int 二进制位数：32<br/>包装类：java.lang.Integer<br/>最小值：Integer.MIN_VALUE=-2147483648<br/>最大值：Integer.MAX_VALUE=2147483647<br/>​<br/>基本类型：long 二进制位数：64<br/>包装类：java.lang.Long<br/>最小值：Long.MIN_VALUE=-9223372036854775808<br/>最大值：Long.MAX_VALUE=9223372036854775807<br/>​<br/>基本类型：float 二进制位数：32<br/>包装类：java.lang.Float<br/>最小值：Float.MIN_VALUE=1.4E-45<br/>最大值：Float.MAX_VALUE=3.4028235E38<br/>​<br/>基本类型：double 二进制位数：64<br/>包装类：java.lang.Double<br/>最小值：Double.MIN_VALUE=4.9E-324<br/>最大值：Double.MAX_VALUE=1.7976931348623157E308<br/>​<br/>基本类型：char 二进制位数：16<br/>包装类：java.lang.Character<br/>最小值：Character.MIN_VALUE=0<br/>最大值：Character.MAX_VALUE=65535</pre>
+<h1 class="wp-block-heading">引用类型</h1>
+<p class="wp-block-paragraph">在java中，引用类型指向一个对象，指向对象的变量是引用变量，这些变量在声明时被指定为一个特定的类型，比如 Employee、Puppy 等。变量一旦声明后，类型就不能被改变了</p>
+<ul class="wp-block-list">
+<li>对象、数组都是引用数据类型</li>
+<li>所有引用类型的默认值都是null</li>
+<li>一个引用变量可以用来引用任何与之兼容的类型</li>
+</ul>
+<h1 class="wp-block-heading">java常量</h1>
+<p class="wp-block-paragraph">常量在运行时无法修改</p>
+<p class="wp-block-paragraph">在java中使用final关键字来修饰常量，声明方式和变量类似</p>
+<pre class="wp-block-preformatted">final double PI = 3.1415926;</pre>
+<p class="wp-block-paragraph">虽然常量名也可以使用小写，但是为了便于区别使用大写字母表示常量</p>
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>符号</th><th>字符含义</th></tr></thead><tbody><tr><td>\n</td><td>换行 (0x0a)</td></tr><tr><td>\r</td><td>回车 (0x0d)</td></tr><tr><td>\f</td><td>换页符(0x0c)</td></tr><tr><td>\b</td><td>退格 (0x08)</td></tr><tr><td>\0</td><td>空字符 (0x0)</td></tr><tr><td>\s</td><td>空格 (0x20)</td></tr><tr><td>\t</td><td>制表符</td></tr><tr><td>“</td><td>双引号</td></tr><tr><td>‘</td><td>单引号</td></tr><tr><td>\</td><td>反斜杠</td></tr><tr><td>\ddd</td><td>八进制字符 (ddd)</td></tr><tr><td>\uxxxx</td><td>16进制Unicode字符 (xxxx)</td></tr></tbody></table></figure>
+<h1 class="wp-block-heading">自动类型转换</h1>
+<p class="wp-block-paragraph">整型，实型，字符型数据都可以混合运算，运算中，不同类型的数据先转化为同一类型，然后进行运算</p>
+<p class="wp-block-paragraph">转换从低级到高级</p>
+<pre class="wp-block-preformatted">低  ------------------------------------&gt;  高<br/>​<br/>byte,short,char—&gt; int —&gt; long—&gt; float —&gt; double </pre>
+<p class="wp-block-paragraph">数据类型转换必须满足如下规则：</p>
+<ul class="wp-block-list">
+<li><ol start=""><li>不能对boolean类型进行类型转换</li></ol><ol start="2"><li>不能把对象类型转换成不相关类的对象</li></ol>
+<ol class="wp-block-list" start="3">
+<li>在把容量大的类型转换为容量小的类型时必须使用强制类型转换</li>
+</ol>
+</li>
+<li><ol start="4"><li>转换过程中可能导致溢出或损失精度，例如：</li></ol>int i =128;  <br/>byte b = (byte)i;因为 byte 类型是 8 位，最大值为127，所以当 int 强制转换为 byte 类型时，值 128 时候就会导致溢出</li>
+<li><ol start="5"><li>浮点数到整数的转换是通过舍弃小数得到，而不是四舍五入，例如：</li></ol>(int)23.7 == 23;        <br/>(int)-45.89f == -45</li>
+</ul>
+<h2 class="wp-block-heading">强制类型转换</h2>
+<p class="wp-block-paragraph">条件是转换的数据类型必须是兼容的</p>
+<pre class="wp-block-preformatted">public class ForceTransform {<br/>    public static void main(String[] args){<br/>        int i1 = 123;<br/>        byte b = (byte)i1;//强制类型转换为byte<br/>        System.out.println("int强制类型转换为byte后的值等于"+b);<br/>    }<br/>}<br/>int强制类型转换为byte后的值等于123</pre>
+<h2 class="wp-block-heading">隐含强制类型转换</h2>
+<ul class="wp-block-list">
+<li>1、 整数的默认类型是 int。</li>
+<li>2、 小数默认是 double 类型浮点型，在定义 float 类型时必须在数字后面跟上 F 或者 f</li>
+</ul>
+<h1 class="wp-block-heading">java变量</h1>
+<p class="wp-block-paragraph">变量：</p>
+<p class="wp-block-paragraph">即在内存中的一个存储区域，此区域有名称和类型</p>
+<p class="wp-block-paragraph">先声明后使用</p>
+<p class="wp-block-paragraph">java是强类型语言，每个变量在声明的时候必须声明数据类型</p>
+<p class="wp-block-paragraph">变量只能作用在作用域内</p>
+<p class="wp-block-paragraph">声明变量格式（记得要遵循声明的规则）</p>
+<pre class="wp-block-preformatted">static int a;<br/>修饰符+数据类型+变量名</pre>
+<p class="wp-block-paragraph">基本格式</p>
+<pre class="wp-block-preformatted">type identifier [ = value][, identifier [= value] ...] ;</pre>
+<p class="wp-block-paragraph">type 数据类型</p>
+<p class="wp-block-paragraph">identifier 变量名</p>
+<p class="wp-block-paragraph">java支持的变量类型</p>
+<p class="wp-block-paragraph">局部变量：是在方法，构造函数或块内部声明的变量，他们在声明的方法，构造函数或块执行结束后销毁，局部变量在声明需要初始化，否则会出现编译错误</p>
+<p class="wp-block-paragraph">实例变量：实例变量是在类中声明，但是在方法，构造函数或块之外，他们属于类的实例，每个类的实例在不明确初始化时，实例变量会被赋予默认值</p>
+<p class="wp-block-paragraph">静态变量或类变量：类变量是在类中用static关键字声明的变量，他们不属于类而不是实例，所有该类的实例共享一个类变量的值，类变量在类加载时被初始化，而且只初始化一次</p>
+<h1 class="wp-block-heading">java重写与重载</h1>
+<p class="wp-block-paragraph">重写（Override）是指子类定义了一个与其父类中具有相同名称、参数列表和返回类型的方法，并且子类方法的实现覆盖了父类方法的实现。 <strong>即外壳不变，核心重写！</strong></p>
+<p class="wp-block-paragraph">重写的好处在于子类可以根据需要，定义特定于自己的行为。也就是说子类能够根据需要实现父类的方法。这样，在使用子类对象调用该方法时，将执行子类中的方法而不是父类中的方法。</p>
+<p class="wp-block-paragraph">重写方法不能抛出新的检查异常或者比被重写方法申明更加宽泛的异常。例如： 父类的一个方法申明了一个检查异常 IOException，但是在重写这个方法的时候不能抛出 Exception 异常，因为 Exception 是 IOException 的父类，抛出 IOException 异常或者 IOException 的子类异常。</p>
+<p class="wp-block-paragraph">在面向对象原则里，重写意味着可以重写任何现有方法</p>
+<pre class="wp-block-preformatted">class Animal{<br/>   public void move(){<br/>      System.out.println("动物可以移动");<br/>   }<br/>}<br/> <br/>class Dog extends Animal{<br/>   public void move(){<br/>      System.out.println("狗可以跑和走");<br/>   }<br/>}<br/> <br/>public class TestDog{<br/>   public static void main(String args[]){<br/>      Animal a = new Animal(); // Animal 对象<br/>      Animal b = new Dog(); // Dog 对象<br/> <br/>      a.move();// 执行 Animal 类的方法<br/> <br/>      b.move();//执行 Dog 类的方法<br/>   }<br/>}</pre>
+<p class="wp-block-paragraph">但是这样写就会报错</p>
+<pre class="wp-block-preformatted">class Animal{<br/>   public void move(){<br/>      System.out.println("动物可以移动");<br/>   }<br/>}<br/> <br/>class Dog extends Animal{<br/>   public void move(){<br/>      System.out.println("狗可以跑和走");<br/>   }<br/>   public void bark(){<br/>      System.out.println("狗可以吠叫");<br/>   }<br/>}<br/> <br/>public class TestDog{<br/>   public static void main(String args[]){<br/>      Animal a = new Animal(); // Animal 对象<br/>      Animal b = new Dog(); // Dog 对象<br/> <br/>      a.move();// 执行 Animal 类的方法<br/>      b.move();//执行 Dog 类的方法<br/>      b.bark();<br/>   }<br/>}</pre>
+<p class="wp-block-paragraph">因为animal里没有bark这个方法</p>
+<p class="wp-block-paragraph">要改成<code>Dog b = new Dog()</code>就可以</p>
+<h2 class="wp-block-heading">方法的重写规则</h2>
+<ul class="wp-block-list">
+<li>参数列表与被重写方法的参数列表必须完全相同</li>
+<li>返回类型与被重写方法的返回类型可以不相同，但是必须是父类返回值的派生类（java5 及更早版本返回类型要一样，java7 及更高版本可以不同）</li>
+<li>访问权限不能比父类中被重写的方法的访问权限更低。例如：如果父类的一个方法被声明为 public，那么在子类中重写该方法就不能声明为 protected</li>
+<li>父类的成员方法只能被它的子类重写</li>
+<li>声明为 final 的方法不能被重写</li>
+<li>声明为 static 的方法不能被重写，但是能够被再次声明</li>
+<li>子类和父类在同一个包中，那么子类可以重写父类所有方法，除了声明为 private 和 final 的方法。</li>
+<li>子类和父类不在同一个包中，那么子类只能够重写父类的声明为 public 和 protected 的非 final 方法</li>
+<li>重写的方法能够抛出任何非强制异常，无论被重写的方法是否抛出异常。但是，重写的方法不能抛出新的强制性异常，或者比被重写方法声明的更广泛的强制性异常，反之则可以</li>
+<li>构造方法不能被重写</li>
+<li>如果不能继承一个类，则不能重写该类的方法</li>
+</ul>
+<h1 class="wp-block-heading">super关键字</h1>
+<p class="wp-block-paragraph">当要在子类中调用父类中被重写的方法是，需要使用super关键字</p>
+<pre class="wp-block-preformatted">class Animal{<br/>   public void move(){<br/>      System.out.println("动物可以移动");<br/>   }<br/>}<br/> <br/>class Dog extends Animal{<br/>   public void move(){<br/>      super.move(); // 应用super类的方法<br/>      System.out.println("狗可以跑和走");<br/>   }<br/>}<br/> <br/>public class TestDog{<br/>   public static void main(String args[]){<br/> <br/>      Animal b = new Dog(); // Dog 对象<br/>      b.move(); //执行 Dog类的方法<br/> <br/>   }<br/>}</pre>
+<h1 class="wp-block-heading">重载</h1>
+<p class="wp-block-paragraph">是指在一个类中，方法名字相同，但是参数不同，返回类型可以相同也可以不同，一个重载的方法（或者构造函数）都必须是独一无二的参数类型列表</p>
+<p class="wp-block-paragraph">重载规则：</p>
+<pre class="wp-block-preformatted">被重载的方法必须改变参数列表(参数个数或类型不一样)；<br/>被重载的方法可以改变返回类型；<br/>被重载的方法可以改变访问修饰符；<br/>被重载的方法可以声明新的或更广的检查异常；<br/>方法能够在同一个类中或者在一个子类中被重载<br/>无法以返回值类型作为重载函数的区分标准</pre>
+<pre class="wp-block-preformatted">public class Overloading {<br/>    public int test(){<br/>        System.out.println("test1");<br/>        return 1;<br/>    }<br/> <br/>    public void test(int a){<br/>        System.out.println("test2");<br/>    }   <br/> <br/>    //以下两个参数类型顺序不同<br/>    public String test(int a,String s){<br/>        System.out.println("test3");<br/>        return "returntest3";<br/>    }   <br/> <br/>    public String test(String s,int a){<br/>        System.out.println("test4");<br/>        return "returntest4";<br/>    }   <br/> <br/>    public static void main(String[] args){<br/>        Overloading o = new Overloading();<br/>        System.out.println(o.test());<br/>        o.test(1);<br/>        System.out.println(o.test(1,"test3"));<br/>        System.out.println(o.test("test4",1));<br/>    }<br/>}</pre>
+<h2 class="wp-block-heading">重写与重载之间的区别</h2>
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>区别点</th><th>重载方法</th><th>重写方法</th></tr></thead><tbody><tr><td>参数列表</td><td>必须修改</td><td>一定不能修改</td></tr><tr><td>返回类型</td><td>可以修改</td><td>一定不能修改</td></tr><tr><td>异常</td><td>可以修改</td><td>可以减少或删除，一定不能抛出新的或者更广的异常</td></tr><tr><td>访问</td><td>可以修改</td><td>一定不能做更严格的限制（可以降低限制）</td></tr></tbody></table></figure>
+<h1 class="wp-block-heading">java多态</h1>
+<p class="wp-block-paragraph">简单来说是同一个行为具有多个不同表现形式或形态的能力，就是同一个接口，使用不同的实例而执行不同的操作</p>
+<h2 class="wp-block-heading">多态存在的三个必要条件</h2>
+<ul class="wp-block-list">
+<li>继承</li>
+<li>重写</li>
+<li>父类引用指向子类对象</li>
+</ul>
+<pre class="wp-block-preformatted">public class Test {<br/>    public static void main(String[] args) {<br/>      show(new Cat());  // 以 Cat 对象调用 show 方法<br/>      show(new Dog());  // 以 Dog 对象调用 show 方法<br/>                <br/>      Animal a = new Cat();  // 向上转型  <br/>      a.eat();               // 调用的是 Cat 的 eat<br/>      Cat c = (Cat)a;        // 向下转型  <br/>      c.work();        // 调用的是 Cat 的 work<br/>  }  <br/>            <br/>    public static void show(Animal a)  {<br/>      a.eat();  <br/>        // 类型判断<br/>        if (a instanceof Cat)  {  // 猫做的事情 <br/>            Cat c = (Cat)a;  <br/>            c.work();  <br/>        } else if (a instanceof Dog) { // 狗做的事情 <br/>            Dog c = (Dog)a;  <br/>            c.work();  <br/>        }  <br/>    }  <br/>}<br/> <br/>abstract class Animal {  <br/>    abstract void eat();  <br/>}  <br/>  <br/>class Cat extends Animal {  <br/>    public void eat() {  <br/>        System.out.println("吃鱼");  <br/>    }  <br/>    public void work() {  <br/>        System.out.println("抓老鼠");  <br/>    }  <br/>}  <br/>  <br/>class Dog extends Animal {  <br/>    public void eat() {  <br/>        System.out.println("吃骨头");  <br/>    }  <br/>    public void work() {  <br/>        System.out.println("看家");  <br/>    }  <br/>}</pre>
+

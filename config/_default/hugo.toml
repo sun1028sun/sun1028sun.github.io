@@ -4,10 +4,10 @@
 # -------------------------------------------------------------------------------------
 
 # 1. 这里改成你的博客标题
-title = "_sun_empty's Blog"
+title = "sunempty"
 
-# 2. 【核心】这里必须改成你的 GitHub Pages 根地址，注意最后要有斜杠 /
-baseURL = "https://sun1028sun.github.io/"
+# 正式站点使用原域名；修改此值不会更改 DNS 或发布网站。
+baseURL = "https://sun1028.top/"
 
 # theme = "FixIt"
 
@@ -18,10 +18,12 @@ languageCode = "zh-CN"
 hasCJKLanguage = true
 enableRobotsTXT = true
 enableEmoji = true
-enableGitInfo = true
+enableGitInfo = false
 relativeURLs = false
 buildDrafts = false
 summaryLength = 150
+timeZone = "Asia/Shanghai"
+mainSections = ["posts"]
 # ...下面的 ignoreLogs 保持不变...
 # ignore some build errors
 ignoreLogs = [

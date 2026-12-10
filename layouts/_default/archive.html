@@ -1,0 +1,13 @@
+{{ define "title" }}文章归档 · {{ site.Title }}{{ end }}
+{{ define "content" }}
+<div class="page archive">
+  {{ $posts := where site.RegularPages "Section" "posts" }}
+  <h1 class="single-title">文章归档 <sup>{{ len $posts }}</sup></h1>
+  {{ range $posts.GroupByDate "2006" }}
+    <h2 class="group-title">{{ .Key }}</h2>
+    {{ range .Pages }}
+      <article class="archive-item"><a class="archive-item-link" href="{{ .RelPermalink }}">{{ .Title }}</a><time class="archive-item-date" datetime="{{ .Date.Format `2006-01-02` }}">{{ .Date.Format "01-02" }}</time></article>
+    {{ end }}
+  {{ end }}
+</div>
+{{ end }}

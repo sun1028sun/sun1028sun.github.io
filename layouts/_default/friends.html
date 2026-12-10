@@ -1,0 +1,20 @@
+{{ define "title" }}友链 · {{ site.Title }}{{ end }}
+{{ define "content" }}
+<article class="page single special">
+  <div class="header"><h1 class="single-title">友链</h1><p class="single-subtitle">山水有相逢，来日皆可期。</p></div>
+  <div class="friend-grid">
+    {{ range site.Data.friends }}
+    <a class="friend-card" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+      <img src="{{ .avatar }}" alt="" width="48" height="48" loading="lazy">
+      <div><h2>{{ .name }}</h2><p>{{ .description }}</p></div>
+    </a>
+    {{ end }}
+  </div>
+  <section class="content friend-info">
+    <h2>交换友链</h2>
+    <p>欢迎通过<a href="{{ (site.GetPage `/pages/wp-185`).RelPermalink }}">关于页面</a>里的联系方式交流。</p>
+    <dl><dt>名称</dt><dd>{{ site.Params.author.name }}</dd><dt>地址</dt><dd>{{ site.BaseURL }}</dd><dt>简介</dt><dd>Keep Fighting · 记录学习与生活</dd><dt>头像</dt><dd><a href="{{ site.Params.home.profile.avatarURL | absURL }}">{{ site.Params.home.profile.avatarURL | absURL }}</a></dd></dl>
+  </section>
+  {{ partial "sun/comments.html" . }}
+</article>
+{{ end }}

@@ -1,0 +1,14 @@
+{{- /* Keep redirects on the current origin, including local previews. */ -}}
+{{- $target := (urls.Parse .Permalink).Path -}}
+<!DOCTYPE html>
+<html lang="{{ site.LanguageCode }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>页面跳转 · {{ site.Title }}</title>
+    <link rel="canonical" href="{{ .Permalink }}">
+    <meta http-equiv="refresh" content="0; url={{ $target }}">
+  </head>
+  <body><p>页面已移至 <a href="{{ $target }}">{{ $target }}</a>。</p></body>
+</html>

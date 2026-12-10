@@ -1,0 +1,68 @@
+{
+  "title": "GitHack安装和配置（Windows）",
+  "date": "2025-01-06T16:41:51+08:00",
+  "lastmod": "2025-05-07T23:47:19+08:00",
+  "draft": false,
+  "url": "/2025/01/06/githack安装和配置（windows）/",
+  "wordpress_id": 39,
+  "wordpress_source": "https://sun1028.top/2025/01/06/githack%e5%ae%89%e8%a3%85%e5%92%8c%e9%85%8d%e7%bd%ae%ef%bc%88windows%ef%bc%89/",
+  "description": "​ GitHack工具介绍 ‌GitHack  ‌是一个利用.git文件夹泄露的Python工具，主要用于从 […]",
+  "categories": [
+    "工具"
+  ],
+  "tags": []
+}
+
+<p class="wp-block-paragraph">​</p>
+<h1 class="wp-block-heading">GitHack工具介绍</h1>
+<p class="wp-block-paragraph">‌GitHack  ‌是一个利用.git文件夹泄露的Python工具，主要用于从公开的Git泄漏信息中还原历史版本的源代码，保持原有的目录结构不变，可以进一步审计代码，挖掘：文件上传，SQL注入等web安全漏洞。</p>
+<h1 class="wp-block-heading">python环境下载和配置</h1>
+<p class="wp-block-paragraph">GitHack使用需要用到python环境，所以要优先配置python环境，建议使用python2的版本</p>
+<p class="wp-block-paragraph">python官方网址：<a href="https://www.python.org/">Welcome to Python.org</a></p>
+<p class="wp-block-paragraph">查找过去所有版本，下载python2系列版本即可，安装过程中记住文件下载的路径</p>
+<figure class="wp-block-image size-large"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/media/remote/47be2264db09b6fe0bfcf130.png"><img alt="" class="wp-image-40" data-original="/media/remote/47be2264db09b6fe0bfcf130.png" decoding="async" height="418" loading="lazy" sizes="auto, (max-width: 1024px) 100vw, 1024px" src="/media/remote/47be2264db09b6fe0bfcf130.png" width="1024"/></div></figure>
+<p class="wp-block-paragraph">python2详细下载安装教程：</p>
+<p class="wp-block-paragraph"><a href="https://blog.csdn.net/m0_75203410/article/details/131075620">Python2的下载安装和环境配置【CTF工具/渗透测试/网络安全/信息安全】_python2 下载-CSDN博客</a></p>
+<p class="wp-block-paragraph">下载后可手动配置python2环境：</p>
+<p class="wp-block-paragraph">打开Windows设置——搜索“查看高级系统设置”——点击环境变量，选中系统变量中的path，点击编辑——新建加入python环境</p>
+<p class="wp-block-paragraph">如图</p>
+<figure class="wp-block-image size-full"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/media/remote/6eca219d27c0e3616e526adf.png"><img alt="" class="wp-image-41" data-original="/media/remote/6eca219d27c0e3616e526adf.png" decoding="async" height="920" loading="lazy" sizes="auto, (max-width: 960px) 100vw, 960px" src="/media/remote/6eca219d27c0e3616e526adf.png" width="960"/></div></figure>
+<figure class="wp-block-image size-full"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/media/remote/c926f5ab9ee13185c415da86.png"><img alt="" class="wp-image-43" data-original="/media/remote/c926f5ab9ee13185c415da86.png" decoding="async" height="54" loading="lazy" sizes="auto, (max-width: 783px) 100vw, 783px" src="/media/remote/c926f5ab9ee13185c415da86.png" width="783"/></div></figure>
+<p class="wp-block-paragraph">注：若系统变量中没有path变量，则需新建path变量后，再进行编辑。新建变量path，变量值是你安装python2时候选择的路径，因为要添加两个变量值，所以你可以先添加一个，然后复制一份粘贴之后在末尾加上\Scripts。记住中间记得添加“；”隔开，一定要是英文状态下的分号！</p>
+<figure class="wp-block-image size-large"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/media/remote/21b5664a35d3c0fba7116da5.png"><img alt="" class="wp-image-44" data-original="/media/remote/21b5664a35d3c0fba7116da5.png" decoding="async" height="259" loading="lazy" sizes="auto, (max-width: 1024px) 100vw, 1024px" src="/media/remote/21b5664a35d3c0fba7116da5.png" width="1024"/></div></figure>
+<p class="wp-block-paragraph"><img decoding="async" height="15" loading="lazy" src="blob:http://39.107.115.191/0f802c33-ac4c-415d-9e3e-5c9d53bdcad3" width="15"/></p>
+<h1 class="wp-block-heading">GitHack配置文件</h1>
+<p class="wp-block-paragraph">GitHack下载地址：<a href="https://github.com/BugScanTeam/GitHack">GitHub – BugScanTeam/GitHack: .git 泄漏利用工具，可还原历史版本</a></p>
+<p class="wp-block-paragraph">进入网站后，下载zip文件即可</p>
+<figure class="wp-block-image size-large"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/media/remote/cc37166a7e6b880253b12fa7.png"><img alt="" class="wp-image-46" data-original="/media/remote/cc37166a7e6b880253b12fa7.png" decoding="async" height="455" loading="lazy" sizes="auto, (max-width: 1024px) 100vw, 1024px" src="/media/remote/cc37166a7e6b880253b12fa7.png" width="1024"/></div></figure>
+<p class="wp-block-paragraph"><img decoding="async" height="15" loading="lazy" src="blob:http://39.107.115.191/f2fb58b3-4a89-43a8-a948-12138a26c76a" width="15"/>然后将zip文件解压到你所下载的python2文件夹当中的Tools文件夹内，解压完成后如图：</p>
+<figure class="wp-block-image size-full"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/media/remote/729a1503c09a4bf7ea68e9ea.png"><img alt="" class="wp-image-47" data-original="/media/remote/729a1503c09a4bf7ea68e9ea.png" decoding="async" height="454" loading="lazy" sizes="auto, (max-width: 963px) 100vw, 963px" src="/media/remote/729a1503c09a4bf7ea68e9ea.png" width="963"/></div></figure>
+<p class="wp-block-paragraph"><img decoding="async" height="15" loading="lazy" src="blob:http://39.107.115.191/88c17ca9-b9e6-484f-9674-06f2885fdb25" width="15"/></p>
+<h1 class="wp-block-heading">Git下载和配置</h1>
+<p class="wp-block-paragraph">Git下载网址：<a href="https://git-scm.com/downloads">https://git-scm.com/downloads</a></p>
+<p class="wp-block-paragraph">选择为Windows下载，选择64-bit下载</p>
+<figure class="wp-block-image size-large"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/media/remote/8f50fb3610ef7065067954c7.png"><img alt="" class="wp-image-48" data-original="/media/remote/8f50fb3610ef7065067954c7.png" decoding="async" height="724" loading="lazy" sizes="auto, (max-width: 1024px) 100vw, 1024px" src="/media/remote/8f50fb3610ef7065067954c7.png" width="1024"/></div></figure>
+<p class="wp-block-paragraph"><img decoding="async" height="15" loading="lazy" src="blob:http://39.107.115.191/309b4fa1-f55d-47c0-9992-796d8cb9d3b1" width="15"/></p>
+<p class="wp-block-paragraph">Git详细安装教程：<a href="https://blog.csdn.net/m0_75203410/article/details/131076907?spm=1001.2014.3001.5501">Git下载和安装（Window）【CTF工具/渗透测试/网络安全/信息安全】_wingit下载-CSDN博客</a></p>
+<figure class="wp-block-image size-full"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/media/remote/359de792db27d8738d2d94ea.png"><img alt="" class="wp-image-49" data-original="/media/remote/359de792db27d8738d2d94ea.png" decoding="async" height="561" loading="lazy" sizes="auto, (max-width: 739px) 100vw, 739px" src="/media/remote/359de792db27d8738d2d94ea.png" width="739"/></div></figure>
+<p class="wp-block-paragraph"><img decoding="async" height="15" loading="lazy" src="blob:http://39.107.115.191/48799c63-9155-434a-a4cd-abd6ef3729fb" width="15"/></p>
+<p class="wp-block-paragraph">不要勾选此选项，下一步中选择Git的安装路径，选择安装路径应选择Git-Hack-master文件夹内，一定将Git安装至此文件夹中</p>
+<figure class="wp-block-image size-large"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/media/remote/7abc1acc8f2673a711a80f5d.png"><img alt="" class="wp-image-50" data-original="/media/remote/7abc1acc8f2673a711a80f5d.png" decoding="async" height="562" loading="lazy" sizes="auto, (max-width: 1024px) 100vw, 1024px" src="/media/remote/7abc1acc8f2673a711a80f5d.png" width="1024"/></div></figure>
+<p class="wp-block-paragraph"><img decoding="async" height="15" loading="lazy" src="blob:http://39.107.115.191/37ddc08a-c478-465f-b460-cf45c4b0da27" width="15"/></p>
+<p class="wp-block-paragraph">下载完成后，配置Git环境，同样打开环境变量配置，点击编辑系统变量中的path变量，新建两条分别在你Git所在的路径后加上\bin和\cmd即可</p>
+<p class="wp-block-paragraph"><img decoding="async" height="15" loading="lazy" src="blob:http://39.107.115.191/5012df0e-ad26-4251-8754-8e06d19ff93c" width="15"/></p>
+<figure class="wp-block-image size-full"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/media/remote/b28b8a62a97ba95e71eccc9b.png"><img alt="" class="wp-image-51" data-original="/media/remote/b28b8a62a97ba95e71eccc9b.png" decoding="async" height="57" loading="lazy" sizes="auto, (max-width: 424px) 100vw, 424px" src="/media/remote/b28b8a62a97ba95e71eccc9b.png" width="424"/></div></figure>
+<h1 class="wp-block-heading">GitHack安装</h1>
+<p class="wp-block-paragraph">在Git-Hack-master文件夹，在窗口输入cmd指令打开控制窗口</p>
+<p class="wp-block-paragraph">首先可输入一下代码进行克隆项目，将克隆GitHack项目到本地：</p>
+<pre class="wp-block-code"><code>git clone https://github.com/BugScanTeam/GitHack.git</code></pre>
+<p class="wp-block-paragraph">然后输入一下代码安装GitHack</p>
+<pre class="wp-block-code"><code>python GitHack.py http://www.openssl.org/.git/</code></pre>
+<p class="wp-block-paragraph">到此就完成了GitHack的安装了</p>
+<p class="wp-block-paragraph">安装效果：</p>
+<figure class="wp-block-image size-large"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/media/remote/e03c408ecb30a5d7ad22d0c9.png"><img alt="" class="wp-image-52" data-original="/media/remote/e03c408ecb30a5d7ad22d0c9.png" decoding="async" height="549" loading="lazy" sizes="auto, (max-width: 1024px) 100vw, 1024px" src="/media/remote/e03c408ecb30a5d7ad22d0c9.png" width="1024"/></div></figure>
+<p class="wp-block-paragraph"><img decoding="async" height="15" loading="lazy" src="blob:http://39.107.115.191/efa5285a-b763-4c5b-b6b2-423a48551ada" width="15"/><img decoding="async" height="15" loading="lazy" src="blob:http://39.107.115.191/6f16ac03-4735-4a5b-94ba-bfdd850350d9" width="15"/></p>
+<p class="wp-block-paragraph">本文章仅代表个人安装方法，如有错误请大家指出</p>
+<p class="wp-block-paragraph">注意事项</p>
+<p class="wp-block-paragraph">    在实际应用中，使用GitHack应当遵守合法合规的原则，不得非法入侵他人服务器或未经允许分析私有数据。<br/>    请在自己的测试环境中演练，不要对不确定权限的网站运行此类工具。 ​</p>
+

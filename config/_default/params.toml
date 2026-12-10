@@ -6,11 +6,11 @@
 # FixIt 0.2.15 | CHANGED FixIt theme version
 version = "0.3.X" # e.g. "0.2.X", "0.2.15", "v0.2.15" etc.
 # site description
-description = "This is my new Hugo FixIt site"
+description = "sunempty 的个人博客，记录 Web 安全、CTF、技术学习与生活。保持好奇，持续记录。"
 # site keywords
-keywords = ["Hugo", "FixIt"]
+keywords = ["Web", "Java", "CTF", "学习笔记", "sunempty"]
 # site default theme ["light", "dark", "auto"]
-defaultTheme = "auto"
+defaultTheme = "dark"
 # which hash function used for SRI, when empty, no SRI is used
 # ["sha256", "sha384", "sha512", "md5"]
 fingerprint = ""
@@ -23,7 +23,7 @@ enablePWA = false
 # FixIt 0.2.14 | NEW whether to add external Icon for external links automatically
 externalIcon = false
 # FixIt 0.3.13 | NEW whether to capitalize titles
-capitalizeTitles = true
+capitalizeTitles = false
 # FixIt 0.3.0 | NEW whether to add site title to the title of every page
 # remember to set up your site title in `hugo.toml` (e.g. title = "title")
 withSiteTitle = true
@@ -38,11 +38,19 @@ summaryPlainify = false
 # You can turn it off, but we would really appreciate if you don’t, as this is a good way to watch FixIt's popularity on the rise.
 disableThemeInject = false
 
+# Enable after Discussions and the giscus app have been configured on GitHub.
+[interactiveComments]
+  enable = false
+  repo = "sun1028sun/sun1028sun.github.io"
+  repoId = "R_kgDOQgOCRA"
+  category = "Announcements"
+  categoryId = ""
+
 # Author Configuration
 [author]
-  name = "_sun_·empty."
+  name = "sunempty"
   email = "sz1310272435@163.com"
-  link = "https://sun1028.top"
+  link = "/"
 
 # FixIt 0.3.0 | NEW public Git repository information only then enableGitInfo is true
 [gitInfo]
@@ -58,11 +66,12 @@ disableThemeInject = false
 # App icon config
 [app]
   # optional site title override for the app when added to an iOS home screen or Android launcher
-  title = "Hugo FixIt Blog"
+  title = "sunempty"
   # whether to omit favicon resource links
-  noFavicon = false
+  # The custom head partial supplies our local SVG favicon.
+  noFavicon = true
   # modern SVG favicon to use in place of older style .png and .ico files
-  svgFavicon = ""
+  svgFavicon = "/favicon.svg"
   # Safari mask icon color
   iconColor = "#5bbad5"
   # Windows v8-10 tile color
@@ -116,13 +125,13 @@ disableThemeInject = false
     # URL of the LOGO
     logo = ""
     # title name
-    name = ""
+    name = "_sun_empty's blog"
     # you can add extra information before the name (HTML format is supported), such as icons
     pre = ""
     # you can add extra information after the name (HTML format is supported), such as icons
     post = ""
     # whether to use typeit animation for title name
-    typeit = false
+    typeit = true
   # FixIt 0.2.12 | NEW Header subtitle config
   [header.subtitle]
     # subtitle name
@@ -157,7 +166,7 @@ disableThemeInject = false
   since = 2025
   
   gov = ""
-  icp = ""
+  icp = '<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">鲁ICP备2025140415号</a>'
   license = '<a rel="license external nofollow noopener noreferrer" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a>'
   
   # 显示 "Powered by Hugo & FixIt"
@@ -172,8 +181,8 @@ disableThemeInject = false
     animate = true
     icon = "fa-solid fa-heartbeat"
     pre = "本站已运行"
-    # 之前这里是空的，必须填入准确时间格式
-    value = "2025-12-01T00:00:00+08:00" 
+    # Preserve the start date from the original WordPress footer.
+    value = "2024-12-05T16:31:03+08:00"
     
   # 页脚元素排序
   [footer.order]
@@ -187,11 +196,6 @@ disableThemeInject = false
 # 3. 必须在 [footer] 模块外面添加 [ibruce] 才能显示访问人数
 # 请确保这一段加在 [footer] 模块的下面
 # ----------------------------------------------------------------------
-[ibruce]
-  enable = true
-  enableSiteUV = true
-  enableSitePV = true
-  enablePagePV = true
 
 # FixIt 0.3.0 | NEW Archives page config (all pages of posts type)
 [archives]
@@ -250,13 +254,13 @@ disableThemeInject = false
     # Gravatar Email for preferred avatar in home page
     gravatarEmail = ""
     # URL of avatar shown in home page
-    avatarURL = "/img/s.jpg"
+    avatarURL = "/img/avatar.jpg"
     # FixIt 0.2.17 | NEW identifier of avatar menu link
-    avatarMenu = ""
+    avatarMenu = "about"
     # title shown in home page (HTML format is supported)
-    title = ""
+    title = "sunempty"
     # subtitle shown in home page (HTML format is supported)
-    subtitle = "This is my new Hugo FixIt site"
+    subtitle = "Keep Fighting."
     # whether to use typeit animation for subtitle
     typeit = true
     # whether to show social links
@@ -436,10 +440,10 @@ disableThemeInject = false
 
 # FixIt 0.3.10 | NEW Busuanzi count
 [busuanzi]
-  # whether to enable busuanzi count
-  enable = false
-  # busuanzi count core script source. Default is https://vercount.one/js
-  source = "https://vercount.one/js"
+  # The local loader skips previews and loads Vercount only on public domains.
+  enable = true
+  # Uses the official https://events.vercount.one/js endpoint after the hostname check.
+  source = "js/visits.js"
   # whether to show the site views
   siteViews = true
   # whether to show the page views
@@ -478,7 +482,7 @@ disableThemeInject = false
 
 # Cookie consent config
 [cookieconsent]
-  enable = true
+  enable = false
   # text strings used for Cookie consent banner
   [cookieconsent.content]
     message = ""
@@ -509,7 +513,7 @@ disableThemeInject = false
 # FixIt 0.2.14 | NEW Gravatar config
 [gravatar]
   # FixIt 0.2.18 | NEW Depends on the author's email, if the author's email is not set, the local avatar will be used
-  enable = true
+  enable = false
   # Gravatar host, default: "www.gravatar.com"
   host = "www.gravatar.com" # ["cravatar.cn", "gravatar.loli.net", ...]
   style = "" # ["", "mp", "identicon", "monsterid", "wavatar", "retro", "blank", "robohash"]
@@ -559,9 +563,7 @@ disableThemeInject = false
 # Custom partials must be stored in the /layouts/partials/ directory.
 # Depends on open custom blocks https://fixit.lruihao.cn/references/blocks/
 [customPartials]
-  head = [
-    "inject/fixit-docs-bookmark.html",
-  ]
+  head = ["sun/head.html"]
   profile = []
   aside = []
   comment = []
@@ -614,7 +616,7 @@ disableThemeInject = false
   # FixIt 0.3.0 | NEW whether to show link to report issue for the post
   linkToReport = true
   # FixIt 0.3.10 | CHANGED Page style ["narrow", "normal", "wide", ...]
-  pageStyle = "normal"
+  pageStyle = "wide"
   # FixIt 0.2.17 | CHANGED Auto Bookmark Support
   # If true, save the reading progress when closing the page.
   autoBookmark = false
@@ -677,7 +679,7 @@ disableThemeInject = false
         h6 = "{h2}.{h3}.{h4}.{h5}.{h6} {title}"
   # FixIt 0.2.16 | CHANGED KaTeX mathematical formulas (https://katex.org)
   [page.math]
-    enable = true
+    enable = false
     # default inline delimiter is $ ... $ and \( ... \)
     inlineLeftDelimiter = ""
     inlineRightDelimiter = ""

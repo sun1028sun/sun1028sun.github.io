@@ -1,0 +1,96 @@
+{
+  "title": "JAVA反射",
+  "date": "2025-07-24T02:40:12+08:00",
+  "lastmod": "2025-11-17T20:08:21+08:00",
+  "draft": false,
+  "url": "/2025/07/24/java反射/",
+  "wordpress_id": 576,
+  "wordpress_source": "https://sun1028.top/2025/07/24/java%e5%8f%8d%e5%b0%84/",
+  "description": "Java反射是一个强大的特性，允许程序在运行时查询，访问和修改类，接口，字段和方法的信息 反射提供了一种动态操 […]",
+  "categories": [
+    "JAVA",
+    "Web"
+  ],
+  "tags": []
+}
+
+<p class="wp-block-paragraph">Java反射是一个强大的特性，允许程序在运行时查询，访问和修改类，接口，字段和方法的信息</p>
+<p class="wp-block-paragraph">反射提供了一种动态操作类的能力，通过这种机制能够在运行时获得类的信息，并且运行时修改类的结构，调用类的方法，实例化对象等</p>
+<p class="wp-block-paragraph">先来个例子</p>
+<pre class="wp-block-preformatted">import java.util.*;<br/>import java.lang.reflect.*;<br/>​<br/>class Dog {<br/>    public void cry() {<br/>        System.out.println("汪汪！");<br/>    }<br/>}<br/>​<br/>class Person {<br/>    public void hi() {<br/>        System.out.println("你好，我是 Person！");<br/>    }<br/>}<br/>​<br/>public class Main {<br/>    public static void main(String[] args) throws Exception {<br/>        Scanner scanner = new Scanner(System.in); // 变量名小写<br/>        System.out.println("请输入 key（1 或 2）:");<br/>        String key = scanner.next();<br/>​<br/>        switch (key) {<br/>            case "1":<br/>                Dog dog = new Dog(); // 首字母大写<br/>                dog.cry();<br/>                break;<br/>            case "2":<br/>                Class&lt;?&gt; cls = Class.forName("Person"); // 反射获取类<br/>                Object obj = cls.getDeclaredConstructor().newInstance(); // 实例化对象<br/>                Method method = cls.getMethod("hi"); // 获取方法<br/>                method.invoke(obj); // 调用方法<br/>                break;<br/>            default:<br/>                System.out.println("无效的 key！");<br/>                break;<br/>        }<br/>    }<br/>}<br/>​</pre>
+<p class="wp-block-paragraph">在此之前要知道一个</p>
+<p class="wp-block-paragraph">静态和动态</p>
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>概念</th><th>静态（Static）</th><th>动态（Dynamic）</th></tr></thead><tbody><tr><td>发生时机</td><td>编译时（编译器确定）</td><td>运行时（程序运行时才决定）</td></tr><tr><td>示例</td><td><code>String.class</code>、方法重载、变量类型</td><td><code>str.getClass()</code>、多态调用、反射</td></tr><tr><td>优点</td><td>快、类型安全</td><td>灵活、可适应不确定情况</td></tr><tr><td>缺点</td><td>死板、无法适应运行时变化</td><td>慢一些，可能不安全（比如反射访问私有字段）</td></tr></tbody></table></figure>
+<h1 class="wp-block-heading">反射</h1>
+<h2 class="wp-block-heading">forName()</h2>
+<p class="wp-block-paragraph">可以获取对象</p>
+<pre class="wp-block-preformatted">Class.forName(classname) //获取classname类中的所有属性<br/>​</pre>
+<pre class="wp-block-preformatted">public class TEST1 {<br/>    public String name;<br/>    public int age;<br/>​<br/>    public static void main(String[] args) throws Exception {<br/>        Class&lt;?&gt; clazz = Class.forName("TEST1");<br/>        System.out.println("类名: " + clazz.getName());<br/>    }<br/>}</pre>
+<p class="wp-block-paragraph">Java的反射API提供了一系列的类和接口来操作Class对象</p>
+<ul class="wp-block-list">
+<li><strong><code>java.lang.Class</code></strong>：标识嘞的对象，提供了方法来获取类的字段、方法、构造函数等</li>
+<li><strong><code>java.lang.reflect.Field</code></strong>：表示类的字段（属性）。提供了访问和修改字段的能力</li>
+<li><strong><code>java.lang.reflect.Method</code></strong>：表示类的方法。提供了调用方法的能力</li>
+<li><strong><code>java.lang.reflect.Constructor</code></strong>：表示类的构造函数。提供了创建对象的能力</li>
+</ul>
+<h2 class="wp-block-heading">工作流程</h2>
+<ol class="wp-block-list">
+<li>获取Class对象</li>
+<li>获取成员信息</li>
+<li>操作成员</li>
+</ol>
+<h1 class="wp-block-heading">获取对象</h1>
+<h2 class="wp-block-heading">通过类字面量</h2>
+<pre class="wp-block-preformatted">Class&lt;?&gt; clazz = String.class</pre>
+<h2 class="wp-block-heading">通过对象实例</h2>
+<pre class="wp-block-preformatted">String str = "hello";<br/>Class&lt;?&gt; clazz = str.getClass();</pre>
+<h2 class="wp-block-heading">通过Class.forName()方法</h2>
+<pre class="wp-block-preformatted">Class&lt;?&gt; clazz = Class.forName("java.lang.String");</pre>
+<p class="wp-block-paragraph">代码示例</p>
+<pre class="wp-block-preformatted">public class Java_infect_test1 {<br/>    public static void main(String[] args) throws Exception {<br/>        Test sun = new Test();<br/>        Class&lt;?&gt; clazz = sun.getClass();<br/>        System.out.println(clazz); // 输出 class Test<br/>​<br/>        Class&lt;?&gt; clazz2 = Class.forName("Test"); <br/>        System.out.println(clazz2);<br/>    }<br/>}<br/>​<br/>class Test {<br/>}<br/>​</pre>
+<p class="wp-block-paragraph">对于<code>java.lang.String</code>，可以用<code>Class.forName("java.lang.String")</code>获取这个Class，但是其他两种方法不需要throws Exception，而这种方法由于运行时可能找不到指定的类，所以必须抛出异常</p>
+<p class="wp-block-paragraph">forName有两个函数重载</p>
+<ul class="wp-block-list">
+<li>Class forName(String name)</li>
+<li>Class forName(String name, <strong>boolean</strong> initialize, ClassLoader loader)</li>
+</ul>
+<pre class="wp-block-preformatted">Class.forName(className)<br/>// 等于<br/>Class.forName(className, true, currentLoader)</pre>
+<p class="wp-block-paragraph">默认情况下， forName 的第⼀个参数是类名；第⼆个参数表示是否初始化；第三个参数就 是 ClassLoader</p>
+<p class="wp-block-paragraph">ClassLoader 是什么呢？它就是⼀个“加载器”，告诉Java虚拟机如何加载这个类。关于这个点，后⾯还 有很多有趣的漏洞利⽤⽅法，这⾥先不展开说了。Java默认的 ClassLoader 就是根据类名来加载类， 这个类名是类完整路径，如 java.lang.Runtime</p>
+<p class="wp-block-paragraph">这里去看了狗哥的文章，引用一下狗哥的例子</p>
+<pre class="wp-block-preformatted">public class Java05_Reflect_test {<br/>    public static void main(String[] args) throws Exception {<br/>        new Test1();<br/>    }<br/>}<br/>​<br/>class Test1 {<br/>    public Test1() {<br/>        System.out.println("我是构造方法");<br/>    }<br/>​<br/>    static {<br/>        System.out.println("我是静态初始化块");<br/>    }<br/>​<br/>    {<br/>        System.out.println("我是实例初始块");<br/>    }<br/>}<br/>​<br/>运行结果：<br/>我是静态初始化块<br/>我是实例初始块<br/>我是构造方法</pre>
+<ul class="wp-block-list">
+<li>静态初始化块（<code>static {}</code>）在类被加载到 JVM 时执行，仅执行一次，只能访问静态成员，同时在任何对象创建之前执行。</li>
+<li>实例初始化块（<code>{}</code>）每次创建对象时，在构造方法之前执行。</li>
+<li>构造方法（<code>public ClassName() {}</code>）每次创建对象时，在实例初始化块之后执行</li>
+</ul>
+<p class="wp-block-paragraph">执行顺序如下：</p>
+<ol class="wp-block-list">
+<li>类加载，JVM发现<code>new Test1()</code>，需要先加载类，于是执行静态代码块，只执行一次，类加载时执行</li>
+<li>创建对象，JVM会创建一个新的实例，会先实现初始化块</li>
+<li>执行构造函数，最后执行构造器</li>
+</ol>
+<p class="wp-block-paragraph">即静态块 → 实例块 → 构造方法</p>
+<p class="wp-block-paragraph">而forName的这个参数就是控制静态初始化块的，可以看到它的优先级非常高，如果我们可以编写恶意类，就可以把恶意代码放在static{}里，然后用第二个参数直接对这个类进行调用</p>
+<p class="wp-block-paragraph">引用一下代码</p>
+<pre class="wp-block-preformatted">public class Java05_Reflect_test {<br/>    public static void main(String[] args) throws Exception {<br/>        Class&lt;?&gt; clazz = Class.forName("Test1");<br/>    }<br/>}<br/>​<br/>class Test1 {<br/>    public Test1() {<br/>        System.out.println("我是构造方法");<br/>    }<br/>​<br/>    static {<br/>        System.out.println("我先执行");<br/>    }<br/>​<br/>    {<br/>        System.out.println("我是实例初始块");<br/>    }<br/>}</pre>
+<h1 class="wp-block-heading">创建对象</h1>
+<p class="wp-block-paragraph">可以利用反射动态创建对象</p>
+<pre class="wp-block-preformatted">Class&lt;?&gt; clazz = Class.forName("java.lang.String");<br/>Object obj = clazz.getDeclaredConstructor().newInstance();</pre>
+<p class="wp-block-paragraph">dome</p>
+<pre class="wp-block-preformatted">import java.lang.reflect.InvocationTargetException;<br/>​<br/>public class reflect_01 {<br/>    public reflect_01() {<br/>        System.out.println("我是构造方法");<br/>    }<br/>​<br/>    static {<br/>        System.out.println("我先执行");<br/>    }<br/>​<br/>    {<br/>        System.out.println("我是实例初始块");<br/>    }<br/>}<br/>class Test01 {<br/>    public static void main(String[] args) throws ClassNotFoundException, NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {<br/>        Class&lt;?&gt; clazz = Class.forName("reflect_01");<br/>        Object obj = clazz.getDeclaredConstructor().newInstance();<br/>    }<br/>}<br/>​<br/>/*<br/>我先执行<br/>我是实例初始块<br/>我是构造方法<br/>*/</pre>
+<h1 class="wp-block-heading">通过反射访问字段</h1>
+<p class="wp-block-paragraph">获取类变量</p>
+<pre class="wp-block-preformatted">clazz.getField(String name)：获取公有字段（包括继承的）<br/>clazz.getDeclaredField(String name)：获取本类中声明的字段（包括私有字段）<br/>field.setAccessible(true)：允许访问私有字段<br/>field.get(Object obj)：获取字段值<br/>field.set(Object obj, Object value)：设置字段值</pre>
+<p class="wp-block-paragraph">dome</p>
+<p class="wp-block-paragraph">reflect_01.java</p>
+<pre class="wp-block-preformatted">​<br/>public class reflect_01 {<br/>​<br/>    private String name="salyfish";<br/>​<br/>    public String age;<br/>​<br/>    public reflect_01() {<br/>        System.out.println("我是构造方法");<br/>    }<br/>​<br/>    static {<br/>        System.out.println("我先执行");<br/>    }<br/>​<br/>    {<br/>        System.out.println("我是实例初始块");<br/>    }<br/>}</pre>
+<p class="wp-block-paragraph">Test01.java</p>
+<pre class="wp-block-preformatted">import java.lang.reflect.Field;<br/>import java.lang.reflect.InvocationTargetException;<br/>​<br/>class Test01 {<br/>    public static void main(String[] args) throws ClassNotFoundException, NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException, NoSuchFieldException {<br/>​<br/>        System.out.println("1. 准备加载 reflect_01 类...");<br/>​<br/>        Class&lt;?&gt; clazz = Class.forName("reflect_01");<br/>        System.out.println("2. 类加载完成。");<br/>​<br/>        System.out.println("3. 准备创建实例...");<br/>​<br/>        // 这会触发实例初始块，然后触发构造方法<br/>        Object obj = clazz.getDeclaredConstructor().newInstance();<br/>        System.out.println("4. 实例创建完成。");<br/>​<br/>​<br/>        Field ageField = clazz.getField("age");<br/>        System.out.println("5. 成功获取 public 字段: " + ageField.getName());<br/>​<br/>​<br/>        ageField.set(obj, "20");<br/>​<br/>​<br/>        System.out.println("6. 读取 'age' 字段的值: " + ageField.get(obj));<br/>​<br/>        System.out.println("--- 开始获取 private 字段 ---");<br/>​<br/>        Field nameField = clazz.getDeclaredField("name");<br/>​<br/>        nameField.setAccessible(true);<br/>​<br/>        Object nameValue = nameField.get(obj);<br/>​<br/>        System.out.println("7. 成功获取 'name' 字段的值: " + nameValue);<br/>    }<br/>}<br/>​<br/>/*<br/>1. 准备加载 reflect_01 类...<br/>我先执行<br/>2. 类加载完成。<br/>3. 准备创建实例...<br/>我是实例初始块<br/>我是构造方法<br/>4. 实例创建完成。<br/>5. 成功获取 public 字段: age<br/>6. 读取 'age' 字段的值: 30<br/>--- 开始获取 private 字段 ---<br/>7. 成功获取 'name' 字段的值: salyfish<br/>*/</pre>
+<h1 class="wp-block-heading">调用方法</h1>
+<pre class="wp-block-preformatted">clazz.getMethod(String name, Class… parameterTypes)：获取公有方法，包括继承的<br/>clazz.getDeclaredMethod(String name, Class… parameterTypes)：获取 本类声明的方法（包括私有方法）<br/>method.setAccessible(true)：允许访问私有方法<br/>method.invoke(Object obj, Object… args)：调用方法，第一个参数是对象，后面是传入方法的参数</pre>
+<p class="wp-block-paragraph">MethodDome</p>
+<pre class="wp-block-preformatted">// 文件名: TestDemo.java<br/>import java.lang.reflect.Constructor;<br/>import java.lang.reflect.Method;<br/>​<br/>public class TestDemo {<br/>​<br/>    // 为了简洁，我们直接 throws Exception<br/>    public static void main(String[] args) throws Exception {<br/>​<br/>        // --- 准备工作：获取 Class 对象和实例 ---<br/>        System.out.println("1. 加载 MethodDemo 类...");<br/>        Class&lt;?&gt; clazz = Class.forName("MethodDemo");<br/>​<br/>        System.out.println("2. 创建 MethodDemo 实例...");<br/>        Constructor&lt;?&gt; constructor = clazz.getDeclaredConstructor();<br/>        Object obj = constructor.newInstance(); // obj 就是一个 MethodDemo 实例<br/>        System.out.println("----------------------------------------");<br/>​<br/>​<br/>        // --- 场景 1 &amp; 3: 调用 public 方法 (getName) ---<br/>        System.out.println("-&gt; 场景 1/3: 调用 public, 无参, 有返回值 的 getName()");<br/>        <br/>        // 1. 获取 Method 对象: getDeclaredMethod(方法名, 参数类型...)<br/>        Method getNameMethod = clazz.getDeclaredMethod("getName");<br/>        <br/>        // 2. 调用方法: method.invoke(实例对象, 方法参数...)<br/>        // 因为 getName() 没有参数，所以 invoke 只需要传入实例 obj<br/>        Object returnValue = getNameMethod.invoke(obj);<br/>        <br/>        System.out.println("   getName() 的返回值: " + returnValue);<br/>        System.out.println("----------------------------------------");<br/>​<br/>​<br/>        // --- 场景 2: 调用 public 有参方法 (setInfo) ---<br/>        System.out.println("-&gt; 场景 2: 调用 public, 有参 的 setInfo()");<br/>        <br/>        // 1. 获取 Method 对象，必须指明参数类型<br/>        Method setInfoMethod = clazz.getDeclaredMethod("setInfo", String.class, int.class);<br/>        <br/>        // 2. 调用方法，传入实例 obj 和对应的参数<br/>        setInfoMethod.invoke(obj, "Salyfish", 99);<br/>        <br/>        // (验证一下) 我们再次调用 getName() 看看 name 是不是被改了<br/>        System.out.println("   (验证) 再次调用 getName(): " + getNameMethod.invoke(obj));<br/>        System.out.println("----------------------------------------");<br/>​<br/>​<br/>        // --- 场景 4: 调用 private 私有方法 (getSecret) ---<br/>        System.out.println("-&gt; 场景 4: 调用 private 的 getSecret()");<br/>        <br/>        // 1. 获取 private 方法<br/>        Method getSecretMethod = clazz.getDeclaredMethod("getSecret", String.class);<br/>        <br/>        // 2. 关键：解除私有方法的访问限制！<br/>        getSecretMethod.setAccessible(true);<br/>        <br/>        // 3. 调用，并传入参数 "SECRET:"<br/>        Object secretValue = getSecretMethod.invoke(obj, "SECRET:");<br/>        <br/>        System.out.println("   getSecret() 的返回值: " + secretValue);<br/>        System.out.println("----------------------------------------");<br/>​<br/>​<br/>        // --- 场景 5: 调用 public static 静态方法 (staticMethod) ---<br/>        System.out.println("-&gt; 场景 5: 调用 static 的 staticMethod()");<br/>        <br/>        // 1. 获取 static 方法<br/>        Method staticMethod = clazz.getDeclaredMethod("staticMethod");<br/>        <br/>        // 2. 调用 static 方法<br/>        // 关键：静态方法不属于任何实例，所以 invoke 的第一个参数传入 null<br/>        staticMethod.invoke(null);<br/>        <br/>        System.out.println("----------------------------------------");<br/>    }<br/>}</pre>
+<p class="wp-block-paragraph">TestDome</p>
+<pre class="wp-block-preformatted">import java.lang.reflect.Constructor;<br/>import java.lang.reflect.Method;<br/>​<br/>public class TestDome {<br/>​<br/>​<br/>    public static void main(String[] args) throws Exception {<br/>​<br/>​<br/>        System.out.println("1. 加载 MethodDemo 类...");<br/>        Class&lt;?&gt; clazz = Class.forName("MethodDome");<br/>​<br/>        System.out.println("2. 创建 MethodDemo 实例...");<br/>        Constructor&lt;?&gt; constructor = clazz.getDeclaredConstructor();<br/>        Object obj = constructor.newInstance();<br/>        System.out.println("----------------------------------------");<br/>​<br/>​<br/>​<br/>        System.out.println("-&gt; 场景 1/3: 调用 public, 无参, 有返回值 的 getName()");<br/>​<br/>​<br/>        Method getNameMethod = clazz.getDeclaredMethod("getName");<br/>​<br/>​<br/>​<br/>        Object returnValue = getNameMethod.invoke(obj);<br/>​<br/>        System.out.println("   getName() 的返回值: " + returnValue);<br/>        System.out.println("----------------------------------------");<br/>​<br/>​<br/>​<br/>        System.out.println("-&gt; 场景 2: 调用 public, 有参 的 setInfo()");<br/>​<br/>​<br/>        Method setInfoMethod = clazz.getDeclaredMethod("setInfo", String.class, int.class);<br/>​<br/>​<br/>        setInfoMethod.invoke(obj, "Salyfish", 99);<br/>​<br/>​<br/>        System.out.println("   (验证) 再次调用 getName(): " + getNameMethod.invoke(obj));<br/>        System.out.println("----------------------------------------");<br/>​<br/>​<br/>​<br/>        System.out.println("-&gt; 场景 4: 调用 private 的 getSecret()");<br/>​<br/>​<br/>        Method getSecretMethod = clazz.getDeclaredMethod("getSecret", String.class);<br/>​<br/>​<br/>        getSecretMethod.setAccessible(true);<br/>​<br/>​<br/>        Object secretValue = getSecretMethod.invoke(obj, "SECRET:");<br/>​<br/>        System.out.println("   getSecret() 的返回值: " + secretValue);<br/>        System.out.println("----------------------------------------");<br/>​<br/>​<br/>​<br/>        System.out.println("-&gt; 场景 5: 调用 static 的 staticMethod()");<br/>​<br/>​<br/>        Method staticMethod = clazz.getDeclaredMethod("staticMethod");<br/>​<br/>​<br/>        staticMethod.invoke(null);<br/>​<br/>        System.out.println("----------------------------------------");<br/>    }<br/>}<br/>​<br/>/*<br/>1. 加载 MethodDemo 类...<br/>2. 创建 MethodDemo 实例...<br/>MethodDemo 的无参构造函数被调用<br/>----------------------------------------<br/>-&gt; 场景 1/3: 调用 public, 无参, 有返回值 的 getName()<br/>...getName() 被调用...<br/>   getName() 的返回值: Default User<br/>----------------------------------------<br/>-&gt; 场景 2: 调用 public, 有参 的 setInfo()<br/>...setInfo(String, int) 被调用, 设置为: Salyfish, 99<br/>...getName() 被调用...<br/>   (验证) 再次调用 getName(): Salyfish<br/>----------------------------------------<br/>-&gt; 场景 4: 调用 private 的 getSecret()<br/>...private getSecret(String) 被调用...<br/>   getSecret() 的返回值: SECRET: Salyfish is 99 years old.<br/>----------------------------------------<br/>-&gt; 场景 5: 调用 static 的 staticMethod()<br/>...public static staticMethod() 被调用...<br/>----------------------------------------<br/>*/</pre>
+

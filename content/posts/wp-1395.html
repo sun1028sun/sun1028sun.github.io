@@ -1,0 +1,758 @@
+{
+  "title": "Spring",
+  "date": "2026-05-29T21:19:29+08:00",
+  "lastmod": "2026-10-15T14:01:11+08:00",
+  "draft": false,
+  "url": "/2026/05/29/spring/",
+  "wordpress_id": 1395,
+  "wordpress_source": "https://sun1028.top/2026/05/29/spring/",
+  "description": "Spring更像是一种生态，Spring的一个最大的目的就是使JAVA EE开发更加容易，所以也可以将其理解为 […]",
+  "categories": [
+    "JAVA"
+  ],
+  "tags": [
+    "Spring"
+  ]
+}
+
+<p class="wp-block-paragraph">Spring更像是一种生态，Spring的一个最大的目的就是使JAVA EE开发更加容易，所以也可以将其理解为Spring是一个提供了更完善开发环境的一个框架</p>
+<h1 class="wp-block-heading">Spring 的特性和优势</h1>
+<p class="wp-block-paragraph">从特性来看</p>
+<ul class="wp-block-list">
+<li>非侵入式：基于Spring开发的应用中的对象可以不依赖于Spring的API</li>
+<li>控制反转：IOC——Inversion of Control，指的是将对象的创建权交给 Spring 去创建。使用 Spring 之前，对象的创建都是由我们自己在代码中new创建。而使用 Spring 之后。对象的创建都是给了 Spring 框架</li>
+<li>依赖注入：DI——Dependency Injection，是指依赖的对象不需要手动调用 setXX 方法去设置，而是通过配置赋值</li>
+<li>面向切面编程：Aspect Oriented Programming——AOP</li>
+<li>容器：Spring 是一个容器，因为它包含并且管理应用对象的生命周期</li>
+<li>组件化：Spring 实现了使用简单的组件配置组合成一个复杂的应用。在 Spring 中可以使用XML和Java注解组合这些对象</li>
+<li>一站式：在 IOC 和 AOP 的基础上可以整合各种企业应用的开源框架和优秀的第三方类库（实际上 Spring 自身也提供了表现层的 SpringMVC 和持久层的 Spring JDBC）</li>
+</ul>
+<p class="wp-block-paragraph">其中重点是控制反转和依赖注入（DI），那么Spring到底是如何进行创建对象和注入的呢？<br/>在loC中，Spring容器会负责创建对象并注入依赖关系</p>
+<p class="wp-block-paragraph">在 Spring 框架中，构成应用程序骨干并由 Spring IoC 容器管理的对象称为 bean。bean 是由 Spring IoC 容器实例化、组装和管理的对象。除此之外，bean 只是应用程序中众多对象之一，bean 及其依赖关系都反映在容器使用的配置元数据中</p>
+<p class="wp-block-paragraph">根据官方文档中的<br/><img alt="image.png" decoding="async" loading="lazy" src="/media/remote/25b297afb403c17f99d98884.png"/><br/>基于注释去进行容器配置</p>
+<p class="wp-block-paragraph">loC的写法</p>
+<pre class="wp-block-code"><code>@Autowired
+UserService userService;
+
+
+/*
+命名习惯
+UserService       用户业务逻辑
+UserRepository    用户数据库访问
+UserController    用户接口控制器
+*/
+</code></pre>
+<p class="wp-block-paragraph">DI只是IoC里面对依赖和对象的具体处理方式，让agent帮我整理了一下创建对象/注入对象等的例子</p>
+<pre class="wp-block-code"><code>package demo;  
+  
+import org.springframework.beans.BeansException;  
+import org.springframework.beans.factory.FactoryBean;  
+import org.springframework.beans.factory.annotation.Autowired;  
+import org.springframework.beans.factory.config.ConfigurableBeanFactory;  
+import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;  
+import org.springframework.beans.factory.support.BeanDefinitionBuilder;  
+import org.springframework.beans.factory.support.BeanDefinitionRegistry;  
+import org.springframework.beans.factory.support.BeanDefinitionRegistryPostProcessor;  
+import org.springframework.context.ApplicationContext;  
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;  
+import org.springframework.context.annotation.Bean;  
+import org.springframework.context.annotation.ComponentScan;  
+import org.springframework.context.annotation.Configuration;  
+import org.springframework.context.annotation.Import;  
+import org.springframework.context.annotation.Scope;  
+import org.springframework.stereotype.Component;  
+import org.springframework.stereotype.Controller;  
+import org.springframework.stereotype.Repository;  
+import org.springframework.stereotype.Service;  
+  
+import java.util.UUID;  
+  
+@Configuration  
+@ComponentScan(basePackageClasses = SpringCreateObjectWaysDemo.class)  
+@Import({  
+        ImportedPlainBean.class,  
+        ImportedConfig.class  
+})  
+public class SpringCreateObjectWaysDemo {  
+  
+    public static void main(String[] args) {  
+        AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext();  
+  
+        // 方式10：直接把一个现成对象塞进 Spring 单例池  
+        context.getBeanFactory().registerSingleton(  
+                "way10_registerSingleton",  
+                new RegisterSingletonBean()  
+        );  
+  
+        // 方式11：用 GenericApplicationContext.registerBean 注册 Bean        context.registerBean(  
+                "way11_registerBeanApi",  
+                RegisterBeanApiBean.class,  
+                RegisterBeanApiBean::new  
+        );  
+  
+        context.register(SpringCreateObjectWaysDemo.class);  
+        context.refresh();  
+  
+        show(context, "way1_component");  
+        show(context, "way2_service");  
+        show(context, "way3_repository");  
+        show(context, "way4_controller");  
+        show(context, "way5_beanMethod");  
+        showType(context, ImportedPlainBean.class);  
+        show(context, "way7_importedBeanMethod");  
+        show(context, "way8_factoryBean");  
+        show(context, "&amp;way8_factoryBean");  
+        show(context, "way9_beanDefinition");  
+        show(context, "way10_registerSingleton");  
+        show(context, "way11_registerBeanApi");  
+        show(context, "way12_prototypeBean");  
+        show(context, "way13_constructorInjection");  
+        show(context, "way14_fieldInjection");  
+        show(context, "way15_setterInjection");  
+  
+  
+        context.close();  
+    }  
+  
+    // 方式5：@Bean 方法创建对象  
+    @Bean("way5_beanMethod")  
+    public BeanMethodBean beanMethodBean() {  
+        return new BeanMethodBean();  
+    }  
+  
+    private static void show(ApplicationContext context, String beanName) {  
+        Object bean = context.getBean(beanName);  
+        System.out.println(beanName + " -&gt; " + bean.getClass().getName());  
+    }  
+  
+    private static void showType(ApplicationContext context, Class&lt;?&gt; type) {  
+        Object bean = context.getBean(type);  
+        System.out.println(type.getSimpleName() + " -&gt; " + bean.getClass().getName());  
+    }  
+}  
+  
+// 方式1：@Component 创建 Bean@Component("way1_component")  
+class ComponentBean {  
+}  
+  
+// 方式2：@Service 创建 Bean，本质上也是 @Component，语义是业务层  
+@Service("way2_service")  
+class ServiceBean {  
+}  
+  
+// 方式3：@Repository 创建 Bean，本质上也是 @Component，语义是数据库访问层  
+@Repository("way3_repository")  
+class RepositoryBean {  
+}  
+  
+// 方式4：@Controller 创建 Bean，本质上也是 @Component，语义是 Web 控制器  
+@Controller("way4_controller")  
+class ControllerBean {  
+}  
+  
+class BeanMethodBean {  
+}  
+  
+// 方式6：通过 @Import 直接导入普通类  
+class ImportedPlainBean {  
+}  
+  
+// 方式7：通过 @Import 导入配置类，再由配置类里的 @Bean 创建对象  
+@Configuration  
+class ImportedConfig {  
+    @Bean("way7_importedBeanMethod")  
+    public ImportedBeanMethodBean importedBeanMethodBean() {  
+        return new ImportedBeanMethodBean();  
+    }  
+}  
+  
+class ImportedBeanMethodBean {  
+}  
+  
+// 方式8：FactoryBean 创建对象  
+@Component("way8_factoryBean")  
+class CarFactoryBean implements FactoryBean&lt;Car&gt; {  
+  
+    @Override  
+    public Car getObject() {  
+        return new Car("created by FactoryBean");  
+    }  
+  
+    @Override  
+    public Class&lt;?&gt; getObjectType() {  
+        return Car.class;  
+    }  
+  
+    @Override  
+    public boolean isSingleton() {  
+        return true;  
+    }  
+}  
+  
+class Car {  
+    private final String source;  
+  
+    public Car(String source) {  
+        this.source = source;  
+    }  
+  
+    @Override  
+    public String toString() {  
+        return "Car{source='" + source + "'}";  
+    }  
+}  
+  
+// 方式9：BeanDefinitionRegistryPostProcessor 动态注册 BeanDefinition@Component  
+class DynamicBeanRegistrar implements BeanDefinitionRegistryPostProcessor {  
+  
+    @Override  
+    public void postProcessBeanDefinitionRegistry(BeanDefinitionRegistry registry)  
+            throws BeansException {  
+  
+        registry.registerBeanDefinition(  
+                "way9_beanDefinition",  
+                BeanDefinitionBuilder  
+                        .genericBeanDefinition(DynamicRegisteredBean.class)  
+                        .getBeanDefinition()  
+        );  
+    }  
+  
+    @Override  
+    public void postProcessBeanFactory(ConfigurableListableBeanFactory beanFactory)  
+            throws BeansException {  
+    }  
+}  
+  
+class DynamicRegisteredBean {  
+}  
+  
+class RegisterSingletonBean {  
+}  
+  
+class RegisterBeanApiBean {  
+}  
+  
+// 方式12：prototype，每次从容器拿都会创建新对象  
+@Component("way12_prototypeBean")  
+@Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)  
+class PrototypeBean {  
+    private final String id = UUID.randomUUID().toString();  
+  
+    @Override  
+    public String toString() {  
+        return "PrototypeBean{id='" + id + "'}";  
+    }  
+}  
+  
+// 方式13：@Lookup，让 Spring 动态返回 prototype Bean  
+// 下面三个不是“注册 Bean 的方式”，而是 Spring 创建 Bean 时常见的依赖注入方式  
+  
+// 方式14：构造器注入，推荐  
+@Component("way13_constructorInjection")  
+class ConstructorInjectionBean {  
+    private final ComponentBean componentBean;  
+  
+    public ConstructorInjectionBean(ComponentBean componentBean) {  
+        this.componentBean = componentBean;  
+    }  
+}  
+  
+// 方式15：字段注入，不推荐，但能用  
+@Component("way14_fieldInjection")  
+class FieldInjectionBean {  
+    @Autowired  
+    private ComponentBean componentBean;  
+}  
+  
+// 方式16：Setter 注入，适合可选依赖  
+@Component("way15_setterInjection")  
+class SetterInjectionBean {  
+    private ComponentBean componentBean;  
+  
+    @Autowired  
+    public void setComponentBean(ComponentBean componentBean) {  
+        this.componentBean = componentBean;  
+    }  
+}
+</code></pre>
+<p class="wp-block-paragraph">输出</p>
+<pre class="wp-block-code"><code>way1_component -&gt; demo.ComponentBean
+way2_service -&gt; demo.ServiceBean
+way3_repository -&gt; demo.RepositoryBean
+way4_controller -&gt; demo.ControllerBean
+way5_beanMethod -&gt; demo.BeanMethodBean
+ImportedPlainBean -&gt; demo.ImportedPlainBean
+way7_importedBeanMethod -&gt; demo.ImportedBeanMethodBean
+way8_factoryBean -&gt; demo.Car
+&amp;way8_factoryBean -&gt; demo.CarFactoryBean
+way9_beanDefinition -&gt; demo.DynamicRegisteredBean
+way10_registerSingleton -&gt; demo.RegisterSingletonBean
+way11_registerBeanApi -&gt; demo.RegisterBeanApiBean
+way12_prototypeBean -&gt; demo.PrototypeBean
+way13_constructorInjection -&gt; demo.ConstructorInjectionBean
+way14_fieldInjection -&gt; demo.FieldInjectionBean
+way15_setterInjection -&gt; demo.SetterInjectionBean
+
+进程已结束，退出代码为 0
+</code></pre>
+<h1 class="wp-block-heading">AOP（面向切面编程）</h1>
+<p class="wp-block-paragraph">Spring 框架通过定义切面, 通过拦截切点实现了不同业务模块的解耦，这个就叫**面向切面编程 – Aspect Oriented Programming (AOP)<br/>Spring Framework 提供了 Spring AOP 来实现</p>
+<p class="wp-block-paragraph">AOP常见术语</p>
+<ul class="wp-block-list">
+<li><strong>连接点（Jointpoint）</strong>：表示需要在程序中插入横切关注点的扩展点，<strong>连接点可能是类初始化、方法执行、方法调用、字段调用或处理异常等等</strong>，Spring只支持方法执行连接点，在AOP中表示为<strong>在哪里干</strong>；<br/></li>
+<li><strong>切入点（Pointcut）</strong>： 选择一组相关连接点的模式，即可以认为连接点的集合，Spring支持perl5正则表达式和AspectJ切入点模式，Spring默认使用AspectJ语法，在AOP中表示为<strong>在哪里干的集合</strong>；<br/></li>
+<li><strong>通知（Advice）</strong>：在连接点上执行的行为，通知提供了在AOP中需要在切入点所选择的连接点处进行扩展现有行为的手段；包括前置通知（before advice）、后置通知(after advice)、环绕通知（around advice），在Spring中通过代理模式实现AOP，并通过拦截器模式以环绕连接点的拦截器链织入通知；在AOP中表示为<strong>干什么</strong>；<br/></li>
+<li><strong>方面/切面（Aspect）</strong>：横切关注点的模块化，比如上边提到的日志组件。可以认为是通知、引入和切入点的组合；在Spring中可以使用Schema和@AspectJ方式进行组织实现；在AOP中表示为<strong>在哪干和干什么集合</strong>；<br/></li>
+<li><strong>引入（inter-type declaration）</strong>：也称为内部类型声明，为已有的类添加额外新的字段或方法，Spring允许引入新的接口（必须对应一个实现）到所有被代理对象（目标对象）, 在AOP中表示为<strong>干什么（引入什么）</strong>；<br/></li>
+<li><strong>目标对象（Target Object）</strong>：需要被织入横切关注点的对象，即该对象是切入点选择的对象，需要被通知的对象，从而也可称为被通知对象；由于Spring AOP 通过代理模式实现，从而这个对象永远是被代理对象，在AOP中表示为<strong>对谁干</strong>；<br/></li>
+<li><strong>织入（Weaving）</strong>：把切面连接到其它的应用程序类型或者对象上，并创建一个被通知的对象。这些可以在编译时（例如使用AspectJ编译器），类加载时和运行时完成。Spring和其他纯Java AOP框架一样，在运行时完成织入。在AOP中表示为<strong>怎么实现的</strong>；<br/></li>
+<li><strong>AOP代理（AOP Proxy）</strong>：AOP框架使用代理模式创建的对象，从而实现在连接点处插入通知（即应用切面），就是通过代理来对目标对象应用切面。在Spring中，AOP代理可以用JDK动态代理或CGLIB代理实现，而通过拦截器模型应用切面</li>
+</ul>
+<p class="wp-block-paragraph">如何简单理解切面？<br/>比如我们有100个业务方法，但是后面老板突然要求说每个方法执行前都要打印日志，那么切面存在的意义就是，不用我们对每个方法去加上日志输出，而是写一处就可以在那100个方法里自动生效</p>
+<p class="wp-block-paragraph">写一个简单的AOP示例<br/>我这里为了方便直接启用了一个Spring boot项目<br/>项目结构</p>
+<pre class="wp-block-code"><code>├── src
+│   ├── main
+│   │   ├── java
+│   │   │   └── org
+│   │   │       └── example
+│   │   │           └── spring
+│   │   │               ├── Application.java
+│   │   │               ├── LogAspect.java
+│   │   │               └── UserService.java
+│   │   └── resources
+│   │       ├── application.properties
+│   │       ├── static
+│   │       └── templates
+│   └── test
+│       └── java
+│           └── org
+│               └── example
+│                   └── spring
+│                       └── ApplicationTests.java
+</code></pre>
+<p class="wp-block-paragraph">配置类<br/>Application.java</p>
+<pre class="wp-block-code"><code>package org.example.spring;  
+  
+import org.springframework.boot.SpringApplication;  
+import org.springframework.boot.autoconfigure.SpringBootApplication;  
+  
+@SpringBootApplication  
+//@SpringBootConfiguration  
+//本质就是 @Configuration，标明当前类是配置类  
+public class Application {  
+  
+    public static void main(String[] args) {  
+        SpringApplication.run(Application.class, args);  
+    }  
+    //SpringApplication.run(...)：启动整个 Spring Boot 应用  
+    //  
+    //Application.class：告诉 Spring "把这个类作为主配置类，从这里开始加载一切"  
+    //    //args：把命令行参数传进去  
+}
+</code></pre>
+<p class="wp-block-paragraph">Bean<br/>UserService.java</p>
+<pre class="wp-block-code"><code>package org.example.spring;  
+  
+import org.springframework.stereotype.Service;  
+  
+@Service  
+public class UserService {  
+  
+    public void addUser() {  
+        System.out.println("添加用户");  
+    }  
+}
+</code></pre>
+<p class="wp-block-paragraph">切面<br/>LogPect.java</p>
+<pre class="wp-block-code"><code>package org.example.spring;  
+  
+import org.aspectj.lang.annotation.Aspect;  
+import org.aspectj.lang.annotation.Before;  
+import org.springframework.stereotype.Component;  
+  
+@Aspect  
+@Component  
+public class LogAspect {  
+  
+    @Before("execution(* org.example.spring.UserService.addUser(..))")  
+    public void before() {  
+        System.out.println("日志记录");  
+    }  
+}
+</code></pre>
+<p class="wp-block-paragraph">测试类</p>
+<pre class="wp-block-code"><code>package org.example.spring;  
+  
+import org.junit.jupiter.api.Test;  
+import org.springframework.beans.factory.annotation.Autowired;  
+import org.springframework.boot.test.context.SpringBootTest;  
+  
+@SpringBootTest  
+class ApplicationTests {  
+  
+    @Autowired  
+    private UserService userService;  
+    //把容器里的 UserService Bean 注入到测试类中。这里能注入成功，说明 UserService 肯定被 @Service 之类注解标记，且被组件扫描到了  
+  
+    @Test  
+    void addUserTriggersLogAspect() {  
+        userService.addUser();  
+    }  
+    //  
+  
+}
+</code></pre>
+<figure class="wp-block-image"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/media/remote/08d887d3ed3e094b8db8fb42.png"><img alt="image.png" class="lazyload lazyload-style-1" data-original="/media/remote/08d887d3ed3e094b8db8fb42.png" decoding="async" loading="lazy" src="/media/remote/08d887d3ed3e094b8db8fb42.png"/></div></figure>
+<p class="wp-block-paragraph"><strong>核心注解</strong></p>
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>注解</th><th>作用</th><th>常用程度</th></tr></thead><tbody><tr><td>@Aspect</td><td>声明当前类是切面类</td><td>非常常用</td></tr><tr><td>@Component</td><td>把切面类交给 Spring 管理</td><td>非常常用</td></tr><tr><td>@Pointcut</td><td>定义可复用的切入点表达式</td><td>常用</td></tr><tr><td>@Before</td><td>目标方法执行前执行</td><td>常用</td></tr><tr><td>@After</td><td>目标方法结束后执行，不管成功还是异常</td><td>常用</td></tr><tr><td>@AfterReturning</td><td>目标方法正常返回后执行</td><td>常用</td></tr><tr><td>@AfterThrowing</td><td>目标方法抛异常后执行</td><td>常用</td></tr><tr><td>@Around</td><td>环绕通知，可以控制目标方法是否执行</td><td>强大，也常用</td></tr><tr><td>@EnableAspectJAutoProxy</td><td>开启 AOP 代理功能</td><td>普通 Spring 常用，Spring Boot 通常自动配置</td></tr><tr><td>@Order</td><td>控制多个切面的执行顺序</td><td>多切面时常用</td></tr></tbody></table></figure>
+<h1 class="wp-block-heading">Spring组件</h1>
+<figure class="wp-block-image"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/media/remote/f591e59fc025cfb1a46554e6.png"><img alt="image.png" class="lazyload lazyload-style-1" data-original="/media/remote/f591e59fc025cfb1a46554e6.png" decoding="async" loading="lazy" src="/media/remote/f591e59fc025cfb1a46554e6.png"/></div></figure>
+<p class="wp-block-paragraph">以上几乎包含了Spring所有模块</p>
+<h2 class="wp-block-heading">Core Container</h2>
+<p class="wp-block-paragraph">核心容器由 Beans 模块、Core 核心模块、Context 上下文模块和 SpEL 表达式语言模块组成<br/>简单介绍一下：</p>
+<ul class="wp-block-list">
+<li>Core 模块
+<ul class="wp-block-list">
+<li>Core 是 Spring 基础的核心模块，提供框架的底层能力，例如资源访问、类型转换、工具类等</li>
+<li>其他模块很多功能都依赖 Core 模块</li>
+</ul>
+</li>
+<li>Beans 模块
+<ul class="wp-block-list">
+<li>Beans 模块负责对象的创建、配置和管理，是 Spring IoC 容器的重要基础</li>
+<li>我们平时说的 Bean、依赖注入、BeanFactory 等概念都和它有关</li>
+</ul>
+</li>
+<li>Context 模块
+<ul class="wp-block-list">
+<li>Context 模块建立在 Core 和 Beans 之上，提供更高级的容器功能</li>
+<li>常用的 ApplicationContext 就属于这个模块，它支持国际化、事件发布、资源加载、注解配置等功能</li>
+</ul>
+</li>
+<li>SpEL 模块
+<ul class="wp-block-list">
+<li>SpEL 是 Spring Expression Language，中文叫 Spring 表达式语言</li>
+<li>它可以在运行时解析表达式，用来读取对象属性、调用方法、进行逻辑判断等，常见于配置文件和注解中</li>
+</ul>
+</li>
+</ul>
+<h2 class="wp-block-heading">Data Access/Integration（数据访问／集成）</h2>
+<p class="wp-block-paragraph">数据访问／集成层包括 JDBC、ORM、OXM、JMS 和 Transactions 模块</p>
+<ul class="wp-block-list">
+<li>JDBC 模块
+<ul class="wp-block-list">
+<li>JDBC 模块对原生 JDBC 进行了封装，简化了数据库操作</li>
+<li>它可以减少重复代码，例如创建连接、释放资源、处理异常等</li>
+</ul>
+</li>
+<li>ORM 模块
+<ul class="wp-block-list">
+<li>ORM 模块用于整合对象关系映射框架，例如 Hibernate、JPA、MyBatis 等</li>
+<li>它可以让 Java 对象和数据库表之间进行映射，简化数据库开发</li>
+</ul>
+</li>
+<li>OXM 模块
+<ul class="wp-block-list">
+<li>OXM 是 Object XML Mapping，对象 XML 映射</li>
+<li>它用于 Java 对象和 XML 数据之间的转换，常用于 XML 数据处理场景</li>
+</ul>
+</li>
+<li>JMS 模块
+<ul class="wp-block-list">
+<li>JMS 是 Java Message Service，Java 消息服务。</li>
+<li>Spring 的 JMS 模块用于支持消息队列，方便应用之间通过消息进行异步通信</li>
+</ul>
+</li>
+<li>Transactions 模块
+<ul class="wp-block-list">
+<li>Transactions 是事务模块，用于管理数据库事务</li>
+<li>它支持声明式事务，例如使用 @Transactional 控制方法的事务提交和回滚</li>
+</ul>
+</li>
+</ul>
+<h2 class="wp-block-heading">Web模块</h2>
+<p class="wp-block-paragraph">Spring 的 Web 层包括 Web、Servlet、WebSocket 和 Webflux 组件</p>
+<ul class="wp-block-list">
+<li>Web 模块：
+<ul class="wp-block-list">
+<li>提供了基本的 Web 开发集成特性，例如多文件上传功能、使用的 Servlet 监听器的 IOC 容器初始化以及 Web 应用上下文</li>
+</ul>
+</li>
+<li>Servlet 模块：
+<ul class="wp-block-list">
+<li>提供了一个 Spring MVC Web 框架实现。Spring MVC 框架提供了基于注解的请求资源注入、更简单的数据绑定、数据验证等及一套非常易用的 JSP 标签，完全无缝与 Spring 其他技术协作</li>
+</ul>
+</li>
+<li>WebSocket 模块：
+<ul class="wp-block-list">
+<li>提供了简单的接口，用户只要实现响应的接口就可以快速的搭建 WebSocket Server，从而实现双向通讯</li>
+</ul>
+</li>
+<li>Webflux 模块：
+<ul class="wp-block-list">
+<li>Spring WebFlux 是 Spring Framework 5.x中引入的新的响应式web框架。与Spring MVC不同，它不需要Servlet API，是完全异步且非阻塞的，并且通过Reactor项目实现了Reactive Streams规范。Spring WebFlux 用于创建基于事件循环执行模型的完全异步且非阻塞的应用程序</li>
+</ul>
+</li>
+<li>Portlet 模块：提供了在 Portlet 环境中使用 MVC 实现，类似 Web-Servlet 模块的功能</li>
+</ul>
+<h2 class="wp-block-heading">Test测试模块</h2>
+<p class="wp-block-paragraph">主要用来测试的框架，其中包含了spring-test</p>
+<h1 class="wp-block-heading">Spring MVC</h1>
+<h2 class="wp-block-heading">Spring MVC是什么？</h2>
+<p class="wp-block-paragraph">是Spring提供的Web开发框架，主要用于开发Web应用和REST接口<br/>MVC分别代表：Model模型，View视图，Controller控制器<br/>简单来说就是将Web层进行解耦，业务、逻辑、页面分离，各司其职</p>
+<h2 class="wp-block-heading">Spring MVC 的核心思想</h2>
+<ul class="wp-block-list">
+<li>用户发送请求</li>
+<li>Spring MVC 接收请求</li>
+<li>找到对应的 Controller 方法</li>
+<li>执行业务逻辑</li>
+<li>返回页面或 JSON 数据</li>
+</ul>
+<h2 class="wp-block-heading">Spring MVC 的执行流程</h2>
+<pre class="wp-block-code"><code>- 浏览器发送请求，例如：
+    http://localhost:8080/user/add
+- 请求先到达 DispatcherServlet
+- DispatcherServlet 是 Spring MVC 的前端控制器，负责统一接收所有请求
+- 它根据请求路径找到对应的 Controller
+- Controller 调用 Service 处理业务逻辑
+- Service 返回处理结果
+- Controller 再返回视图页面或 JSON 数据
+- Spring MVC 将结果响应给浏览器
+</code></pre>
+<h2 class="wp-block-heading">常用注解</h2>
+<ul class="wp-block-list">
+<li><strong>@Controller</strong>
+<ul class="wp-block-list">
+<li>标记一个类是控制器</li>
+<li>通常用于返回页面</li>
+</ul>
+</li>
+<li><strong>@RestController</strong>
+<ul class="wp-block-list">
+<li>等价于 @Controller + @ResponseBody</li>
+<li>通常用于返回 JSON 数据</li>
+</ul>
+</li>
+<li><strong>@RequestMapping</strong>
+<ul class="wp-block-list">
+<li>用于映射请求路径</li>
+<li>可以写在类上，也可以写在方法上</li>
+</ul>
+</li>
+<li><strong>@GetMapping</strong>
+<ul class="wp-block-list">
+<li>处理 GET 请求</li>
+</ul>
+</li>
+<li><strong>@PostMapping</strong>
+<ul class="wp-block-list">
+<li>处理 POST 请求</li>
+</ul>
+</li>
+<li><strong>@PutMapping</strong>
+<ul class="wp-block-list">
+<li>处理 PUT 请求</li>
+</ul>
+</li>
+<li><strong>@DeleteMapping</strong>
+<ul class="wp-block-list">
+<li>处理 DELETE 请求</li>
+</ul>
+</li>
+<li><strong>@RequestParam</strong>
+<ul class="wp-block-list">
+<li>获取请求参数</li>
+<li>例如：?name=Tom</li>
+</ul>
+</li>
+<li><strong>@PathVariable</strong>
+<ul class="wp-block-list">
+<li>获取路径参数</li>
+<li>例如：/user/1</li>
+</ul>
+</li>
+<li><strong>@RequestBody</strong>
+<ul class="wp-block-list">
+<li>接收请求体中的 JSON 数据</li>
+</ul>
+</li>
+<li><strong>@ResponseBody</strong>
+<ul class="wp-block-list">
+<li>将方法返回值直接写入响应体</li>
+</ul>
+</li>
+</ul>
+<h1 class="wp-block-heading">Spring Boot</h1>
+<h2 class="wp-block-heading">Spring Boot 是什么？</h2>
+<ul class="wp-block-list">
+<li>Spring Boot 是基于 Spring 的快速开发框架</li>
+<li>它不是用来替代 Spring，而是用来简化 Spring 项目的创建、配置和运行</li>
+<li>使用 Spring Boot 可以少写很多 XML 配置和重复配置</li>
+<li>它的核心目标是让开发者更快地搭建一个可以运行的 Spring 项目</li>
+</ul>
+<h2 class="wp-block-heading">Spring Boot 和 Spring 的关系</h2>
+<ul class="wp-block-list">
+<li>Spring 是基础框架，提供 IoC、AOP、事务、MVC 等核心能力</li>
+<li>Spring Boot 是对 Spring 的进一步封装</li>
+<li>Spring Boot 帮我们自动配置 Spring 项目</li>
+<li>Spring Boot 让 Spring 项目可以更快启动、更少配置、更容易部署<br/>Spring Boot 主要解决的问题</li>
+<li>简化项目搭建</li>
+<li>简化依赖管理</li>
+<li>简化配置文件</li>
+<li>简化服务器部署</li>
+<li>简化 Spring MVC、数据库、事务、AOP 等功能的整合<br/>Spring Boot 的核心特点</li>
+<li>自动配置
+<ul class="wp-block-list">
+<li>Spring Boot 会根据项目中引入的依赖自动配置对应功能</li>
+<li>例如引入 Web 依赖后，会自动配置 Spring MVC、Tomcat、JSON 转换等功能</li>
+</ul>
+</li>
+<li>起步依赖
+<ul class="wp-block-list">
+<li>Spring Boot 提供了很多 starter 依赖</li>
+<li>starter 可以把某一类功能需要的依赖一次性引入</li>
+<li>例如 Web 开发常用 <code>spring-boot-starter-web</code> 或 Boot 4 中的 <code>spring-boot-starter-webmvc</code></li>
+</ul>
+</li>
+<li>内嵌服务器
+<ul class="wp-block-list">
+<li>Spring Boot 默认可以内嵌 Tomcat、Jetty、Undertow 等服务器</li>
+<li>项目不需要单独部署到外部 Tomcat</li>
+<li>直接运行 main 方法就可以启动 Web 项目</li>
+</ul>
+</li>
+<li>约定大于配置
+<ul class="wp-block-list">
+<li>Spring Boot 提供了一套默认约定</li>
+<li>只要按照默认目录结构和默认配置来写，大部分功能都能自动生效</li>
+<li>需要自定义时再通过配置文件修改</li>
+</ul>
+</li>
+</ul>
+<h2 class="wp-block-heading">Spring Boot 启动类</h2>
+<pre class="wp-block-code"><code>@SpringBootApplication
+public class Application {
+
+    public static void main(String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
+}
+</code></pre>
+<ul class="wp-block-list">
+<li><code>@SpringBootApplication</code> 是 Spring Boot 项目的核心注解</li>
+<li>它表示当前类是 Spring Boot 的启动类</li>
+<li><code>SpringApplication.run</code> 用来启动 Spring 容器和整个应用</li>
+</ul>
+<p class="wp-block-paragraph">@SpringBootApplication 的作用</p>
+<ul class="wp-block-list">
+<li><code>@SpringBootApplication</code> 可以看作三个注解的组合</li>
+<li><code>@SpringBootConfiguration</code>
+<ul class="wp-block-list">
+<li>表示这是一个 Spring Boot 配置类</li>
+</ul>
+</li>
+<li><code>@EnableAutoConfiguration</code>
+<ul class="wp-block-list">
+<li>开启自动配置</li>
+</ul>
+</li>
+<li><code>@ComponentScan</code>
+<ul class="wp-block-list">
+<li>开启组件扫描</li>
+</ul>
+</li>
+</ul>
+<h2 class="wp-block-heading">组件扫描</h2>
+<ul class="wp-block-list">
+<li>Spring Boot 默认会扫描启动类所在包及其子包</li>
+<li>你的启动类在 <code>org.example.spring</code> 包下</li>
+<li>所以 Spring 会扫描 <code>org.example.spring</code> 下面的类</li>
+<li>加了 <code>@Service</code>、<code>@Component</code>、<code>@Controller</code>、<code>@RestController</code> 的类会被 Spring 管理</li>
+</ul>
+<h2 class="wp-block-heading">自动配置</h2>
+<ul class="wp-block-list">
+<li>自动配置是 Spring Boot 核心的能力之一</li>
+<li>Spring Boot 会根据 classpath 中的依赖判断要开启哪些功能</li>
+<li>如果项目中有 Web 相关依赖，Spring Boot 就会自动配置 Web 环境</li>
+<li>如果项目中有 JDBC 相关依赖，Spring Boot 就会尝试配置数据源</li>
+<li>如果项目中有 AOP 相关依赖，Spring Boot 就会自动启用 AOP 支持</li>
+</ul>
+<h2 class="wp-block-heading">starter 起步依赖</h2>
+<ul class="wp-block-list">
+<li>starter 是 Spring Boot 提供的依赖集合</li>
+<li>它不是一个具体功能，而是一组依赖的组合</li>
+<li>使用 starter 可以避免手动引入一堆零散依赖</li>
+</ul>
+<p class="wp-block-paragraph">常见 starter：</p>
+<pre class="wp-block-code"><code>spring-boot-starter-webmvc      Web MVC 开发
+spring-boot-starter-test        测试
+spring-boot-starter-jdbc        JDBC 数据库访问
+spring-boot-starter-data-jpa    JPA 数据库访问
+spring-boot-starter-validation  参数校验
+spring-boot-starter-security    安全认证
+spring-boot-starter-actuator    项目监控
+spring-boot-starter-aspectj     AOP 支持
+</code></pre>
+<h2 class="wp-block-heading">配置文件</h2>
+<ul class="wp-block-list">
+<li>Spring Boot 常用配置文件有两种</li>
+<li><code>application.properties</code></li>
+<li><code>application.yml</code></li>
+</ul>
+<p class="wp-block-paragraph">示例：</p>
+<pre class="wp-block-code"><code>server.port=8081
+spring.application.name=spring-demo
+</code></pre>
+<ul class="wp-block-list">
+<li><code>server.port</code> 用来修改项目端口</li>
+<li><code>spring.application.name</code> 用来设置应用名称</li>
+<li>Spring Boot 会自动读取这些配置</li>
+</ul>
+<h2 class="wp-block-heading">Spring Boot 和 Spring MVC</h2>
+<ul class="wp-block-list">
+<li>Spring MVC 是 Web 框架</li>
+<li>Spring Boot 可以自动配置 Spring MVC</li>
+<li>引入 Web 相关 starter 后，就可以直接写 Controller</li>
+<li>不需要手动配置 DispatcherServlet、HandlerMapping、消息转换器等内容</li>
+</ul>
+<p class="wp-block-paragraph">示例：</p>
+<pre class="wp-block-code"><code>@RestController
+@RequestMapping("/user")
+public class UserController {
+
+    @GetMapping("/hello")
+    public String hello() {
+        return "hello spring boot";
+    }
+}
+</code></pre>
+<p class="wp-block-paragraph">Spring Boot 项目常见分层</p>
+<pre class="wp-block-code"><code>controller  接收请求
+service     处理业务逻辑
+mapper      操作数据库
+entity      实体类
+config      配置类
+aspect      切面类
+</code></pre>
+<ul class="wp-block-list">
+<li>Controller 负责和前端交互</li>
+<li>Service 负责业务处理</li>
+<li>Mapper 或 Repository 负责数据库操作</li>
+<li>Entity 表示数据对象</li>
+<li>Config 用来写配置</li>
+<li>Aspect 用来写 AOP 切面</li>
+</ul>
+<h2 class="wp-block-heading">Spring Boot 的优点</h2>
+<ul class="wp-block-list">
+<li>创建项目快</li>
+<li>配置少</li>
+<li>依赖管理简单</li>
+<li>可以直接运行</li>
+<li>适合开发 Web 接口</li>
+<li>适合整合数据库、缓存、消息队列、安全框架等</li>
+<li>适合微服务项目开发<br/>一句话总结</li>
+<li>Spring Boot 是用来简化 Spring 开发的框架</li>
+<li>它通过自动配置、起步依赖、内嵌服务器和约定大于配置，让 Spring 项目更容易创建、运行和部署</li>
+</ul>
+<p class="wp-block-paragraph">只是对基础做了简单的了解，深入还得等后续研究漏洞</p>
+

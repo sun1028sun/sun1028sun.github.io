@@ -1,123 +1,38 @@
-# Hugo FixIt 博客模板（Go）
+# sunempty
 
-👉 中文 | [English](README.en.md)
+sunempty 的个人 Hugo 博客，记录 Web 安全、CTF、技术学习与生活。
 
-这是 Hugo 主题 [FixIt](https://github.com/hugo-fixit/FixIt) 的快速启动模板。它使用 [Hugo 模块](https://gohugo.io/hugo-modules/) 功能加载主题。如果你更熟悉 Git，可以 [查看这个模板](https://github.com/hugo-fixit/hugo-fixit-starter1)。
+- 使用 Hugo FixIt 原生简约主题，默认深灰背景，支持浅色切换和移动端。
+- 首页显示圆形头像、sunempty、Keep Fighting.、社交图标和可分页的文章列表。
+- 原生站内全文搜索、归档、分类标签、RSS，以及适配 WordPress HTML 的文章目录、代码复制、图片查看。
+- WordPress 公开文章保持旧 URL；图片本地留存；友链与公开评论存档可独立维护。
+- 页脚显示备案、运行时间和接续迁移数据的累计访问量；文章阅读量同样保留原有数字并继续累加。
+- 仅在原生 FixIt 上调整字号和头像尺寸，并添加迁移兼容层。
 
-它提供了基本的主题结构和配置。已经设置了 GitHub Actions，可以自动部署博客到 GitHub Pages。此外，还有一个定时任务，每天自动更新主题。
+## 本地运行
 
-## 目录结构
+Hugo Extended 0.152.2、Go 1.24.4。
 
-```bash
-▸ .github/       # GitHub configuration
-▸ archetypes/    # page archetypes (like scaffolds of archetypes)
-▸ assets/        # css, js, third-party libraries etc.
-▸ config/        # configuration files
-▸ content/       # markdown files for hugo project
-▸ data/          # blog data (allow: yaml, json, toml), e.g. friends.yml
-▸ public/        # build directory
-▸ static/        # static files, e.g. favicon.ico
-▸ themes/        # theme submodules
-▸ go.mod
-▸ go.sum
+```sh
+hugo server --bind 127.0.0.1 --port 1313
 ```
 
-## 快速入门
+## 构建与检查
 
-完整的快速入门，请参阅此 [页面](https://fixit.lruihao.cn/documentation/getting-started/)。
-
-### 准备
-
-- [Go](https://go.dev/dl/)
-- [Hugo](https://gohugo.io/installation/) (extended version)
-
-### 使用模板
-
-#### CLI
-
-```bash
-npx fixit-cli create my-blog
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r scripts/requirements.txt
+hugo --gc --minify --cleanDestinationDir --panicOnWarning
+.venv/bin/python scripts/verify_site.py
 ```
 
-#### 手动
+GitHub Actions 对 PR 构建并验证，`main` 更新后部署 Pages。
 
-1. 点击 [**Use this template**](https://github.com/hugo-fixit/hugo-fixit-starter/generate)，在 GitHub 上创建你的存储库。
+## 维护文档
 
-    <img width="913" alt="image" src="https://github.com/hugo-fixit/hugo-fixit-starter1/assets/33419593/d5fbd940-3ffd-4750-b1e6-4e87b50b0696">
+- [日常写作](docs/日常写作.md)
+- [迁移、验收与回滚](docs/迁移与回滚.md)
 
-2. 存储库创建后，只需克隆并享受吧！
+迁移原始资料保存在被 Git 忽略的 `migration/inbox/`，审计结果位于 `migration/reports/`。完整服务器备份和数据库备份请另存私人存储；正式域名切换应在备份与验收完成后进行。
 
-    ```bash
-    # 使用你自己的存储库 URL 进行克隆
-    git clone --recursive https://github.com/<your_name>/<your_blog_repo>.git
-    ```
-
-> [!TIP]
-> 仓库名决定了你的 GitHub Pages URL，例如：
->
-> | 仓库名 | GitHub Pages |
-> | :--- | :--- |
-> | `<your_name>.github.io` | `https://<your_name>.github.io/` |
-> | `blog` | `https://<your_name>.github.io/blog/` |
-
-### 启动站点
-
-```bash
-# 开发环境
-hugo server
-# 生产环境
-hugo server -e production
-```
-
-### 构建站点
-
-当你的站点准备部署时，运行以下命令：
-
-```bash
-hugo
-```
-
-### 部署到 GitHub Pages
-
-> [!NOTE]
-> 聪明的你可能已经注意到，模板初始化后的第一次 GitHub Actions 自动部署失败了。这是因为你还没有配置 Workflow 权限和 GitHub Pages。
-
-1. 转到 Setting => Actions => General => Workflow permissions => 选中 "Read and write permissions"。
-2. GitHub Pages 设置：Setting => Pages => Source: GitHub Actions。
-3. 修改 `config/_default/hugo.toml` 文件中的 `baseURL` 为你的站点 URL。
-4. 提交上一步的修改到 `main` 分支，GitHub Actions 将自动打包并部署站点到 GitHub Pages。
-
-### 更新主题
-
-之后，你可以使用以下命令升级主题：
-
-```bash
-# 手动更新主题
-hugo mod get -u github.com/hugo-fixit/FixIt@latest
-hugo mod tidy
-```
-
-<details>
-  <summary>通过 NPM 脚本启动</summary>
-
-  ```bash
-  # 构建博客
-  npm run build
-  # 运行带有监视的本地调试服务器
-  npm run server
-  # 在生产环境中运行本地调试服务器
-  npm run server:production
-  # 更新主题子模块
-  npm run update:theme
-  ```
-
-</details>
-
-## 故障排除
-
-<details>
-  <summary>remote: Permission to git denied to github-actions[bot].</summary>
-  转到 Setting => Actions => General => Workflow permissions => 选中 "Read and write permissions"。
-</details>
-
-<!-- 此项目是使用 [hugo-fixit-starter](https://github.com/hugo-fixit/hugo-fixit-starter) 生成的。 -->
+基于 [Hugo](https://gohugo.io/) 与 [FixIt](https://github.com/hugo-fixit/FixIt)。主题模块和构建版本固定，更新应手动验证后再应用。

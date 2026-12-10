@@ -1,0 +1,76 @@
+{
+  "title": "简单协议的整理",
+  "date": "2025-05-06T13:17:52+08:00",
+  "lastmod": "2025-05-07T23:38:11+08:00",
+  "draft": false,
+  "url": "/2025/05/06/简单协议的整理/",
+  "wordpress_id": 466,
+  "wordpress_source": "https://sun1028.top/2025/05/06/%e7%ae%80%e5%8d%95%e5%8d%8f%e8%ae%ae%e7%9a%84%e6%95%b4%e7%90%86/",
+  "description": "PHP伪协议是什么？ PHP 伪协议是一种特殊的协议，它允许在 PHP 中以一种类似 URL 的方式访问和操作 […]",
+  "categories": [
+    "Web"
+  ],
+  "tags": []
+}
+
+<h2 class="wp-block-heading">PHP伪协议是什么？</h2>
+<p class="wp-block-paragraph">PHP 伪协议是一种特殊的协议，它允许在 PHP 中以一种类似 URL 的方式访问和操作不同类型的资源，而无需依赖传统的网络协议（如 HTTP、FTP 等）。伪协议在文件包含、代码执行等操作中非常有用，但如果使用不当，也会带来严重的安全风险。</p>
+<h2 class="wp-block-heading">分类</h2>
+<pre class="wp-block-preformatted">1 file:// — 访问本地文件系统<br/>2 http:// — 访问 HTTP(s) 网址<br/>3 ftp:// — 访问 FTP(s) URLs<br/>4 php:// — 访问各个输入/输出流（I/O streams）<br/>5 zlib:// — 压缩流<br/>6 data:// — 数据（RFC 2397）<br/>7 glob:// — 查找匹配的文件路径模式<br/>8 phar:// — PHP 归档<br/>9 ssh2:// — Secure Shell 2<br/>10 rar:// — RAR<br/>11 ogg:// — 音频流<br/>12 expect:// — 处理交互式的流</pre>
+<h2 class="wp-block-heading">file://协议</h2>
+<p class="wp-block-paragraph">读取本地计算机系统文件（本地文件传输协议）</p>
+<p class="wp-block-paragraph">URL中为什么跟三个斜杠</p>
+<pre class="wp-block-preformatted">首先url的结构：<br/>scheme:[//[user:password@]host[:port]][/]path[?query][#fragment]<br/>如果有host，前面需要加//，因此对于http或https等网络地址来说会写成：<br/>https://blog.csdn.net/lishanleilixin/article/category/7191777<br/>这样看上去很自然，如果是文件的话，文件没有host，所以中间的host部分就不要了，就变成了<br/>file:///lishanleilixin/article/category/7191777</pre>
+<h2 class="wp-block-heading">data://协议</h2>
+<p class="wp-block-paragraph">需满足<code>allow_url_fopen</code>，<code>allow_url_include</code>同时开启才能使用</p>
+<p class="wp-block-paragraph">使用格式：</p>
+<pre class="wp-block-preformatted">data://[&lt;MIME-type&gt;][;charset=&lt;encoding&gt;][;base64],&lt;data&gt;</pre>
+<ul class="wp-block-list">
+<li><strong>MIME-type</strong>：指定数据的类型，默认是 <code>text/plain</code></li>
+<li><strong>charset</strong>：指定数据的编码类型，如 <code>utf-8</code></li>
+<li><strong>base64</strong>：如果使用 Base64 编码，则加上该标识</li>
+<li><strong>data</strong>：实际的数据内容</li>
+</ul>
+<h2 class="wp-block-heading">glob://</h2>
+<p class="wp-block-paragraph">glob:// — 查找匹配的文件路径模式</p>
+<pre class="wp-block-preformatted">// 循环 ext/spl/examples/ 目录里所有 *.php 文件<br/>// 并打印文件名和文件尺寸<br/>$it = new DirectoryIterator("glob://ext/spl/examples/*.php");<br/>foreach($it as $f) {<br/>    printf("%s: %.1FK\n", $f-&gt;getFilename(), $f-&gt;getSize()/1024);<br/>}<br/>​<br/>输出：<br/>tree.php: 1.0K<br/>findregex.php: 0.6K<br/>findfile.php: 0.7K<br/>dba_dump.php: 0.9K<br/>nocvsdir.php: 1.1K<br/>phar_from_dir.php: 1.0K<br/>ini_groups.php: 0.9K<br/>directorytree.php: 0.9K<br/>dba_array.php: 1.1K<br/>class_tree.php: 1.8K</pre>
+<h2 class="wp-block-heading">zlib://协议</h2>
+<p class="wp-block-paragraph">作用：</p>
+<p class="wp-block-paragraph"><code>zlib://</code> 是 PHP 中用于 <strong>透明地解压 <code>.gz</code> 文件</strong> 的流包装器（Stream Wrapper），它允许开发者直接读取或写入经过 <code>zlib</code> 压缩的数据，而无需手动解压文件</p>
+<p class="wp-block-paragraph">使用格式：</p>
+<pre class="wp-block-preformatted">compress.zlib://file.gz<br/>例子：<br/>http://127.0.0.1/cmd.php?file=compress.zlib://D:/soft/phpStudy/WWW/file.jpg<br/>http://127.0.0.1/cmd.php?file=compress.zlib://./file.jpg</pre>
+<h2 class="wp-block-heading">php://filter</h2>
+<p class="wp-block-paragraph">php://filter 是一种元封装器， 设计用于数据流打开时的筛选过滤应用。 这对于一体式（all-in-one）的文件函数非常有用，类似 readfile()、 file() 和 file_get_contents()， 在数据流内容读取之前没有机会应用其他过滤器。</p>
+<p class="wp-block-paragraph">简单通俗的说，这是一个中间件，在读入或写入数据的时候对数据进行处理后输出的一个过程。</p>
+<p class="wp-block-paragraph">php://filter可以获取指定文件源码。当它与包含函数结合时，php://filter流会被当作php文件执行。所以我们一般对其进行编码，让其不执行。从而导致 任意文件读取</p>
+<h3 class="wp-block-heading">协议参数</h3>
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>名称</th><th>描述</th></tr></thead><tbody><tr><td>resource=&lt;要过滤的数据流&gt;</td><td>这个参数是必须的。它指定了你要筛选过滤的数据流</td></tr><tr><td>read=&lt;读链的筛选列表&gt;</td><td>该参数可选。可以设定一个或多个过滤器名称，以管道符（）分隔</td></tr><tr><td>write=&lt;写链的筛选列表&gt;</td><td>该参数可选。可以设定一个或多个过滤器名称，以管道符（）分隔</td></tr><tr><td>&lt;；两个链的筛选列表&gt;</td><td>任何没有以 read= 或 write= 作前缀 的筛选器列表会视情况应用于读或写链</td></tr></tbody></table></figure>
+<h3 class="wp-block-heading">常用格式</h3>
+<pre class="wp-block-preformatted">php://filter/read=convert.base64-encode/resource=index.php<br/>php://filter/resource=index.php</pre>
+<h3 class="wp-block-heading">过滤器</h3>
+<h4 class="wp-block-heading">字符串过滤器</h4>
+<pre class="wp-block-preformatted">string.rot13: str_rot13()<br/>string.toupper: strtoupper()<br/>string.tolower: strtolower()<br/>string.strip_tags: strip_tags() ：本特性已自 PHP 7.3.0 起废弃</pre>
+<h4 class="wp-block-heading">转换过滤器</h4>
+<pre class="wp-block-preformatted">convert.base64-encode : base64加密<br/>convert.base64-decode ：base64解密<br/>convert.quoted-printable-encode： quoted-printable编码<br/>convert.quoted-printable-decode quoted-printable解码<br/>convert.iconv.*； 字符编码转换</pre>
+<p class="wp-block-paragraph">解释一下convert.iconv*（~参考函数iconv()~）</p>
+<p class="wp-block-paragraph">例子：<code>convert.iconv.utf-8.utf-16le</code>过滤器</p>
+<p class="wp-block-paragraph"><code>convert.iconv</code>是<code>php://filter</code>中用于字符编码转换的过滤器，其具体语法格式为<code>convert.iconv.源编码-目标编码</code>。在这个例子中：</p>
+<ul class="wp-block-list">
+<li><code>源编码</code>是<code>utf-8</code>，表示原始文件内容的编码格式为 UTF-8 编码</li>
+<li><code>目标编码</code>是<code>utf-16le</code>，<code>utf-16le</code>代表小端序的 UTF-16 编码，即该过滤器会将读取到的 UTF-8 编码的文件内容转换为小端序的 UTF-16 编码</li>
+</ul>
+<h4 class="wp-block-heading">压缩过滤器</h4>
+<p class="wp-block-paragraph">注意，这里的压缩过滤器指的并不是在数据流传入的时候对整个数据进行写入文件后压缩文件，也不代表可以压缩或者解压数据流。压缩过滤器不产生命令行工具如 gzip的头和尾信息。只是压缩和解压数据流中的有效载荷部分</p>
+<pre class="wp-block-preformatted">zlib.deflate ：gzip 压缩<br/>zlib.inflate ：gzip 解压<br/>bzip2.compress ：bz2 压缩<br/>bzip2.decompress ：bz2解压</pre>
+<h4 class="wp-block-heading">加密过滤器</h4>
+<pre class="wp-block-preformatted">mcrypt.*<br/>​<br/>mdecrypt.*</pre>
+<p class="wp-block-paragraph">使用 libmcrypt 提供了对称的加密和解密</p>
+<figure class="wp-block-image size-large"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/wp-content/uploads/2025/05/image-20250125010352330-1024x382.png"><img alt="" class="wp-image-467" data-original="/wp-content/uploads/2025/05/image-20250125010352330-1024x382.png" decoding="async" height="382" loading="lazy" sizes="auto, (max-width: 1024px) 100vw, 1024px" src="/wp-content/uploads/2025/05/image-20250125010352330-1024x382.png" width="1024"/></div></figure>
+<h2 class="wp-block-heading">php://input</h2>
+<p class="wp-block-paragraph">是一个可以访问请求的原始数据的只读流</p>
+<p class="wp-block-paragraph">将post请求中的数据作为PHP代码执行</p>
+<p class="wp-block-paragraph">需要开启</p>
+<pre class="wp-block-preformatted">allow_url_include</pre>
+<pre class="wp-block-preformatted">http://127.0.0.1/cmd.php?file=php://input<br/>POST：&lt;?php phpinfo()?&gt;</pre>
+<p class="wp-block-paragraph">持续更新~~~~</p>
+

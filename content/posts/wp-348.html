@@ -1,0 +1,100 @@
+{
+  "title": "浅学SSTI漏洞原理（基于flask）",
+  "date": "2025-03-09T20:29:53+08:00",
+  "lastmod": "2025-05-07T23:41:36+08:00",
+  "draft": false,
+  "url": "/2025/03/09/浅学ssti漏洞原理（基于flask）/",
+  "wordpress_id": 348,
+  "wordpress_source": "https://sun1028.top/2025/03/09/%e6%b5%85%e5%ad%a6ssti%e6%bc%8f%e6%b4%9e%e5%8e%9f%e7%90%86%ef%bc%88%e5%9f%ba%e4%ba%8eflask%ef%bc%89/",
+  "description": "Flask flask是一个使用Python编写的轻量级Web应用框架 特点：良好的文档，丰富的插件，包含开发 […]",
+  "categories": [
+    "Web"
+  ],
+  "tags": []
+}
+
+<h2 class="wp-block-heading">Flask</h2>
+<p class="wp-block-paragraph">flask是一个使用Python编写的轻量级Web应用框架</p>
+<p class="wp-block-paragraph">特点：良好的文档，丰富的插件，包含开发服务器和调试器，集成支持单元测试，RESTful请求调度，支持安全cooies，基于Unicode。</p>
+<p class="wp-block-paragraph">Python可直接使用flask启动一个Web服务页面。</p>
+<h2 class="wp-block-heading">Flask基本架构</h2>
+<pre class="wp-block-preformatted">from flask import Flask<br/>app = Flask(__name__)<br/>​<br/>@app.route('/')<br/>def hello():<br/> return "helloworld"<br/>​<br/>if __name__=='__main__':<br/> app.run()</pre>
+<p class="wp-block-paragraph">成功运行，helloworld，可加上debug功能</p>
+<pre class="wp-block-preformatted">(debug=True,host="0.0.0.0",port=??)//在创建时定位错误，改配置会自动重启,也可改端口，但是得手动重启（注意端口冲突问题）并且避免不安全端口存在</pre>
+<h2 class="wp-block-heading">Flask变量及方法</h2>
+<h3 class="wp-block-heading">Flask变量规则</h3>
+<p class="wp-block-paragraph">通过向规则参数添加部分，可动态构建URL</p>
+<h4 class="wp-block-heading">格式化字符串</h4>
+<pre class="wp-block-preformatted">from flask import Flask<br/>app = Flask(__name__)<br/>​<br/>@app.route('/hello/&lt;name&gt;')<br/>def hello(name):<br/> return "hello %s"%name<br/>@app.route('/int/&lt;int:postid&gt;')<br/>def id(postid):<br/>return " %d " %postid<br/>if __name__=='__main__':<br/> app.run()</pre>
+<h4 class="wp-block-heading">变量传参方法</h4>
+<p class="wp-block-paragraph">HTTP方法</p>
+<p class="wp-block-paragraph">注：要放到同级目录下的templates文件夹下，这是flask内置定义好的，不然会找不到文件</p>
+<figure class="wp-block-image size-large"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/wp-content/uploads/2025/03/image-20250127193839692-1024x432.png"><img alt="" class="wp-image-349" data-original="/wp-content/uploads/2025/03/image-20250127193839692-1024x432.png" decoding="async" height="432" loading="lazy" sizes="auto, (max-width: 1024px) 100vw, 1024px" src="/wp-content/uploads/2025/03/image-20250127193839692-1024x432.png" width="1024"/></div></figure>
+<pre class="wp-block-preformatted">from flask import Flask<br/>​<br/>app = Flask(__name__)<br/>​<br/>@app.route('/login',methods=['POST','GET'])<br/>def login():<br/>  if request.methods == 'POST':<br/>    print(1)<br/>    user = request.form['ben']<br/>    return redirect(url_for('success',name = user))<br/>  else:<br/>    print(2)<br/>    user = request.args.get('ben')<br/>    return redirect(url_for('success',name = user))<br/>​<br/>if __name__ == '__main__':<br/>    app.run(debug=True)<br/>//redirect重定向/success/user</pre>
+<pre class="wp-block-preformatted">&lt;html&gt;<br/> &lt;body&gt;<br/>  &lt;from action = "http://localhost:5000/login" method = "post"&gt;<br/>   &lt;p&gt;Enter Name:&lt;/p&gt;<br/>   &lt;p&gt;&lt;input type = "text" name = "ben" /&gt;&lt;/p&gt;<br/>   &lt;p&gt;&lt;input type = "submint" value = "submit" /&gt;&lt;/p&gt;<br/>  &lt;/from&gt;<br/> &lt;/body&gt;<br/>&lt;/html&gt;</pre>
+<figure class="wp-block-image size-large"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/wp-content/uploads/2025/03/image-20250127201209058-1024x631.png"><img alt="" class="wp-image-350" data-original="/wp-content/uploads/2025/03/image-20250127201209058-1024x631.png" decoding="async" height="631" loading="lazy" sizes="auto, (max-width: 1024px) 100vw, 1024px" src="/wp-content/uploads/2025/03/image-20250127201209058-1024x631.png" width="1024"/></div></figure>
+<h2 class="wp-block-heading">Flask模版</h2>
+<p class="wp-block-paragraph">视图函数的主要作用是生成请求的响应</p>
+<p class="wp-block-paragraph">1.处理业务逻辑</p>
+<p class="wp-block-paragraph">2.返回响应内容</p>
+<p class="wp-block-paragraph">把业务逻辑和表现内容放在一起，会增加代码的复杂度和维护成本</p>
+<p class="wp-block-paragraph">使用模版：使用静态的页面html展示动态的内容</p>
+<p class="wp-block-paragraph">render_template</p>
+<p class="wp-block-paragraph">加载html文件，默认文件路径在templates</p>
+<p class="wp-block-paragraph">这部分先不一一赘述了，后面会单开一篇文章学习</p>
+<h2 class="wp-block-heading">模版注入漏洞介绍</h2>
+<h3 class="wp-block-heading">SSTI漏洞是什么？</h3>
+<p class="wp-block-paragraph">服务器端模板注入（Server – Side Template Injection，SSTI）漏洞，是指攻击者能够利用应用程序对模板引擎的使用，将恶意的模板代码注入到服务器端的模板渲染过程中，使得这些恶意代码在服务器端被执行，从而获取敏感信息、执行系统命令或控制服务器等恶意操作的一种安全漏洞。</p>
+<h3 class="wp-block-heading">Flask漏洞</h3>
+<p class="wp-block-paragraph">flask代码不严谨，可能造成任意文件读取和RCE远程控制后台系统</p>
+<h4 class="wp-block-heading">漏洞成因：</h4>
+<p class="wp-block-paragraph">渲染模版时，没有严格控制对用户的输入；</p>
+<p class="wp-block-paragraph">使用了危险的模版，导致用户可以和flask程序进行交互</p>
+<p class="wp-block-paragraph">（flask是基于python开发的一种web服务器，那么也就意味着如果用户可以和flask进行交互的话，就可以执行python代码，比如eval，system，file等等之类的函数）</p>
+<h4 class="wp-block-heading">实例演示：</h4>
+<pre class="wp-block-preformatted">from flask import Flask, request, render_template_string<br/>​<br/>app = Flask(__name__)<br/>​<br/>​<br/>@app.route('/', methods=['GET'])<br/>def index():<br/>    str = request.args.get('sun')<br/>    html_str = """<br/>    &lt;html&gt;<br/>        &lt;head&gt;&lt;/head&gt;<br/>        &lt;body&gt;{{str}}&lt;/body&gt;<br/>    &lt;/html&gt;<br/>    """<br/>    return render_template_string(html_str, str=str)<br/>​<br/>​<br/>if __name__ == '__main__':<br/>    app.debug = True<br/>    app.run('127.0.0.1', 8082)</pre>
+<p class="wp-block-paragraph">以GET的方式获取sun的值。并赋值给str</p>
+<p class="wp-block-paragraph">str值通过render_template_string加载到body中间，其中{{str}}，会被预先渲染转义，然后才会输出，不会被渲染执行，而是直接当文本输出</p>
+<figure class="wp-block-image size-full"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/wp-content/uploads/2025/03/image-20250127231646719.png"><img alt="" class="wp-image-352" data-original="/wp-content/uploads/2025/03/image-20250127231646719.png" decoding="async" height="212" loading="lazy" sizes="auto, (max-width: 693px) 100vw, 693px" src="/wp-content/uploads/2025/03/image-20250127231646719.png" width="693"/></div></figure>
+<h3 class="wp-block-heading">漏洞演示</h3>
+<h4 class="wp-block-heading">format()函数解释：</h4>
+<p class="wp-block-paragraph">python中用于格式化字符串的内置函数，能让字符串更符合特定需求。</p>
+<h5 class="wp-block-heading">基本使用</h5>
+<p class="wp-block-paragraph"><code>format()</code> 函数通过花括号 <code>{}</code> 作为占位符，将指定的值填充到字符串中</p>
+<pre class="wp-block-preformatted">name = "Tom"<br/>age = 20<br/>print("My name is {} and I'm {} years old.".format(name, age))</pre>
+<h5 class="wp-block-heading">进阶用法</h5>
+<ul class="wp-block-list">
+<li><strong>使用关键字参数</strong>：通过关键字参数使代码可读性更强，如：</li>
+</ul>
+<pre class="wp-block-preformatted">city = "London"<br/>country = "UK"<br/>print("I live in {city}, {country}.".format(city=city, country=country))</pre>
+<p class="wp-block-paragraph">输出 <code>I live in London, UK.</code></p>
+<ul class="wp-block-list">
+<li><strong>嵌套花括号转义</strong>：若字符串中本身需包含花括号，可通过双花括号 <code>{{}}</code> 进行转义，例如：</li>
+</ul>
+<pre class="wp-block-preformatted">print("The price is {{{}}} dollars.".format(100))</pre>
+<p class="wp-block-paragraph">输出 <code>The price is {100} dollars.</code></p>
+<h4 class="wp-block-heading">演示：</h4>
+<pre class="wp-block-preformatted">from importlib.resources import contents<br/>import time<br/>from flask import Flask, request, render_template_string<br/>​<br/>app = Flask(__name__)<br/>​<br/>​<br/>@app.route('/', methods=['GET'])<br/>def index():<br/>    str = request.args.get('sun')<br/>    html_str = """<br/>    &lt;html&gt;<br/>        &lt;head&gt;&lt;/head&gt;<br/>        &lt;body&gt;{0}&lt;/body&gt;<br/>    &lt;/html&gt;<br/>    """.format(str)<br/>    return render_template_string(html_str)<br/>​<br/>​<br/>if __name__ == '__main__':<br/>    app.debug = True<br/>    app.run('127.0.0.1', 8082)</pre>
+<p class="wp-block-paragraph">通过format()函数先直接向{}中写入字符串，然后才会经rander_template_string解析，所以可以顺序颠倒，输入的字符串可以被rander_template_string当做命令执行</p>
+<figure class="wp-block-image size-full"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/wp-content/uploads/2025/03/image-20250127233627217.png"><img alt="" class="wp-image-353" data-original="/wp-content/uploads/2025/03/image-20250127233627217.png" decoding="async" height="155" loading="lazy" sizes="auto, (max-width: 584px) 100vw, 584px" src="/wp-content/uploads/2025/03/image-20250127233627217.png" width="584"/></div></figure>
+<figure class="wp-block-image size-full"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/wp-content/uploads/2025/03/image-20250127233930726.png"><img alt="" class="wp-image-354" data-original="/wp-content/uploads/2025/03/image-20250127233930726.png" decoding="async" height="127" loading="lazy" sizes="auto, (max-width: 551px) 100vw, 551px" src="/wp-content/uploads/2025/03/image-20250127233930726.png" width="551"/></div></figure>
+<h3 class="wp-block-heading">判断模版类型</h3>
+<p class="wp-block-paragraph">实际也是一种注入漏洞，判断上什么模版就很重要了</p>
+<figure class="wp-block-image size-large"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/wp-content/uploads/2025/03/image-20250127234240752-1024x353.png"><img alt="" class="wp-image-355" data-original="/wp-content/uploads/2025/03/image-20250127234240752-1024x353.png" decoding="async" height="353" loading="lazy" sizes="auto, (max-width: 1024px) 100vw, 1024px" src="/wp-content/uploads/2025/03/image-20250127234240752-1024x353.png" width="1024"/></div></figure>
+<p class="wp-block-paragraph">根据图中有无响应，可对常见模版进行判断（其余模版还有很多）</p>
+<p class="wp-block-paragraph">此部分会后续持续更新~</p>
+<h2 class="wp-block-heading">继承关系和魔术方法</h2>
+<p class="wp-block-paragraph">漏洞利用的关键（逻辑和利用方法）</p>
+<h4 class="wp-block-heading">继承关系（父类和子类）</h4>
+<p class="wp-block-paragraph">子类调用父类下的其他子类</p>
+<p class="wp-block-paragraph">Python flask 脚本没有办法直接执行Python指令</p>
+<p class="wp-block-paragraph">object是父子关系的顶端，所有的数据类型最终的父类都是object</p>
+<p class="wp-block-paragraph">利用逻辑如图：</p>
+<figure class="wp-block-image size-large"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/wp-content/uploads/2025/03/image-20250127235207101-1024x350.png"><img alt="" class="wp-image-356" data-original="/wp-content/uploads/2025/03/image-20250127235207101-1024x350.png" decoding="async" height="350" loading="lazy" sizes="auto, (max-width: 1024px) 100vw, 1024px" src="/wp-content/uploads/2025/03/image-20250127235207101-1024x350.png" width="1024"/></div></figure>
+<p class="wp-block-paragraph">演示：</p>
+<pre class="wp-block-preformatted">class A:pass<br/>class B(A):pass<br/>class C(B):pass<br/>class D(B):pass<br/>c = C()<br/>print(c.__class__.__base__)<br/>//&lt;class '__main__.B'&gt;<br/>print(c.__class__.__base__.__base__.__base__)<br/>//&lt;class 'object'&gt;<br/>print(c.__class__.__mro__)<br/>//(&lt;class '__main__.C'&gt;, &lt;class '__main__.B'&gt;, &lt;class '__main__.A'&gt;, &lt;class 'object'&gt;)<br/>//罗列了各个类<br/>print(c.__class__.__mro__[1].__subclasses__())<br/>//[&lt;class '__main__.C'&gt;, &lt;class '__main__.D'&gt;]特定查看B类下的所有子类</pre>
+<h3 class="wp-block-heading">魔术方法</h3>
+<pre class="wp-block-preformatted">__class__查找当前类型所属的对象<br/>__base__沿着父子类的关系往上走一个<br/>__mro__查找当前类对象的所有的继承类<br/>__init__查找类是否重载，重载是指程序在运行时就已经加载好了这个模块到内存中，如果出现wrapper字眼，说明没有重载（类的初始化方法）返回的类型是function<br/>__globals__函数会以字典的形式返回当前对象的全部全局变量<br/>__builtins__提供对Python的所有“内置”标识符的直接访问，即先加载内嵌函数再调用<br/>__import__   ： 动态加载类和函数，用于导入模块，经常用于导入os模块（例如__import__('os').popen('ls').read()）<br/>url_for ：flask的方法，可以用于得到__builtins__<br/>lipsum ：flask的一个方法，可以用于得到__builtins__，而且lipsum.__globals__含有os模块：{{lipsum.__globals__['os'].popen('ls').read()}}<br/>config：当前application的所有配置。<br/>popen():执行一个 shell 以运行命令来开启一个进程<br/>request.args.key：获取get传入的key的值</pre>
+<p class="wp-block-paragraph">检查漏洞</p>
+<figure class="wp-block-image size-full"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/wp-content/uploads/2025/03/image-20250128001541724.png"><img alt="" class="wp-image-357" data-original="/wp-content/uploads/2025/03/image-20250128001541724.png" decoding="async" height="593" loading="lazy" sizes="auto, (max-width: 933px) 100vw, 933px" src="/wp-content/uploads/2025/03/image-20250128001541724.png" width="933"/></div></figure>
+

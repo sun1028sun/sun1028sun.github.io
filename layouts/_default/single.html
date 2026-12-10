@@ -1,0 +1,40 @@
+{{- define "title" -}}
+  {{- cond (.Param "capitalizeTitles") (title .Title) .Title -}}
+  {{- if .Site.Params.withSiteTitle }} {{ .Site.Params.titleDelimiter }} {{ .Site.Title }}{{- end -}}
+{{- end -}}
+
+{{- define "content" -}}
+  {{- $params := partial "function/params.html" -}}
+  <article class="page single special">
+    <div class="header">
+      {{- /* Title */ -}}
+      <h1 class="single-title animate__animated animate__pulse animate__faster">{{- cond (.Param "capitalizeTitles") (title .Title) .Title -}}</h1>
+
+      {{- /* Subtitle */ -}}
+      {{- with $params.subtitle -}}<p class="single-subtitle animate__animated animate__fadeIn">{{ . | $.RenderString }}</p>{{- end -}}
+    </div>
+
+    {{- /* Content */ -}}
+    {{- $content := dict "Content" .Content "Ruby" $params.ruby "Fraction" $params.fraction "Fontawesome" $params.fontawesome | partial "function/content.html" | safeHTML -}}
+    {{- if .Params.wordpress_id }}{{ $content = .Content }}{{ end -}}
+    <div class="content" id="content">
+      {{- if not $params.password -}}
+        <div id="article-content">{{ $content }}</div>
+      {{- end -}}
+    </div>
+
+    {{- /* Content Encryption */ -}}
+    {{- dict "Content" $content "Password" $params.password "Message" $params.message | partial "plugin/fixit-encryptor.html" -}}
+
+    {{- /* Comment */ -}}
+    {{- if eq .Params.wordpress_id 170 -}}
+      <section class="restored-notes" aria-label="文学笔记列表">
+        {{ range (where site.RegularPages "Type" "note").ByDate.Reverse }}
+          <p><time>{{ .Date.Format "2006-01-02" }}</time> · <a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+        {{ end }}
+      </section>
+    {{- end -}}
+    {{- partial "single/comment.html" . -}}
+    {{- partial "sun/comments.html" . -}}
+  </article>
+{{- end -}}

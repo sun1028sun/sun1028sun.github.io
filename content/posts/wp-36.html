@@ -1,0 +1,57 @@
+{
+  "title": "敏感信息泄露",
+  "date": "2025-01-06T16:43:51+08:00",
+  "lastmod": "2025-05-07T23:47:12+08:00",
+  "draft": false,
+  "url": "/2025/01/06/敏感信息泄露/",
+  "wordpress_id": 36,
+  "wordpress_source": "https://sun1028.top/2025/01/06/%e6%95%8f%e6%84%9f%e4%bf%a1%e6%81%af%e6%b3%84%e9%9c%b2/",
+  "description": "常见的特殊文件夹与目录 常见的网站源码备份文件后缀 常见的网站源码备份文件名 dirsearch(https: […]",
+  "categories": [
+    "Web"
+  ],
+  "tags": []
+}
+
+<h2 class="wp-block-heading"> 常见的特殊文件夹与目录 </h2>
+<pre class="wp-block-code"><code>admin/ upload/ download/ phpMyadmin/ manager/ /3/3/ index.php.bak .index.php.swp .DS_Store </code></pre>
+<h2 class="wp-block-heading">常见的网站源码备份文件后缀 </h2>
+<pre class="wp-block-code"><code>tar tar.gz zip rar</code></pre>
+<h2 class="wp-block-heading"> 常见的网站源码备份文件名 </h2>
+<pre class="wp-block-code"><code>web website backup back www wwwroot temp</code></pre>
+<pre class="wp-block-preformatted">dirsearch(https://github.com/maurosoria/dirsearch)<br/>· 用法：python dirsearch.py -u http://www.baidu.com -e php</pre>
+<h2 class="wp-block-heading">Git </h2>
+<p class="wp-block-paragraph">·git_extract(<a href="https://github.com/gakki429/Git_Extract">https://github.com/gakki429/Git_Extract</a>)（推荐使用）</p>
+<pre class="wp-block-code"><code> · 用法：python2 git_extract.py <a href="http://example.com/.git/">http://example.com/.git/</a> ./git-extract.sh /path/to/repo/.git/ </code></pre>
+<p class="wp-block-paragraph">.git 目录的文件夹中运行 git_extract.sh 脚本</p>
+<pre class="wp-block-code"><code>svn svnExploit(<a href="https://github.com/admintony/svnExploit">https://github.com/admintony/svnExploit</a>)（推荐使用）</code></pre>
+<div class="wp-block-group"><div class="wp-block-group__inner-container is-layout-constrained wp-block-group-is-layout-constrained">
+<pre class="wp-block-code"><code> · 用法：python2 SvnExploit.py -u <a href="http://example.com/.svn">http://example.com/.svn</a> --dump hg dvcs-ripper(<a href="https://github.com/kost/dvcs-ripper">https://github.com/kost/dvcs-ripper</a>) </code></pre>
+<pre class="wp-block-code"><code>· 用法：rip-hg.pl -v -u <a href="http://www.example.com/.hg/">http://www.example.com/.hg/</a> CVS dvcs-ripper(<a href="https://github.com/kost/dvcs-ripper">https://github.com/kost/dvcs-ripper</a>)</code></pre>
+<pre class="wp-block-code"><code> · 用法：rip-cvs.pl -v -u <a href="http://www.example.com/CVS/">http://www.example.com/CVS/</a> bzr dvcs-ripper(<a href="https://github.com/kost/dvcs-ripper">https://github.com/kost/dvcs-ripper</a>) </code></pre>
+<pre class="wp-block-code"><code>· 用法：rip-bzr.pl -v -u <a href="http://www.example.com/.bzr/">http://www.example.com/.bzr/</a> .DS_Store ds_store_exp(<a href="https://github.com/lijiejie/ds_store_exp">https://github.com/lijiejie/ds_store_exp</a>)</code></pre>
+<pre class="wp-block-code"><code> · 用法：python2 ds_store_exp.py <a href="http://www.example.com/.DS_Store">http://www.example.com/.DS_Store</a> </code></pre>
+</div></div>
+<h2 class="wp-block-heading">robots.txt </h2>
+<ol class="wp-block-list">
+<li><strong>从技术角度定义</strong>
+<ul class="wp-block-list">
+<li>robots.txt（机器人排除协议）是一个放置在网站根目录下的文本文件。它使用特定的语法规则来为网络机器人（如搜索引擎的爬虫程序）提供访问网站内容的指令。这些指令主要是关于允许和禁止访问网站的特定区域或文件。</li>
+<li>本质上，它是网站所有者和网络机器人开发者之间的一种约定，用于控制机器人在网站上的行为，以达到保护网站隐私信息、节省服务器资源、优化搜索引擎索引等目的。</li>
+</ul>
+</li>
+<li><strong>从功能角度定义</strong>
+<ul class="wp-block-list">
+<li>它是一种网站和搜索引擎等网络机器人之间的通信工具。通过在 robots.txt 文件中定义规则，网站可以告诉搜索引擎哪些页面是公开的、可以被索引和抓取的，哪些页面是不希望被访问的，例如包含敏感信息、内部使用数据或者正在开发中的页面。例如，一个电商网站可能希望搜索引擎抓取产品页面和分类页面，以便在搜索结果中展示商品信息，但不希望抓取后台管理页面和用户订单处理页面，就可以通过 robots.txt 文件来实现这种区分。</li>
+</ul>
+</li>
+</ol>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph">robots.txt必须放置在一个站点的根目录下，而且文件名必须全部小写。 </p>
+<p class="wp-block-paragraph">内容与说明： User-agent: * Disallow: User-agent: 后面为搜索机器人的名称，后面如果是*，则泛指所有的搜索机器人 Disallow: 后面为不允许访问的文件目录，为空则表示允许访问站点下的所有文件</p>
+<h2 class="wp-block-heading"> phpinfo()</h2>
+<p class="wp-block-paragraph">phpinfo()是php中查看相关信息的函数，当在页面中执行phpinfo()函数时，php会将自身的所有信息 全部打印出来。在phpinfo()中会泄露很多服务端的一些信息。 其中信息包含有：php版本、服务器信息、环境变量等重要配置信息。 </p>
+<p class="wp-block-paragraph">发现了 .git/ 或 .svn/ 等敏感目录。如果发现返回403（禁止访问），这表明该目录存在 尝试访问 .git/config 文件： 访问 <a href="http://target.com/.git/config">http://target.com/.git/config</a>。 </p>
+<p class="wp-block-paragraph">如果能够访问该文件，查看其内容，这通常会暴露Git仓库的配置信息。可以使用 git 工具克隆整个仓库。 git clone <a href="http://target.com/.git/">http://target.com/.git/</a> target_repo 直接访问 <a href="http://target.com/.svn/entries">http://target.com/.svn/entries</a>。 </p>
+<p class="wp-block-paragraph">如果 entries 文件存在且非空，查看其中内容，可能暴露目录结构和文件路径。 如果 entries 文件为空，尝试访问 <a href="http://target.com/.svn/wc.db">http://target.com/.svn/wc.db</a>。 下载 wc.db 文件后，使用 SQLite 工具查看其中的 checksum 字段，并找到对应的文件。</p>
+

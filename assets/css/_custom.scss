@@ -1,4 +1,266 @@
-// ==============================
-// Custom style
-// 自定义样式
-// ==============================
+// Keep FixIt's native palette and avatar size, with comfortable reading and navigation.
+:root {
+  --fi-code-background-color: #{$code-background-color};
+  --fi-global-background-color: #{$global-background-color};
+  --fi-global-font-secondary-color: #{$global-font-secondary-color};
+}
+[data-theme="dark"] {
+  --fi-code-background-color: #{$code-background-color-dark};
+  --fi-global-background-color: #{$global-background-color-dark};
+  --fi-global-font-secondary-color: #{$global-font-secondary-color-dark};
+}
+
+#header-desktop .header-wrapper {
+  gap: 2rem;
+  .menu {
+    column-gap: 1.4rem;
+    > .menu-item {
+      padding-inline: 0;
+    }
+  }
+}
+#header-mobile .header-container .header-wrapper .header-title {
+  font-size: 1.25rem;
+}
+#header-mobile .menu > .menu-item {
+  padding-block: 0.35rem;
+}
+@media (min-width: 681px) and (max-width: 1100px) {
+  #header-desktop {
+    height: auto;
+    line-height: 2.5rem;
+    .header-wrapper {
+      height: auto;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.65rem 1.5rem;
+      .header-title {
+        flex-basis: 100%;
+        height: auto;
+      }
+      nav {
+        width: 100%;
+      }
+      .menu {
+        float: none;
+        column-gap: 1rem;
+      }
+    }
+  }
+  :root {
+    --fi-scroll-mt: 7.5rem;
+  }
+}
+@media (max-width: 360px) {
+  #header-mobile .header-container .header-wrapper .header-title {
+    font-size: 1.1rem;
+  }
+}
+.home .home-profile {
+  padding: 3rem 0;
+  .home-title {
+    margin-top: 1rem;
+    font-size: 1.85rem;
+  }
+  .home-subtitle {
+    min-height: 2rem;
+    font-size: 1.15rem;
+  }
+  .links {
+    padding-top: 1rem;
+    font-size: 1.8rem;
+    a {
+      display: inline-block;
+      margin: 0 0.25rem;
+    }
+  }
+}
+.single .content {
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.home.posts .summary .content p {
+  margin-block: 0.6rem;
+}
+.footer .footer-container {
+  gap: 0.3rem;
+  padding-inline: 1rem;
+}
+
+// Preserve imported WordPress HTML, including line breaks and wide tables.
+#article-content {
+  min-width: 0;
+  figure {
+    max-width: 100%;
+    margin-inline: 0;
+  }
+  pre {
+    max-width: 100%;
+    padding: 1rem;
+    overflow-x: auto;
+    border-radius: 6px;
+    background: var(--fi-code-background-color);
+    color: inherit;
+    font:
+      0.86rem / 1.65 ui-monospace,
+      SFMono-Regular,
+      Consolas,
+      monospace;
+    white-space: pre;
+    overflow-wrap: normal;
+    tab-size: 4;
+    code {
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      white-space: inherit;
+    }
+  }
+  img {
+    cursor: zoom-in;
+  }
+  .table-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+.wp-code-block {
+  position: relative;
+  margin-block: 1rem;
+  pre {
+    margin: 0;
+    padding-top: 2.5rem !important;
+  }
+}
+.wp-code-copy {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  opacity: 0.7;
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+}
+.friend-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 1.5rem;
+  margin-block: 2rem;
+}
+.friend-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: 1rem 0;
+  img {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  div {
+    min-width: 0;
+  }
+  h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 500;
+  }
+  p {
+    margin: 0.25rem 0 0;
+    font-size: 0.85rem;
+    color: var(--fi-global-font-secondary-color);
+    overflow-wrap: anywhere;
+  }
+}
+.friend-info {
+  padding-top: 1rem;
+  border-top: 1px solid var(--fi-global-border-color);
+  dl {
+    overflow-wrap: anywhere;
+  }
+}
+.legacy-comments {
+  margin-top: 3rem;
+  h2 {
+    font-size: 1.3rem;
+  }
+  .comments-note {
+    color: var(--fi-global-font-secondary-color);
+    font-size: 0.85rem;
+  }
+}
+.legacy-comment {
+  margin-block: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fi-global-border-color);
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+  time {
+    color: var(--fi-global-font-secondary-color);
+  }
+  &.is-reply {
+    margin-left: 1.25rem;
+  }
+}
+.wp-image-dialog {
+  width: 96vw;
+  max-width: 1400px;
+  max-height: 94vh;
+  padding: 2.5rem 1rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--fi-global-background-color);
+  color: inherit;
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+  }
+  img {
+    display: block;
+    max-width: 100%;
+    max-height: 80vh;
+    margin: auto;
+    object-fit: contain;
+  }
+  button {
+    position: absolute;
+    right: 0.5rem;
+    top: 0.35rem;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+}
+@media (max-width: 680px) {
+  .home .home-profile {
+    padding-block: 2rem;
+  }
+  .friend-grid {
+    grid-template-columns: 1fr;
+  }
+  .archive-item-link {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,23 +1,22 @@
 {
-  "name": "hugo-fixit-starter",
+  "name": "sunempty-blog",
   "version": "1.0.0",
-  "description": "This is a quick start template for Hugo theme [FixIt](https://github.com/hugo-fixit/FixIt). It uses [Hugo submodule](https://gohugo.io/hugo-modules/) feature to load the theme.",
+  "description": "Personal Hugo blog for sunempty: Web security, CTF, notes and life.",
   "main": "index.js",
   "scripts": {
-    "build": "hugo --gc --minify --logLevel info",
-    "server": "hugo server -D --disableFastRender --navigateToChanged --bind 0.0.0.0 -O",
-    "server:production": "npm run server -- --environment production",
-    "server:development": "HUGO_MODULE_WORKSPACE=hugo.work npm run server -- --ignoreVendorPaths \"**\"",
-    "update:theme": "hugo mod get -u github.com/hugo-fixit/FixIt@latest && hugo mod tidy"
+    "build": "hugo --gc --minify --cleanDestinationDir --panicOnWarning",
+    "server": "hugo server --bind 127.0.0.1 --port 1313 --disableFastRender",
+    "verify": ".venv/bin/python scripts/verify_site.py",
+    "migrate": ".venv/bin/python scripts/migrate_wordpress.py"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hugo-fixit/hugo-fixit-starter.git"
+    "url": "git+https://github.com/sun1028sun/sun1028sun.github.io.git"
   },
-  "author": "Lruihao (https://github.com/Lruihao)",
+  "author": "sunempty",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/hugo-fixit/hugo-fixit-starter/issues"
+    "url": "https://github.com/sun1028sun/sun1028sun.github.io/issues"
   },
-  "homepage": "https://github.com/hugo-fixit/hugo-fixit-starter#readme"
+  "homepage": "https://sun1028sun.github.io/"
 }

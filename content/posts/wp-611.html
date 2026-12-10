@@ -1,0 +1,55 @@
+{
+  "title": "Java RMI",
+  "date": "2025-08-30T20:50:36+08:00",
+  "lastmod": "2025-08-30T21:02:28+08:00",
+  "draft": false,
+  "url": "/2025/08/30/java-rmi/",
+  "wordpress_id": 611,
+  "wordpress_source": "https://sun1028.top/2025/08/30/java-rmi/",
+  "description": "RMI全称是Remote Method Invocation，远程⽅方法调⽤ 是让某个Java虚拟机上的对象调 […]",
+  "categories": [
+    "JAVA"
+  ],
+  "tags": []
+}
+
+<p class="wp-block-paragraph">RMI全称是Remote Method Invocation，远程⽅方法调⽤</p>
+<p class="wp-block-paragraph">是让某个Java虚拟机上的对象调⽤另一个Java虚拟机中对象上的⽅方法，只不不过RMI是Java独 有的⼀一种机制</p>
+<p class="wp-block-paragraph">本质是跨越调用JVM对象方法，跨网络的对象方法调用</p>
+<h1 class="wp-block-heading">RMI 的核心概念</h1>
+<ul class="wp-block-list">
+<li><strong>远程对象（Remote Object）</strong> 运行在远程 JVM 上的对象，必须继承 <code>UnicastRemoteObject</code> 并实现 <code>Remote</code> 接口</li>
+<li><strong>远程接口（Remote Interface）</strong> 声明远程调用的方法，必须继承 <code>java.rmi.Remote</code>，且每个方法都要抛出 <code>RemoteException</code></li>
+<li><strong>存根（Stub）</strong> 客户端代理对象，屏蔽了底层网络通信的细节，把方法调用转发到远程对象</li>
+<li><strong>骨架（Skeleton）</strong>（Java 5 以前用，现在已合并进 Stub） 服务器端代理对象，负责接收请求并调用真正的远程对象</li>
+<li><strong>RMI 注册表（RMI Registry）</strong> 一个命名服务，服务器可以把远程对象绑定到注册表里，客户端再通过名字查找</li>
+</ul>
+<h1 class="wp-block-heading">工作流程</h1>
+<p class="wp-block-paragraph"><strong>定义远程接口</strong>（继承 <code>Remote</code>）</p>
+<p class="wp-block-paragraph"><strong>实现远程接口</strong>（继承 <code>UnicastRemoteObject</code>）</p>
+<p class="wp-block-paragraph"><strong>启动 RMI 注册表（rmiregistry）</strong></p>
+<p class="wp-block-paragraph"><strong>服务器端绑定对象到注册表</strong></p>
+<p class="wp-block-paragraph"><strong>客户端查找对象并调用方法</strong></p>
+<p class="wp-block-paragraph">远程接口</p>
+<pre class="wp-block-preformatted">import java.rmi.Remote;<br/>import java.rmi.RemoteException;<br/>​<br/>public interface Hello extends Remote {<br/>    String sayHello(String name) throws RemoteException;<br/>}</pre>
+<p class="wp-block-paragraph">服务端实现</p>
+<pre class="wp-block-preformatted">import java.rmi.server.UnicastRemoteObject;<br/>import java.rmi.RemoteException;<br/>​<br/>public class Helloimpl extends UnicastRemoteObject implements Hello {<br/>    protected Helloimpl() throws RemoteException {<br/>        super();<br/>    }<br/>​<br/>    public String sayHello(String name) throws RemoteException {<br/>        return "Hello, " + name + "!";<br/>    }<br/>}<br/>​</pre>
+<p class="wp-block-paragraph">server</p>
+<pre class="wp-block-preformatted">import java.rmi.registry.LocateRegistry;<br/>import java.rmi.registry.Registry;<br/>​<br/>public class Server {<br/>    public static void main(String[] args) {<br/>        try {<br/>            Helloimpl obj = new Helloimpl();<br/>            Registry registry = LocateRegistry.createRegistry(1099); // 启动RMI注册表<br/>            registry.rebind("HelloService", obj);<br/>            System.out.println("Server ready");<br/>        } catch (Exception e) {<br/>            e.printStackTrace();<br/>        }<br/>    }<br/>}<br/>​</pre>
+<p class="wp-block-paragraph">client</p>
+<pre class="wp-block-preformatted">import java.rmi.registry.LocateRegistry;<br/>import java.rmi.registry.Registry;<br/>​<br/>public class Client {<br/>    public static void main(String[] args) {<br/>        try {<br/>            Registry registry = LocateRegistry.getRegistry("localhost", 1099);<br/>            Hello stub = (Hello) registry.lookup("HelloService");<br/>            String response = stub.sayHello("sun");<br/>            System.out.println("Response: " + response);<br/>        } catch (Exception e) {<br/>            e.printStackTrace();<br/>        }<br/>    }<br/>}<br/>​</pre>
+<p class="wp-block-paragraph">运行起来可以看到</p>
+<figure class="wp-block-image size-full"><div class="fancybox-wrapper lazyload-container-unload" data-fancybox="post-images" href="/wp-content/uploads/2025/08/image-20250821211455773.png"><img alt="" class="wp-image-612" data-original="/wp-content/uploads/2025/08/image-20250821211455773.png" decoding="async" height="260" loading="lazy" sizes="auto, (max-width: 395px) 100vw, 395px" src="/wp-content/uploads/2025/08/image-20250821211455773.png" width="395"/></div></figure>
+<p class="wp-block-paragraph">我们运行Server类启动服务，运行Client类连接服务并调用远程方法，服务器处理请求并返回结果，最后客户端接收并回显</p>
+<p class="wp-block-paragraph">根据P牛的文章学习攻击</p>
+<p class="wp-block-paragraph">原理和流程我们已经大概了解了，那么我们就应该考虑安全问题了</p>
+<p class="wp-block-paragraph">能够访问到RMI Registry服务的情况下，如何进行攻击？</p>
+<p class="wp-block-paragraph">RMI Registry是一个远程对象管理的地方，可以理解为一个远程对象的“后台”。我们可以尝试直 接访问“后台”功能</p>
+<p class="wp-block-paragraph">但是java对远程访问RMI Registry进行了限制，只有来源地址是localhost的时候才能调用rebind，bind，unbind等方法</p>
+<p class="wp-block-paragraph">这些方法都是用于把远程对象obj绑定到注册表中的名字name上</p>
+<p class="wp-block-paragraph">其中list()方法，属于 <code>java.rmi.registry.Registry</code> 接口</p>
+<p class="wp-block-paragraph">作用是：返回一个 <code>String[]</code>，里面是注册表中当前绑定的所有服务名</p>
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>方法</th><th>功能</th><th>特点</th></tr></thead><tbody><tr><td><code>bind</code></td><td>注册新服务</td><td>如果已存在同名，抛 <code>AlreadyBoundException</code></td></tr><tr><td><code>rebind</code></td><td>注册/覆盖服务</td><td>如果已存在同名，会替换旧的</td></tr><tr><td><code>unbind</code></td><td>删除注册表里的服务</td><td>如果名字不存在，抛 <code>NotBoundException</code></td></tr><tr><td><code>list</code></td><td>查看注册表里所有绑定的服务</td><td>返回 <code>String[]</code>，列出服务名称</td></tr></tbody></table></figure>
+<p class="wp-block-paragraph">如果目标服务器上存在危险方法，我们就可以通过RMI进行调用</p>
+<p class="wp-block-paragraph">…..</p>
+

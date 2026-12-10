@@ -1,0 +1,6 @@
+{{- $items := slice -}}
+{{- range where site.RegularPages "Params.hiddenfromsearch" "!=" true -}}
+  {{- $terms := slice -}}{{- range .GetTerms "categories" -}}{{- $terms = $terms | append .Title -}}{{- end -}}{{- range .GetTerms "tags" -}}{{- $terms = $terms | append .Title -}}{{- end -}}
+  {{- $items = $items | append (dict "title" .Title "url" .RelPermalink "uri" .RelPermalink "objectID" .RelPermalink "tags" .Params.tags "categories" .Params.categories "date" (.Date.Format "2006.01.02") "terms" $terms "content" .Plain) -}}
+{{- end -}}
+{{- $items | jsonify -}}

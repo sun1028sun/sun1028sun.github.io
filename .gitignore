@@ -6,3 +6,14 @@ resources/
 .hugo_build.lock
 _vendor
 jsconfig.json
+.DS_Store
+.venv/
+__pycache__/
+migration/inbox/
+migration/reports/
+migration/snapshots/
+*.sql
+*.sql.gz
+*.wxr
+.env
+.env.*
