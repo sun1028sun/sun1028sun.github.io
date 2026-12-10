@@ -1,6 +1,8 @@
 # sun1028.top 域名与 RSS 切换
 
-正式地址为 https://sun1028.top/。公开内容已通过本仓库的 Actions 工作流发布到 GitHub Pages，自定义域名已绑定。2026-12-10 已通过 Google、Cloudflare 的公开 DNS 及 GitHub Pages 域名检查：根域名四条 A 记录和 www 的 CNAME 均正确，没有冲突的根域名 AAAA 记录，也没有阻止签发的 CAA 记录。证书由 GitHub 自动申请，目前正在等待签发；签发后开启 Enforce HTTPS 并验收。原 WordPress 保留用于回滚。
+正式地址为 https://sun1028.top/。公开内容已通过本仓库的 Actions 工作流发布到 GitHub Pages，自定义域名已绑定。2026-12-10 已核对阿里云完整解析列表及公开 DNS：根域名启用的四条 A 记录和 www 的 CNAME 均正确，没有冲突的根域名 AAAA 记录，也没有阻止签发的 CAA 记录。20:03（北京时间）GitHub 证书签发完成，已开启 Enforce HTTPS；证书同时覆盖 sun1028.top 和 www.sun1028.top。正式域名下的首页、头像、主要页面及 RSS 已通过开启证书校验的 HTTPS 检查。
+
+当日 19:55 暂停了一条额外启用的 `@ A 127.0.0.1` 记录。这条记录会使根域名混入访客自身的回环地址，并导致 GitHub 报告 `NotServedByPagesError`。记录已保留为暂停状态，四条正确的 A 记录继续启用。20:02 GitHub 根域名与 www 的校验转为通过，随后证书从 `new` 经 `authorization_pending` 转为 `approved`。排障记录保存在被 Git 忽略的 migration/reports/dns-conflict-repair.json，HTTPS 验收记录为 migration/reports/https-deployed-validation.json。
 
 ## 域名
 
