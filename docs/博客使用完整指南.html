@@ -1,0 +1,1460 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta name="generator" content="Hugo 0.152.2">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>sunempty 博客使用完整指南</title>
+  <style>
+    :root { color-scheme: light dark; --bg:#fafaf8; --panel:#f1f2ef; --text:#252a30;
+      --muted:#626b75; --line:#dde1e3; --link:#205b96; --code:#edf0f2; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#1c1d1f; --panel:#242629; --text:#e5e7eb; --muted:#a3aab3;
+        --line:#3c4148; --link:#99c5f2; --code:#2a2d31; }
+    }
+    * { box-sizing:border-box; }
+    html { scroll-padding-top:24px; }
+    body { margin:0; background:var(--bg); color:var(--text);
+      font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
+    a { color:var(--link); text-decoration-thickness:1px; text-underline-offset:3px; }
+    .shell { max-width:1480px; margin:auto; display:grid; grid-template-columns:280px minmax(0,1fr); }
+    aside { position:sticky; top:0; height:100vh; overflow:auto; padding:32px 22px;
+      border-right:1px solid var(--line); font-size:14px; line-height:1.6; }
+    .brand { font-size:20px; margin:0 0 8px; font-weight:650; }
+    .hint { color:var(--muted); margin:0 0 24px; font-size:13px; }
+    aside ul { list-style:none; padding:0; margin:0; }
+    aside li { margin:0 0 9px; }
+    aside a { text-decoration:none; display:block; padding:3px 0; }
+    main { min-width:0; max-width:1080px; padding:48px 60px 100px; }
+    h1 { font-size:36px; line-height:1.35; margin:0 0 24px; letter-spacing:-.02em; }
+    h2 { font-size:27px; line-height:1.5; margin:64px 0 24px; padding-top:24px;
+      border-top:1px solid var(--line); }
+    h3 { font-size:21px; line-height:1.6; margin:34px 0 16px; }
+    p,ul,ol,table,pre,blockquote { margin-top:0; margin-bottom:20px; }
+    li { margin:5px 0; }
+    code { font: .89em/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      background:var(--code); padding:2px 5px; border-radius:4px; overflow-wrap:anywhere; }
+    pre { background:var(--code); padding:20px 22px; border-radius:10px; overflow:auto; }
+    pre code { background:none; padding:0; overflow-wrap:normal; white-space:pre; }
+    table { border-collapse:collapse; display:block; max-width:100%; overflow:auto; font-size:15px; }
+    th,td { border:1px solid var(--line); padding:10px 14px; text-align:left; vertical-align:top; }
+    th { background:var(--panel); }
+    blockquote { border-left:3px solid var(--line); padding:4px 20px; color:var(--muted); }
+    blockquote p:last-child { margin-bottom:0; }
+    input[type="checkbox"] { margin-right:8px; }
+    .reading-note { padding:16px 20px; margin-bottom:32px; background:var(--panel); border-radius:10px; }
+    .reading-note p { margin:0; font-size:14px; color:var(--muted); }
+    @media (max-width:1050px) {
+      .shell { grid-template-columns:235px minmax(0,1fr); }
+      main { padding:36px 30px 80px; }
+    }
+    @media (max-width:760px) {
+      .shell { display:block; }
+      aside { position:static; height:auto; border-right:0; border-bottom:1px solid var(--line); padding:24px; }
+      aside nav { max-height:230px; overflow:auto; }
+      main { padding:30px 20px 70px; }
+      h1 { font-size:29px; } h2 { font-size:24px; } pre { padding:16px; }
+    }
+    @media print {
+      :root { --bg:#fff; --text:#111; --muted:#444; --line:#ccc; --link:#111; --code:#f4f4f4; --panel:#f6f6f6; }
+      body { font-size:11pt; } .shell { display:block; } aside,.reading-note { display:none; }
+      main { max-width:none; padding:0; } h1 { font-size:24pt; } h2 { font-size:18pt; }
+      h3 { font-size:14pt; } h2,h3 { break-after:avoid; } pre { white-space:pre-wrap; }
+      pre code { white-space:pre-wrap; } table { display:table; width:100%; font-size:10pt; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside aria-label="章节导航">
+    <p class="brand">sunempty · 使用手册</p>
+    <p class="hint">离线可读 · ⌘F 搜索 · 可打印<br>命令请逐条执行，报错时先停下处理。</p>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#目录">目录</a></li>
+    <li><a href="#一先认识现在的博客">一、先认识现在的博客</a></li>
+    <li><a href="#二第一次发布新文章完整操作">二、第一次发布新文章：完整操作</a></li>
+    <li><a href="#三以后每次发布的速查步骤">三、以后每次发布的速查步骤</a></li>
+    <li><a href="#四项目目录与工具">四、项目目录与工具</a></li>
+    <li><a href="#五文章头部怎么填写">五、文章头部怎么填写</a></li>
+    <li><a href="#六markdown-正文怎么写">六、Markdown 正文怎么写</a></li>
+    <li><a href="#七图片封面和附件怎么放">七、图片、封面和附件怎么放</a></li>
+    <li><a href="#八草稿本地预览和正式检查">八、草稿、本地预览和正式检查</a></li>
+    <li><a href="#九git-保存推送和上线">九、Git 保存、推送和上线</a></li>
+    <li><a href="#十首页及个人资料">十、首页及个人资料</a></li>
+    <li><a href="#十一posts分类标签和归档">十一、Posts、分类、标签和归档</a></li>
+    <li><a href="#十二notes-文学笔记">十二、Notes 文学笔记</a></li>
+    <li><a href="#十三friends-友链">十三、Friends 友链</a></li>
+    <li><a href="#十四about-关于页面">十四、About 关于页面</a></li>
+    <li><a href="#十五guestbook-留言板与评论">十五、Guestbook 留言板与评论</a></li>
+    <li><a href="#十六新增页面和导航菜单">十六、新增页面和导航菜单</a></li>
+    <li><a href="#十七搜索与-rss">十七、搜索与 RSS</a></li>
+    <li><a href="#十八页脚备案和访问统计">十八、页脚、备案和访问统计</a></li>
+    <li><a href="#十九修改旧文章改链接和删除内容">十九、修改旧文章、改链接和删除内容</a></li>
+    <li><a href="#二十报错与排查">二十、报错与排查</a></li>
+    <li><a href="#二十一误改恢复与版本回退">二十一、误改恢复与版本回退</a></li>
+    <li><a href="#二十二换电脑与备份">二十二、换电脑与备份</a></li>
+    <li><a href="#二十三查找文件与常用命令">二十三、查找文件与常用命令</a></li>
+  </ul>
+</nav>
+  </aside>
+  <main id="guide">
+    <div class="reading-note"><p>第一次使用从第二章开始；日常发文看第三章；修改各页面看第十至十八章。本文对应 2026 年 12 月 10 日的项目。源文档：<a href="博客使用完整指南.md">Markdown 版本</a>。</p></div>
+    <h1 id="sunempty-博客使用完整指南">sunempty 博客使用完整指南</h1>
+<p>适用项目：<code>sun1028sun/sun1028sun.github.io</code>。按 2026 年 12 月 10 日这套 Hugo + FixIt 博客的实际目录、模板与 GitHub Actions 编写。</p>
+<p>这份文档放在 <code>docs/</code>，是你的维护手册，不会作为文章出现在博客首页。以后可以用 Typora、Obsidian、Codex 或普通文本编辑器打开。文中命令都从项目根目录执行；代码框前没有 <code>$</code>，可以直接复制命令本身。</p>
+<p>同目录的<a href="%E5%8D%9A%E5%AE%A2%E4%BD%BF%E7%94%A8%E5%AE%8C%E6%95%B4%E6%8C%87%E5%8D%97.html">浏览器阅读版</a>可以直接打开，有侧栏目录，支持 <code>⌘ + F</code> 搜索和浏览器打印。Markdown 是可编辑的源文档；修改手册后，在项目根目录运行 <code>python3 scripts/render_blog_guide.py</code> 即可更新 HTML 阅读版。</p>
+<h2 id="目录">目录</h2>
+<ol>
+<li><a href="#%E4%B8%80%E5%85%88%E8%AE%A4%E8%AF%86%E7%8E%B0%E5%9C%A8%E7%9A%84%E5%8D%9A%E5%AE%A2">先认识现在的博客</a></li>
+<li><a href="#%E4%BA%8C%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%8F%91%E5%B8%83%E6%96%B0%E6%96%87%E7%AB%A0%E5%AE%8C%E6%95%B4%E6%93%8D%E4%BD%9C">第一次发布新文章：完整操作</a></li>
+<li><a href="#%E4%B8%89%E4%BB%A5%E5%90%8E%E6%AF%8F%E6%AC%A1%E5%8F%91%E5%B8%83%E7%9A%84%E9%80%9F%E6%9F%A5%E6%AD%A5%E9%AA%A4">以后每次发布的速查步骤</a></li>
+<li><a href="#%E5%9B%9B%E9%A1%B9%E7%9B%AE%E7%9B%AE%E5%BD%95%E4%B8%8E%E5%B7%A5%E5%85%B7">项目目录与工具</a></li>
+<li><a href="#%E4%BA%94%E6%96%87%E7%AB%A0%E5%A4%B4%E9%83%A8%E6%80%8E%E4%B9%88%E5%A1%AB%E5%86%99">文章头部怎么填写</a></li>
+<li><a href="#%E5%85%ADmarkdown-%E6%AD%A3%E6%96%87%E6%80%8E%E4%B9%88%E5%86%99">Markdown 正文怎么写</a></li>
+<li><a href="#%E4%B8%83%E5%9B%BE%E7%89%87%E5%B0%81%E9%9D%A2%E5%92%8C%E9%99%84%E4%BB%B6%E6%80%8E%E4%B9%88%E6%94%BE">图片、封面和附件怎么放</a></li>
+<li><a href="#%E5%85%AB%E8%8D%89%E7%A8%BF%E6%9C%AC%E5%9C%B0%E9%A2%84%E8%A7%88%E5%92%8C%E6%AD%A3%E5%BC%8F%E6%A3%80%E6%9F%A5">草稿、本地预览和正式检查</a></li>
+<li><a href="#%E4%B9%9Dgit-%E4%BF%9D%E5%AD%98%E6%8E%A8%E9%80%81%E5%92%8C%E4%B8%8A%E7%BA%BF">Git 保存、推送和上线</a></li>
+<li><a href="#%E5%8D%81%E9%A6%96%E9%A1%B5%E5%8F%8A%E4%B8%AA%E4%BA%BA%E8%B5%84%E6%96%99">首页及个人资料</a></li>
+<li><a href="#%E5%8D%81%E4%B8%80posts%E5%88%86%E7%B1%BB%E6%A0%87%E7%AD%BE%E5%92%8C%E5%BD%92%E6%A1%A3">Posts、分类、标签和归档</a></li>
+<li><a href="#%E5%8D%81%E4%BA%8Cnotes-%E6%96%87%E5%AD%A6%E7%AC%94%E8%AE%B0">Notes 文学笔记</a></li>
+<li><a href="#%E5%8D%81%E4%B8%89friends-%E5%8F%8B%E9%93%BE">Friends 友链</a></li>
+<li><a href="#%E5%8D%81%E5%9B%9Babout-%E5%85%B3%E4%BA%8E%E9%A1%B5%E9%9D%A2">About 关于页面</a></li>
+<li><a href="#%E5%8D%81%E4%BA%94guestbook-%E7%95%99%E8%A8%80%E6%9D%BF%E4%B8%8E%E8%AF%84%E8%AE%BA">Guestbook 留言板与评论</a></li>
+<li><a href="#%E5%8D%81%E5%85%AD%E6%96%B0%E5%A2%9E%E9%A1%B5%E9%9D%A2%E5%92%8C%E5%AF%BC%E8%88%AA%E8%8F%9C%E5%8D%95">新增页面和导航菜单</a></li>
+<li><a href="#%E5%8D%81%E4%B8%83%E6%90%9C%E7%B4%A2%E4%B8%8E-rss">搜索与 RSS</a></li>
+<li><a href="#%E5%8D%81%E5%85%AB%E9%A1%B5%E8%84%9A%E5%A4%87%E6%A1%88%E5%92%8C%E8%AE%BF%E9%97%AE%E7%BB%9F%E8%AE%A1">页脚、备案和访问统计</a></li>
+<li><a href="#%E5%8D%81%E4%B9%9D%E4%BF%AE%E6%94%B9%E6%97%A7%E6%96%87%E7%AB%A0%E6%94%B9%E9%93%BE%E6%8E%A5%E5%92%8C%E5%88%A0%E9%99%A4%E5%86%85%E5%AE%B9">修改旧文章、改链接和删除内容</a></li>
+<li><a href="#%E4%BA%8C%E5%8D%81%E6%8A%A5%E9%94%99%E4%B8%8E%E6%8E%92%E6%9F%A5">报错与排查</a></li>
+<li><a href="#%E4%BA%8C%E5%8D%81%E4%B8%80%E8%AF%AF%E6%94%B9%E6%81%A2%E5%A4%8D%E4%B8%8E%E7%89%88%E6%9C%AC%E5%9B%9E%E9%80%80">误改恢复与版本回退</a></li>
+<li><a href="#%E4%BA%8C%E5%8D%81%E4%BA%8C%E6%8D%A2%E7%94%B5%E8%84%91%E4%B8%8E%E5%A4%87%E4%BB%BD">换电脑与备份</a></li>
+<li><a href="#%E4%BA%8C%E5%8D%81%E4%B8%89%E6%9F%A5%E6%89%BE%E6%96%87%E4%BB%B6%E4%B8%8E%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4">查找文件与常用命令</a></li>
+</ol>
+<h2 id="一先认识现在的博客">一、先认识现在的博客</h2>
+<h3 id="11-你需要记住的地址">1.1 你需要记住的地址</h3>
+<table>
+  <thead>
+      <tr>
+          <th>用途</th>
+          <th>地址或位置</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>正式博客</td>
+          <td><a href="https://sun1028.top/">https://sun1028.top/</a></td>
+      </tr>
+      <tr>
+          <td>GitHub 仓库</td>
+          <td><a href="https://github.com/sun1028sun/sun1028sun.github.io">https://github.com/sun1028sun/sun1028sun.github.io</a></td>
+      </tr>
+      <tr>
+          <td>查看发布结果</td>
+          <td><a href="https://github.com/sun1028sun/sun1028sun.github.io/actions">https://github.com/sun1028sun/sun1028sun.github.io/actions</a></td>
+      </tr>
+      <tr>
+          <td>Pages 设置与 HTTPS</td>
+          <td><a href="https://github.com/sun1028sun/sun1028sun.github.io/settings/pages">https://github.com/sun1028sun/sun1028sun.github.io/settings/pages</a></td>
+      </tr>
+      <tr>
+          <td>本地预览</td>
+          <td><a href="http://127.0.0.1:1313/">http://127.0.0.1:1313/</a>，需要先启动 Hugo</td>
+      </tr>
+      <tr>
+          <td>RSS</td>
+          <td><a href="https://sun1028.top/index.xml">https://sun1028.top/index.xml</a></td>
+      </tr>
+      <tr>
+          <td>当前 Mac 项目目录</td>
+          <td><code>/Users/_sun_empty./Documents/ChatGPT/blog</code></td>
+      </tr>
+  </tbody>
+</table>
+<p><code>localhost</code> 和 <code>127.0.0.1</code> 只代表正在操作的这台电脑。把本地预览链接发给别人，对方通常打不开你的预览；分享文章应使用正式域名。</p>
+<h3 id="12-一篇文章怎样上线">1.2 一篇文章怎样上线</h3>
+<pre><code class="language-text">本地 Markdown 文章 + 图片
+        ↓ 保存文件
+本地 Hugo 预览
+        ↓ 检查满意
+git add → git commit → git push
+        ↓ main 分支有了新提交
+GitHub Actions 自动构建、检查并部署
+        ↓ build 和 deploy 都成功
+https://sun1028.top/ 显示更新
+</code></pre>
+<p>现在日常发文章不需要登录宝塔，也不需要操作 WordPress 数据库。文章正文保存在项目文件里，GitHub 保存版本，GitHub Pages 提供网站服务。</p>
+<p>“编辑器保存了”“已经 commit”“已经 push”“网站部署成功”是四个不同阶段。只有最后一项完成，访客才能看到更新。</p>
+<h3 id="13-当前版本与功能">1.3 当前版本与功能</h3>
+<table>
+  <thead>
+      <tr>
+          <th>项目</th>
+          <th>当前情况</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Hugo</td>
+          <td>Extended 0.152.2</td>
+      </tr>
+      <tr>
+          <td>FixIt</td>
+          <td>v0.3.20</td>
+      </tr>
+      <tr>
+          <td>云端 Go</td>
+          <td>1.24.4</td>
+      </tr>
+      <tr>
+          <td>网站语言</td>
+          <td>中文，顶部导航为英文</td>
+      </tr>
+      <tr>
+          <td>首页</td>
+          <td>个人资料 + 每页 6 篇文章</td>
+      </tr>
+      <tr>
+          <td>新文章格式</td>
+          <td>推荐 Markdown 页面包，正文与图片同目录</td>
+      </tr>
+      <tr>
+          <td>迁移文章</td>
+          <td><code>content/posts/wp-编号.html</code>，保留旧网址</td>
+      </tr>
+      <tr>
+          <td>旧评论</td>
+          <td>公开评论的静态存档</td>
+      </tr>
+      <tr>
+          <td>新评论输入</td>
+          <td>尚未启用；已有 giscus 接入配置</td>
+      </tr>
+      <tr>
+          <td>发布触发</td>
+          <td>推送到远端 <code>main</code>，或者手动运行发布工作流</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="14-当前分支有一个需要特别注意的地方">1.4 当前分支有一个需要特别注意的地方</h3>
+<p>这台 Mac 当前所在分支叫 <strong><code>codex/blog-migration</code></strong>，跟踪的是远端 <strong><code>origin/main</code></strong>。这本身可以正常维护博客，但直接执行不带参数的 <code>git push</code> 可能提示本地分支与上游分支名字不一致。</p>
+<p>因此，本手册统一使用：</p>
+<pre><code class="language-sh">git push origin HEAD:main
+</code></pre>
+<p>含义是：把当前分支已经提交的内容推到 GitHub 的 <code>main</code>。以后即使你切换到本地 <code>main</code>，这条命令仍然适用。前提是你确认当前分支确实是准备发布的博客内容。</p>
+<p>不需要为了发文章重新创建仓库或分支，也不要重新执行 <code>git init</code>。</p>
+<h2 id="二第一次发布新文章完整操作">二、第一次发布新文章：完整操作</h2>
+<p>这一章用文章 <code>my-first-note</code> 举例。真正使用时，换成自己的英文目录名，例如 <code>java-study-01</code>、<code>linux-notes</code>。下面的例子只需要做一次，熟悉后看第三章速查即可。</p>
+<h3 id="第-1-步打开终端进入项目">第 1 步：打开终端，进入项目</h3>
+<p>Mac 可以按 <code>⌘ + 空格</code>，搜索“终端”，按回车。</p>
+<pre><code class="language-sh">cd &quot;/Users/_sun_empty./Documents/ChatGPT/blog&quot;
+pwd
+git status --short --branch
+</code></pre>
+<p><code>pwd</code> 应显示项目完整路径。<code>git status</code> 用来看所在分支和哪些文件发生了改动。终端出现的 <code>M</code> 表示修改，<code>??</code> 表示尚未被 Git 跟踪的新文件，不代表出错。</p>
+<h3 id="第-2-步开始写作前同步-github">第 2 步：开始写作前，同步 GitHub</h3>
+<pre><code class="language-sh">git pull --ff-only origin main
+</code></pre>
+<p>这是把远端已经发布的内容同步回来。如果显示 <code>Already up to date.</code>，说明没有新内容需要下载。</p>
+<p>这一步应尽量在开始编辑之前做。如果已经写了一半且出现冲突提示，不要执行强制覆盖命令，按第二十章处理。</p>
+<h3 id="第-3-步创建文章目录复制现成模板">第 3 步：创建文章目录，复制现成模板</h3>
+<pre><code class="language-sh">mkdir -p content/posts/my-first-note
+cp docs/templates/新文章模板.md content/posts/my-first-note/index.md
+open content/posts/my-first-note
+</code></pre>
+<p>最后一条命令会在 Finder 打开文章文件夹。用 Typora 或你喜欢的编辑器打开里面的 <code>index.md</code>。</p>
+<p>注意：<code>cp</code> 如果目标文件已经存在，会覆盖它。这个例子应当使用一个全新的文章目录；已有文章直接打开编辑即可，不要再次复制模板。</p>
+<h3 id="第-4-步填写文章信息">第 4 步：填写文章信息</h3>
+<p>把文件开头改成类似下面这样：</p>
+<pre><code class="language-yaml">---
+title: &quot;我的第一篇学习笔记&quot;
+date: 2026-12-10T20:00:00+08:00
+draft: true
+slug: &quot;my-first-note&quot;
+description: &quot;记录一次学习过程中的关键步骤、遇到的问题和收获。&quot;
+categories: [&quot;小记&quot;]
+tags: [&quot;学习笔记&quot;, &quot;日常&quot;]
+---
+</code></pre>
+<p>这里的日期只是示例，请填写自己的实际发布日期。<code>+08:00</code> 表示北京时间。</p>
+<p>这篇文章将使用：</p>
+<pre><code class="language-text">https://sun1028.top/posts/my-first-note/
+</code></pre>
+<h3 id="第-5-步写正文放图片">第 5 步：写正文、放图片</h3>
+<p>正文写在第二条 <code>---</code> 下面：</p>
+<pre><code class="language-markdown">## 写在前面
+
+今天整理了一次学习过程。
+
+## 主要内容
+
+这里开始写正文。
+
+![步骤截图](screenshot.png)
+
+## 我的收获
+
+这里记录结论。
+</code></pre>
+<p>只有当 <code>screenshot.png</code> 确实放进同一个文件夹后，才保留图片这一行。最终目录应是：</p>
+<pre><code class="language-text">content/posts/my-first-note/
+├── index.md
+└── screenshot.png
+</code></pre>
+<h3 id="第-6-步启动本地预览">第 6 步：启动本地预览</h3>
+<p>在项目根目录执行：</p>
+<pre><code class="language-sh">hugo server --bind 127.0.0.1 --port 1313 --environment production --renderToMemory --disableFastRender -D
+</code></pre>
+<p>看到 <code>Web Server is available at ...</code> 后，打开：</p>
+<pre><code class="language-text">http://127.0.0.1:1313/posts/my-first-note/
+</code></pre>
+<p>这个终端需要保持运行。保存文章后，Hugo 通常会自动刷新预览。<code>-D</code> 表示本地也展示草稿；<code>--renderToMemory</code> 让预览页面留在内存，减少与正式检查目录相互影响。</p>
+<p>如果提示 1313 端口已经被占用，可能已有本地预览在运行。先直接打开原预览；如需新启动，可把命令中的端口改为 <code>1314</code>，同时使用 <code>http://127.0.0.1:1314/</code>。</p>
+<h3 id="第-7-步决定正式发布">第 7 步：决定正式发布</h3>
+<p>检查标题、正文、图片、分类、标签没有问题后，将：</p>
+<pre><code class="language-yaml">draft: true
+</code></pre>
+<p>改为：</p>
+<pre><code class="language-yaml">draft: false
+</code></pre>
+<p>保存。检查 <code>date</code> 不是未来时间。日期设成未来时间时，正式构建默认不会发布它。</p>
+<h3 id="第-8-步运行正式构建和维护检查">第 8 步：运行正式构建和维护检查</h3>
+<p>可以在第二个终端进入同一个项目目录执行；如果当前预览不是按上面“内存预览”方式启动的，先在预览终端按 <code>Control + C</code> 停止预览，再运行检查。</p>
+<pre><code class="language-sh">cd &quot;/Users/_sun_empty./Documents/ChatGPT/blog&quot;
+hugo --environment production --gc --minify --cleanDestinationDir --panicOnWarning
+.venv/bin/python scripts/verify_site.py --maintenance
+</code></pre>
+<p>最后应看到以 <code>PASS:</code> 开头的结果。若出现 <code>FAIL</code> 或 Hugo 的 <code>ERROR</code>，先处理报错再发布。第八章解释两种检查模式。</p>
+<h3 id="第-9-步只把这篇文章和图片加入-git">第 9 步：只把这篇文章和图片加入 Git</h3>
+<pre><code class="language-sh">git status --short
+git add -- content/posts/my-first-note
+git diff --cached --stat
+git diff --cached -- content/posts/my-first-note/index.md
+</code></pre>
+<p>文章目录整体加入 Git 后，同目录的截图也会一起加入。<code>git diff --cached</code> 是检查“本次准备提交什么”，不是发布动作。</p>
+<h3 id="第-10-步提交并推送">第 10 步：提交并推送</h3>
+<pre><code class="language-sh">git commit -m &quot;新增：我的第一篇学习笔记&quot;
+git push origin HEAD:main
+</code></pre>
+<p><code>git commit</code> 是在本地保存一个版本；<code>git push</code> 才是把这个版本上传到 GitHub。</p>
+<p>如果 Git 提示没有变化可以提交，先确认编辑器已经保存，以及 <code>git add</code> 是否覆盖了正确目录。</p>
+<h3 id="第-11-步确认网站真的发布成功">第 11 步：确认网站真的发布成功</h3>
+<p>打开 <a href="https://github.com/sun1028sun/sun1028sun.github.io/actions">GitHub Actions</a>，找到刚刚那次 <strong>Hugo build and deploy</strong>：</p>
+<ol>
+<li>提交信息应对应你刚才的文章。</li>
+<li>等待 <strong>build</strong> 和 <strong>deploy</strong> 两个任务都变为绿色成功。</li>
+<li>再打开正式文章：<code>https://sun1028.top/posts/my-first-note/</code>。</li>
+<li>检查首页列表、文章正文和图片是否正常。</li>
+</ol>
+<p>推送成功不等于部署完成。发布用时取决于 GitHub 队列、构建与资源上传情况，以这次工作流的实际结果为准。</p>
+<p>日常发文章不需要改 DNS、重绑域名或重新申请 SSL。</p>
+<h2 id="三以后每次发布的速查步骤">三、以后每次发布的速查步骤</h2>
+<h3 id="31-开始写之前">3.1 开始写之前</h3>
+<pre><code class="language-sh">cd &quot;/Users/_sun_empty./Documents/ChatGPT/blog&quot;
+git status --short --branch
+git pull --ff-only origin main
+</code></pre>
+<h3 id="32-写作时">3.2 写作时</h3>
+<ol>
+<li>新文章放在 <code>content/posts/英文目录/index.md</code>。</li>
+<li>截图放在同一目录或其 <code>images/</code> 子目录。</li>
+<li>填好 <code>title</code>、<code>date</code>、<code>slug</code>、<code>description</code>、分类和标签。</li>
+<li>本地预览用 <code>-D</code>，草稿用 <code>draft: true</code>。</li>
+<li>正式发布前改成 <code>draft: false</code>。</li>
+</ol>
+<h3 id="33-发布时">3.3 发布时</h3>
+<p>下面仍以 <code>my-first-note</code> 为例，实际使用时替换目录和提交说明：</p>
+<pre><code class="language-sh">hugo --environment production --gc --minify --cleanDestinationDir --panicOnWarning
+.venv/bin/python scripts/verify_site.py --maintenance
+git add -- content/posts/my-first-note
+git diff --cached --stat
+git commit -m &quot;新增：我的第一篇学习笔记&quot;
+git push origin HEAD:main
+</code></pre>
+<p>然后看 Actions，成功后检查正式网址。命令请逐条执行，前一条报错时先停下处理，不要把后面的提交命令继续跑完。</p>
+<h3 id="34-如果这次改的是页面或配置">3.4 如果这次改的是页面或配置</h3>
+<p><code>git add</code> 后面换成实际改过的文件。例如只修改 About：</p>
+<pre><code class="language-sh">git add -- content/pages/wp-185.html
+</code></pre>
+<p>只修改友链名单和它的新头像：</p>
+<pre><code class="language-sh">git add -- data/friends.json static/img/friends/new-friend.jpg
+</code></pre>
+<p>其他构建、检查、提交、推送步骤相同。</p>
+<h2 id="四项目目录与工具">四、项目目录与工具</h2>
+<h3 id="41-哪些文件管什么">4.1 哪些文件管什么</h3>
+<p>本手册下面的路径都相对于 <code>/Users/_sun_empty./Documents/ChatGPT/blog</code>：</p>
+<table>
+  <thead>
+      <tr>
+          <th>目录或文件</th>
+          <th>用途</th>
+          <th>日常是否常改</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>content/posts/</code></td>
+          <td>正常文章，首页 Posts 来源</td>
+          <td>经常</td>
+      </tr>
+      <tr>
+          <td><code>content/notes/</code></td>
+          <td>文学笔记、随笔条目</td>
+          <td>按需要</td>
+      </tr>
+      <tr>
+          <td><code>content/pages/</code></td>
+          <td>About、Guestbook、Friends、Notes 入口页</td>
+          <td>按需要</td>
+      </tr>
+      <tr>
+          <td><code>content/categories/</code>、<code>content/tags/</code></td>
+          <td>分类、标签的附加说明或旧路径兼容</td>
+          <td>一般不用手动创建</td>
+      </tr>
+      <tr>
+          <td><code>content/archives.md</code></td>
+          <td><code>/archives/</code> 归档入口</td>
+          <td>很少</td>
+      </tr>
+      <tr>
+          <td><code>data/friends.json</code></td>
+          <td>友链名单、头像地址、介绍</td>
+          <td>经常</td>
+      </tr>
+      <tr>
+          <td><code>static/img/avatar.jpg</code></td>
+          <td>首页当前小狗头像</td>
+          <td>换头像时</td>
+      </tr>
+      <tr>
+          <td><code>static/img/friends/</code></td>
+          <td>你以后手动添加的友链头像</td>
+          <td>按需要</td>
+      </tr>
+      <tr>
+          <td><code>static/wp-content/uploads/</code></td>
+          <td>迁移的 WordPress 图片及附件</td>
+          <td>保留旧路径</td>
+      </tr>
+      <tr>
+          <td><code>static/media/remote/</code></td>
+          <td>迁移时保存的外部资源本地副本</td>
+          <td>一般不动</td>
+      </tr>
+      <tr>
+          <td><code>config/_default/params.toml</code></td>
+          <td>首页资料、打字机、社交图标、页脚和功能开关</td>
+          <td>按需要</td>
+      </tr>
+      <tr>
+          <td><code>config/_default/menus.toml</code></td>
+          <td>顶部英文导航</td>
+          <td>新增或修改菜单时</td>
+      </tr>
+      <tr>
+          <td><code>config/_default/hugo.toml</code></td>
+          <td>站点标题、正式域名、语言、时区</td>
+          <td>很少</td>
+      </tr>
+      <tr>
+          <td><code>layouts/</code></td>
+          <td>页面显示模板</td>
+          <td>改页面结构时</td>
+      </tr>
+      <tr>
+          <td><code>assets/css/</code></td>
+          <td>自定义字号、布局与样式</td>
+          <td>改外观时</td>
+      </tr>
+      <tr>
+          <td><code>.github/workflows/deploy.yml</code></td>
+          <td>自动构建与发布流程</td>
+          <td>日常不用动</td>
+      </tr>
+      <tr>
+          <td><code>docs/</code></td>
+          <td>维护文档与可复制模板</td>
+          <td>记录维护方法时</td>
+      </tr>
+      <tr>
+          <td><code>public/</code></td>
+          <td>Hugo 自动生成的网站文件</td>
+          <td>不在这里写文章</td>
+      </tr>
+      <tr>
+          <td><code>_vendor/</code>、<code>resources/</code></td>
+          <td>主题依赖与构建资源</td>
+          <td>不在这里定制主题</td>
+      </tr>
+      <tr>
+          <td><code>migration/inbox/</code></td>
+          <td>本地迁移原始资料，已被 Git 忽略</td>
+          <td>私人备份</td>
+      </tr>
+      <tr>
+          <td><code>migration/reports/</code></td>
+          <td>检查和迁移报告，已被 Git 忽略</td>
+          <td>排查时查看</td>
+      </tr>
+  </tbody>
+</table>
+<p><code>static</code> 目录与网址的关系是去掉 <code>static</code> 前缀：</p>
+<pre><code class="language-text">static/img/avatar.jpg        → /img/avatar.jpg
+static/files/example.pdf     → /files/example.pdf
+</code></pre>
+<p>因此网页图片地址不要写成 <code>/static/img/avatar.jpg</code>。</p>
+<h3 id="42-mac-打开文件的小技巧">4.2 Mac 打开文件的小技巧</h3>
+<p>Finder 按 <code>⌘ + Shift + G</code>，输入项目完整路径，就能进入项目目录。</p>
+<p>终端打开文件夹：</p>
+<pre><code class="language-sh">open .
+open content/posts
+open config/_default
+</code></pre>
+<p>如果当前安装了 Typora，可以这样打开文章：</p>
+<pre><code class="language-sh">open -a Typora content/posts/my-first-note/index.md
+</code></pre>
+<p>Markdown、HTML、JSON、TOML 都是纯文本文件。不要用 Word 的富文本格式覆盖它们。Mac 的“文本编辑”使用时应先切到纯文本模式；Typora、Obsidian 或代码编辑器更方便。</p>
+<h3 id="43-检查本机工具">4.3 检查本机工具</h3>
+<pre><code class="language-sh">hugo version
+go version
+git --version
+gh auth status
+.venv/bin/python --version
+</code></pre>
+<p>目前这台 Mac 已经可以构建和推送，不需要每次重装环境。<code>gh</code> 是 GitHub 的命令行登录工具，并非每次写作都要打开的后台。</p>
+<h2 id="五文章头部怎么填写">五、文章头部怎么填写</h2>
+<p>文件最上方两条 <code>---</code> 之间叫 front matter，也就是文章信息。不要删掉这两条分隔线。</p>
+<h3 id="51-常用字段">5.1 常用字段</h3>
+<table>
+  <thead>
+      <tr>
+          <th>字段</th>
+          <th>作用</th>
+          <th>建议</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>title</code></td>
+          <td>显示标题</td>
+          <td>可以用中文</td>
+      </tr>
+      <tr>
+          <td><code>date</code></td>
+          <td>原始发布日期，也影响列表排序</td>
+          <td>北京时间，发布后一般保留</td>
+      </tr>
+      <tr>
+          <td><code>lastmod</code></td>
+          <td>内容最近修改日期</td>
+          <td>更新文章时可手动添加</td>
+      </tr>
+      <tr>
+          <td><code>draft</code></td>
+          <td>是否为草稿</td>
+          <td>写作时 <code>true</code>，发布时 <code>false</code></td>
+      </tr>
+      <tr>
+          <td><code>slug</code></td>
+          <td>新文章网址最后一段</td>
+          <td>用稳定的英文小写和连字符</td>
+      </tr>
+      <tr>
+          <td><code>description</code></td>
+          <td>当前首页摘要，也用于元信息与 RSS 摘要</td>
+          <td>写一两句具体介绍</td>
+      </tr>
+      <tr>
+          <td><code>categories</code></td>
+          <td>分类</td>
+          <td>例如 <code>[&quot;JAVA&quot;]</code>、<code>[&quot;小记&quot;]</code></td>
+      </tr>
+      <tr>
+          <td><code>tags</code></td>
+          <td>标签</td>
+          <td>可有多个，更细分</td>
+      </tr>
+      <tr>
+          <td><code>url</code></td>
+          <td>明确指定完整站内路径</td>
+          <td>新普通文章通常不用；旧文保留原值</td>
+      </tr>
+      <tr>
+          <td><code>aliases</code></td>
+          <td>旧地址跳转到本文</td>
+          <td>真正改网址时使用</td>
+      </tr>
+  </tbody>
+</table>
+<p>YAML 中的 <code>true</code>、<code>false</code> 不用引号。字段名与冒号使用英文符号；列表里的逗号也使用英文逗号。</p>
+<h3 id="52-分类和标签的示例">5.2 分类和标签的示例</h3>
+<pre><code class="language-yaml">categories: [&quot;JAVA&quot;]
+tags: [&quot;Spring&quot;, &quot;学习笔记&quot;]
+</code></pre>
+<p>分类相当于大栏目，标签用于更细的主题。先看网站已有分类，尽量沿用相同名称，避免 <code>JAVA</code>、<code>Java</code>、<code>java学习</code> 混用导致展示不一致。生成地址以 Hugo 实际输出为准。</p>
+<h3 id="53-标题与网址分开维护">5.3 标题与网址分开维护</h3>
+<pre><code class="language-yaml">title: &quot;Java 学习笔记：第一篇&quot;
+slug: &quot;java-study-01&quot;
+</code></pre>
+<p>标题可以修改，<code>slug</code> 尽量保持不变。这样读者收藏的网址、搜索收录和新评论对应关系更稳定。</p>
+<p>本项目新文章的默认规则为 <code>/posts/:slugorcontentbasename/</code>。例如：</p>
+<pre><code class="language-text">content/posts/java-study-01/index.md
+slug: java-study-01
+        ↓
+/posts/java-study-01/
+</code></pre>
+<p>导入旧文章有明确的 <code>url</code>，例如 <code>/2026/05/29/spring/</code>，它优先保留旧路径，不会因为当前新文章规则而自动改成 <code>/posts/</code>。</p>
+<h3 id="54-更新文章与未来时间">5.4 更新文章与未来时间</h3>
+<p>更新正文时可保持 <code>date</code>，补充：</p>
+<pre><code class="language-yaml">lastmod: 2026-12-11T18:30:00+08:00
+</code></pre>
+<p>这里同样只是格式示例，填写实际修改日期即可。</p>
+<p>如果把 <code>date</code> 或 <code>publishDate</code> 设在未来，Hugo 正式构建会先跳过这篇文章。<strong>本仓库没有按分钟自动重建的定时发布任务；到了预定时间，还需要再次触发一次构建，文章才会上线。</strong></p>
+<h3 id="55-隐藏入口与保密不是一回事">5.5 隐藏入口与保密不是一回事</h3>
+<p><code>draft: true</code> 只是控制是否生成网页。仓库是公开的，草稿源文件一旦被 <code>git add</code>、提交并推送，别人仍可能直接在 GitHub 查看源文件。</p>
+<p>需要保密的草稿留在本地或私人存储，不要推送。隐藏首页、从导航移除、文章加密码，都不能代替公开仓库的访问权限控制。</p>
+<h2 id="六markdown-正文怎么写">六、Markdown 正文怎么写</h2>
+<h3 id="61-标题段落和强调">6.1 标题、段落和强调</h3>
+<p>正文一般从 <code>##</code> 开始，因为文章大标题已经由 <code>title</code> 显示：</p>
+<pre><code class="language-markdown">## 一级正文标题
+
+一段正文。段落之间空一行。
+
+### 更细的小标题
+
+这里可以写 **重点内容**，也可以写 `文件名或短命令`。
+</code></pre>
+<p><code>##</code>、<code>###</code> 等标题也用于自动生成文章目录。</p>
+<h3 id="62-代码块">6.2 代码块</h3>
+<p>下面的四个反引号只是为了在手册中展示三个反引号的写法；写文章时复制里面的代码块即可：</p>
+<pre><code class="language-markdown">```python
+print(&quot;Hello, sunempty&quot;)
+```
+</code></pre>
+<p>语言名可以是 <code>python</code>、<code>java</code>、<code>bash</code>、<code>json</code>、<code>yaml</code>、<code>text</code>。当前主题已有代码高亮和复制相关功能；保留代码块，不要把代码仅粘成截图。</p>
+<h3 id="63-链接与站内引用">6.3 链接与站内引用</h3>
+<pre><code class="language-markdown">[Hugo 官网](https://gohugo.io/)
+
+[关于我](/关于/)
+
+[我的另一篇文章](/posts/another-note/)
+</code></pre>
+<p>站内链接使用 <code>/.../</code>，这样本地预览和正式站点会分别使用当前站点的地址。正式文章里不要写 <code>http://localhost:1313/...</code>。</p>
+<p>只有目标页实际存在时才添加该链接，维护检查会报出不存在的本地目标。</p>
+<h3 id="64-列表引用与表格">6.4 列表、引用与表格</h3>
+<pre><code class="language-markdown">- 第一点
+- 第二点
+
+1. 第一步
+2. 第二步
+
+&gt; 引用内容，记得标明来源。
+
+| 项目 | 说明 |
+|---|---|
+| 示例一 | 对应说明 |
+| 示例二 | 对应说明 |
+</code></pre>
+<p>列表与前面的正文之间空一行，中文长段落之间也建议空一行。</p>
+<h3 id="65-当前首页摘要的特殊之处">6.5 当前首页摘要的特殊之处</h3>
+<p>当前首页模板实际使用：有 <code>description</code> 时显示它，没有时截取正文纯文本前约 160 个字符。</p>
+<p>所以修改文章摘要，优先修改：</p>
+<pre><code class="language-yaml">description: &quot;这篇文章具体介绍了什么。&quot;
+</code></pre>
+<p>通用 Hugo 教程会讲 `</p>
+<p><code>，但本项目自定义的首页摘要没有直接使用 </code>.Summary<code>。只加 </code>`，不一定能改变现在首页的摘要效果。</p>
+<h3 id="66-使用-obsidian-时">6.6 使用 Obsidian 时</h3>
+<p>写给 Hugo 的文章应使用标准 Markdown 链接和图片语法。Obsidian 的 <code>[[双链]]</code>、<code>![[图片.png]]</code> 并非本项目默认支持的图片语法，发布前应改成 <code>[文字](路径)</code> 和 <code>![说明](路径)</code>。</p>
+<h2 id="七图片封面和附件怎么放">七、图片、封面和附件怎么放</h2>
+<h3 id="71-推荐文章与图片放在一起">7.1 推荐：文章与图片放在一起</h3>
+<pre><code class="language-text">content/posts/java-study-01/
+├── index.md
+├── cover.jpg
+└── images/
+    ├── step-01.png
+    └── step-02.png
+</code></pre>
+<p>正文引用：</p>
+<pre><code class="language-markdown">![第一步](images/step-01.png)
+![第二步](images/step-02.png)
+</code></pre>
+<p>同目录图片则写 <code>![说明](cover.jpg)</code>。这是 Hugo 的页面包方式，整篇文章移动和备份都比较方便。<a href="https://gohugo.io/content-management/page-bundles/">Hugo 页面包说明</a></p>
+<h3 id="72-截图粘贴后检查文件到底存到了哪里">7.2 截图粘贴后，检查文件到底存到了哪里</h3>
+<p>无论用 Typora 还是 Obsidian，粘贴图片后检查两件事：</p>
+<ol>
+<li>文章文件夹里确实多了对应图片文件。</li>
+<li>Markdown 中生成的是 <code>images/step-01.png</code> 这样的相对路径。</li>
+</ol>
+<p>如果编辑器支持“将插入的图片复制到指定目录”，可设为当前文章目录下的 <code>images</code>；菜单名称会随编辑器版本变化，判断是否设置成功应以最终文件位置和 Markdown 路径为准。</p>
+<p>下面这些路径不适合直接发布：</p>
+<pre><code class="language-text">/Users/你的用户名/Desktop/screenshot.png
+file:///Users/你的用户名/Downloads/picture.jpg
+/var/folders/.../临时截图.png
+</code></pre>
+<p>它们只是你电脑上的位置。访客的电脑没有这些文件，GitHub 也不会自动去你的桌面寻找图片。</p>
+<h3 id="73-文件名与大小写">7.3 文件名与大小写</h3>
+<p>推荐 <code>step-01.png</code>、<code>terminal-output.png</code> 这样的文件名。<code>Screenshot.PNG</code> 和 <code>screenshot.png</code> 在 GitHub 构建环境里可能是两个不同路径，正文必须与真实文件名一致。</p>
+<p>只有改大小写时，Mac 的文件系统有时不会让 Git 正确识别。可用中间文件名：</p>
+<pre><code class="language-sh">git mv content/posts/my-first-note/Screen.PNG content/posts/my-first-note/temp-image.png
+git mv content/posts/my-first-note/temp-image.png content/posts/my-first-note/screen.png
+</code></pre>
+<p>这只是改名示例，按真实文件名使用。</p>
+<h3 id="74-设置文章封面">7.4 设置文章封面</h3>
+<p>先把 <code>cover.jpg</code> 放到文章目录，再在 front matter 增加：</p>
+<pre><code class="language-yaml">featuredImage: &quot;cover.jpg&quot;
+featuredImagePreview: &quot;cover.jpg&quot;
+</code></pre>
+<p><code>featuredImage</code> 用于文章页头图；<code>featuredImagePreview</code> 用于列表封面。当前自定义模板还会识别页面包中的 <code>featured-image</code>、<code>featured-image-preview</code> 命名资源，因此不用封面时也要避免无意使用这些特殊名称。</p>
+<p>只想保持现在简洁的文字列表，可以不设置这两个字段。</p>
+<h3 id="75-公共图片和下载附件">7.5 公共图片和下载附件</h3>
+<p>多个页面要共用的图片可以放在：</p>
+<pre><code class="language-text">static/img/shared/example.png
+</code></pre>
+<p>引用：</p>
+<pre><code class="language-markdown">![示意图](/img/shared/example.png)
+</code></pre>
+<p>文章自己的 PDF 等附件也可以与 <code>index.md</code> 放在同一页面包内，再写相对链接；全站共用的附件可放 <code>static/files/</code>：</p>
+<pre><code class="language-markdown">[下载资料](/files/example.pdf)
+</code></pre>
+<p>大视频建议使用合适的外部视频或对象存储服务，再在文章里链接。日常截图尽量裁掉无关区域、压缩到清晰且合理的大小；迁移图片已经占用一定仓库空间，不必把所有桌面截图原图无筛选地放进仓库。</p>
+<h3 id="76-图片怎样跟文章一起上传">7.6 图片怎样跟文章一起上传</h3>
+<p>如果图片在文章目录，发布时执行：</p>
+<pre><code class="language-sh">git add -- content/posts/my-first-note
+</code></pre>
+<p>就会把文章和该目录下的新图片一起加入本次提交。若图片放在 <code>static/</code>，还要把对应图片路径加入 Git，例如：</p>
+<pre><code class="language-sh">git add -- content/posts/my-first-note static/img/shared/example.png
+</code></pre>
+<p>推送前看 <code>git diff --cached --stat</code>，确认列表里同时有 Markdown 和新增图片。</p>
+<h2 id="八草稿本地预览和正式检查">八、草稿、本地预览和正式检查</h2>
+<h3 id="81-本地预览与正式网站互不等同">8.1 本地预览与正式网站互不等同</h3>
+<p>预览命令：</p>
+<pre><code class="language-sh">hugo server --bind 127.0.0.1 --port 1313 --environment production --renderToMemory --disableFastRender -D
+</code></pre>
+<p>停止预览：在运行该命令的终端按 <strong>Control + C</strong>。不要把 <code>Control</code> 与 Mac 的 <code>Command</code> 混淆。</p>
+<p>想预览未来日期的内容，再加 <code>-F</code>。<code>-D</code> 不包含“显示未来内容”的含义：</p>
+<pre><code class="language-sh">hugo server --bind 127.0.0.1 --port 1313 --environment production --renderToMemory --disableFastRender -D -F
+</code></pre>
+<p><code>content/posts/hello-world.md</code> 是主题自带草稿示例，开启 <code>-D</code> 时可能看到它；正式构建不会发布这篇草稿。</p>
+<h3 id="82-两种检查模式">8.2 两种检查模式</h3>
+<p><strong>日常维护：</strong></p>
+<pre><code class="language-sh">hugo --environment production --gc --minify --cleanDestinationDir --panicOnWarning
+.venv/bin/python scripts/verify_site.py --maintenance
+</code></pre>
+<p>日常模式仍会检查当前网站的本地链接、图片文件目标、旧网址映射、同域跳转、搜索中的旧网址、RSS 标识和 sitemap。它允许你有意修改迁移文章或 About 的文字，不再把这些维护动作与最初的 WordPress 快照强行比较。</p>
+<p><strong>回查当初的迁移完整性：</strong></p>
+<pre><code class="language-sh">.venv/bin/python scripts/verify_site.py
+</code></pre>
+<p>不带 <code>--maintenance</code> 时保留完整迁移审计：本机有原始快照和媒体清单时，还会对比旧正文、代码块、图片数量与原始媒体校验值。</p>
+<p>你主动修改旧文章、About 或旧图片以后，迁移审计可能提示 <code>article text changed</code> 或 <code>media checksum mismatch</code>，这是与原始快照存在差异。日常发布使用维护模式；如果不是自己有意修改的差异，再检查是否误改。</p>
+<p>报告保存在 <code>migration/reports/site-validation.json</code>。报告的 <code>mode</code> 会标明本次是哪种模式，<code>errors</code> 中有具体出错页面和原因。</p>
+<p>维护模式不是“忽略所有问题”：缺失图片、断开的站内链接和被破坏的旧路径仍然会失败。</p>
+<h3 id="83-为什么要做正式构建">8.3 为什么要做正式构建</h3>
+<p>本地带 <code>-D</code>、<code>-F</code> 的预览可能显示正式站不会发布的内容。正式检查应不带这两个选项，并使用 <code>--cleanDestinationDir</code> 清掉上次构建留下的旧页面。<a href="https://gohugo.io/getting-started/usage/">Hugo 构建与草稿说明</a></p>
+<p><code>--cleanDestinationDir</code> 作用于构建输出目录 <code>public/</code>，不要把输出目录指定成你的源代码目录、桌面或其他存放原始文件的位置。</p>
+<h3 id="84-为什么不把-public-手动上传">8.4 为什么不把 <code>public/</code> 手动上传</h3>
+<p>本仓库通过 GitHub Actions 从源文件构建。平时推送 <code>content/</code>、<code>static/</code>、<code>config/</code>、<code>data/</code> 等实际源文件即可，<code>public/</code> 已被 Git 忽略。</p>
+<p>直接改 <code>public/index.html</code> 会在下一次构建时被覆盖；它不适合作为文章原稿或长期修改位置。</p>
+<h2 id="九git-保存推送和上线">九、Git 保存、推送和上线</h2>
+<h3 id="91-四个命令分别做什么">9.1 四个命令分别做什么</h3>
+<table>
+  <thead>
+      <tr>
+          <th>命令</th>
+          <th>作用</th>
+          <th>是否已经上线</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>编辑器保存</td>
+          <td>把编辑内容写到本地文件</td>
+          <td>否</td>
+      </tr>
+      <tr>
+          <td><code>git add</code></td>
+          <td>选定本次要保存的文件</td>
+          <td>否</td>
+      </tr>
+      <tr>
+          <td><code>git commit</code></td>
+          <td>在本地创建一个版本记录</td>
+          <td>否</td>
+      </tr>
+      <tr>
+          <td><code>git push origin HEAD:main</code></td>
+          <td>把本地提交上传到远端 main</td>
+          <td>开始触发发布</td>
+      </tr>
+      <tr>
+          <td>Actions 的 build、deploy 都成功</td>
+          <td>网站构建并部署完成</td>
+          <td>是，随后检查实际页面</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="92-每次只提交本次需要的内容">9.2 每次只提交本次需要的内容</h3>
+<p>推荐先看：</p>
+<pre><code class="language-sh">git status --short
+git diff --stat
+</code></pre>
+<p>选定文件之后再看：</p>
+<pre><code class="language-sh">git diff --cached --stat
+git diff --cached
+</code></pre>
+<p><code>git add .</code> 会把整个项目中符合条件的修改一起选入，新手维护时优先使用具体路径。文章目录、页面文件、友链图片按本次实际修改选择即可。</p>
+<p><code>assets/jsconfig.json</code> 是目前已经被 Git 跟踪的编辑器辅助文件，Hugo 可能根据本机主题路径更新它。它的 <code>M</code> 不等于你修改了博客功能；日常发文章一般不需要把它一起提交。<code>.gitignore</code> 也不会自动停止跟踪已经被跟踪的文件。</p>
+<h3 id="93-登录-github">9.3 登录 GitHub</h3>
+<p>先确认当前账号：</p>
+<pre><code class="language-sh">gh auth status
+</code></pre>
+<p>这台 Mac 当前使用的是 <code>sun1028sun</code>。若将来登录失效，可按浏览器登录流程重新登录，再配置 Git 凭据：</p>
+<pre><code class="language-sh">gh auth login --hostname github.com --git-protocol https --web
+gh auth setup-git
+</code></pre>
+<p>浏览器里确认登录正确账号即可。命令行 HTTPS 推送不是直接填 GitHub 网页密码；按 GitHub CLI 的登录流程操作。<a href="https://cli.github.com/manual/gh_auth_login">GitHub CLI 登录说明</a></p>
+<p>不要把访问令牌写进文章、配置文件、推送地址或截图。正常凭据由登录工具保存。</p>
+<h3 id="94-看懂-actions">9.4 看懂 Actions</h3>
+<p>发布工作流名字是 <strong>Hugo build and deploy</strong>，包含两个主要任务：</p>
+<ul>
+<li><strong>build</strong>：下载源码与依赖、运行 Hugo、检查站内链接和媒体、准备 Pages 文件。</li>
+<li><strong>deploy</strong>：把 build 产物部署到 GitHub Pages。</li>
+</ul>
+<p>黄色或运行图标表示尚未结束；红色表示失败；绿色表示这次任务成功。某次失败不会自动让上一版成功发布的页面变成这次的新内容。</p>
+<p>点进失败的任务，再展开红色的步骤，读取第一条真正的错误。可把步骤名和报错文本复制给我排查，不必重新改域名。</p>
+<h3 id="95-可选终端查看发布状态">9.5 可选：终端查看发布状态</h3>
+<pre><code class="language-sh">gh run list --repo sun1028sun/sun1028sun.github.io --workflow deploy.yml --limit 5
+</code></pre>
+<p>想在浏览器直接查看，使用本章开头的 Actions 链接就够了。</p>
+<h3 id="96-直接在-github-网页改小内容">9.6 直接在 GitHub 网页改小内容</h3>
+<p>临时修正一个错别字时，也可以在仓库中打开对应源文件，点击编辑，修改后使用 <strong>Commit changes</strong> 提交到 <code>main</code>。这同样会触发 Actions。</p>
+<p>网页新增文件时，在文件名中填写完整仓库相对路径，例如 <code>content/posts/web-edit-note/index.md</code>。图片还需要上传到对应目录，保持 Markdown 引用路径一致。</p>
+<p>网页端修改之后，回到这台 Mac 写作前先运行：</p>
+<pre><code class="language-sh">git pull --ff-only origin main
+</code></pre>
+<p>避免本地仍基于旧版本继续推送。</p>
+<h2 id="十首页及个人资料">十、首页及个人资料</h2>
+<p>主要编辑 <code>config/_default/params.toml</code>。TOML 使用 <code>键 = 值</code>，与文章头部 YAML 的 <code>键: 值</code> 不同。</p>
+<h3 id="101-首页头像名字名言">10.1 首页头像、名字、名言</h3>
+<p>找到现有的 <code>[home.profile]</code>，修改其中的字段，不要在文件末尾再创建一个重复的 <code>[home.profile]</code>：</p>
+<pre><code class="language-toml">[home.profile]
+  enable = true
+  gravatarEmail = &quot;&quot;
+  avatarURL = &quot;/img/avatar.jpg&quot;
+  avatarMenu = &quot;about&quot;
+  title = &quot;sunempty&quot;
+  subtitle = &quot;Keep Fighting.&quot;
+  typeit = true
+  social = true
+  disclaimer = &quot;&quot;
+</code></pre>
+<table>
+  <thead>
+      <tr>
+          <th>想改什么</th>
+          <th>改哪里</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>首页中间的名字</td>
+          <td><code>home.profile.title</code></td>
+      </tr>
+      <tr>
+          <td>打字机名言</td>
+          <td><code>home.profile.subtitle</code></td>
+      </tr>
+      <tr>
+          <td>关闭名言打字效果</td>
+          <td><code>home.profile.typeit = false</code></td>
+      </tr>
+      <tr>
+          <td>隐藏首页社交图标</td>
+          <td><code>home.profile.social = false</code></td>
+      </tr>
+      <tr>
+          <td>换头像</td>
+          <td>放入新图片，再修改 <code>avatarURL</code></td>
+      </tr>
+      <tr>
+          <td>点击头像的去向</td>
+          <td><code>avatarMenu</code> 对应菜单项标识，当前为 <code>about</code></td>
+      </tr>
+  </tbody>
+</table>
+<p>换头像最稳妥的方式是保存为新文件，例如 <code>static/img/avatar-v2.png</code>，配置为 <code>/img/avatar-v2.png</code>。真实文件是 PNG 时就使用 <code>.png</code>，不要只把扩展名改成 <code>.jpg</code>。使用新文件名也方便区分浏览器缓存。</p>
+<h3 id="102-左上角博客名">10.2 左上角博客名</h3>
+<p>找到：</p>
+<pre><code class="language-toml">[header.title]
+  name = &quot;_sun_empty's blog&quot;
+  typeit = true
+</code></pre>
+<p>修改 <code>name</code> 就是改左上角文字；<code>typeit</code> 控制这里的打字效果，与首页名言的打字效果是两处设置。</p>
+<h3 id="103-文章作者与联系方式">10.3 文章作者与联系方式</h3>
+<p>文章署名：</p>
+<pre><code class="language-toml">[author]
+  name = &quot;sunempty&quot;
+  email = &quot;sz1310272435@163.com&quot;
+  link = &quot;/&quot;
+</code></pre>
+<p>社交图标：找到已有 <code>[social]</code> 中对应行修改：</p>
+<pre><code class="language-toml">[social]
+  GitHub = &quot;sun1028sun&quot;
+  QQ = &quot;1310272435&quot;
+  Email = &quot;sz1310272435@163.com&quot;
+  RSS = true
+</code></pre>
+<p>真实文件还有很多其他平台的空配置，通常保留即可。上面的代码只展示常用项，不是要求把整个现有配置段删掉。</p>
+<h3 id="104-首页文章篇数字号和背景">10.4 首页文章篇数、字号和背景</h3>
+<p>首页每页篇数：</p>
+<pre><code class="language-toml">[home.posts]
+  enable = true
+  paginate = 6
+</code></pre>
+<p>保持 <code>enable = true</code> 才会在个人介绍下方显示文章列表。头像、首页名字和名言并不是单独写在一篇“首页文章”里。</p>
+<p>基础字体在 <code>assets/css/_override.scss</code>，当前字号变量为 <code>$global-font-size: 17px;</code>。默认深色由 <code>params.toml</code> 的 <code>defaultTheme = &quot;dark&quot;</code> 控制；每位访客手动选的深浅色会保存在自己的浏览器里。</p>
+<p>一般定制样式放 <code>assets/css/_custom.scss</code> 或 <code>_override.scss</code>，不要去 <code>_vendor/</code> 修改主题源文件，否则后续主题依赖更新时不方便维护。</p>
+<h2 id="十一posts分类标签和归档">十一、Posts、分类、标签和归档</h2>
+<h3 id="111-posts-页面">11.1 Posts 页面</h3>
+<p>顶部 <strong>Posts</strong> 对应 <code>/posts/</code>，由 <code>content/posts/</code> 中的文章自动生成。发布新文章后，它会自动加入文章列表，不需要手动去某个目录页“添加文章链接”。</p>
+<h3 id="112-categories-和-tags">11.2 Categories 和 Tags</h3>
+<p>在文章 front matter 设置：</p>
+<pre><code class="language-yaml">categories: [&quot;小记&quot;]
+tags: [&quot;工具&quot;, &quot;学习笔记&quot;]
+</code></pre>
+<p>构建时会自动生成分类和标签列表。顶部 Categories 对应 <code>/categories/</code>，标签总入口是 <code>/tags/</code>。</p>
+<p>仓库现有 <code>content/categories/</code>、<code>content/tags/</code> 中有为迁移兼容保留的文件，新文章使用一个新标签通常不需要手动建立 <code>_index.md</code>。不要因为“没有这个标签目录”就以为标签不会显示。</p>
+<p>想全面重命名某个分类，要同时处理使用它的文章以及原分类地址的兼容，避免只改一篇造成两个类似分类。</p>
+<h3 id="113-archives-归档">11.3 Archives 归档</h3>
+<p><code>/archives/</code> 由 <code>content/archives.md</code> 和归档模板提供，会自动按文章生成。它与顶部 <code>/posts/</code> 列表是两个入口。</p>
+<p>如果想在导航加 Archives，可按第十六章加一项 <code>url = &quot;/archives/&quot;</code>。</p>
+<h2 id="十二notes-文学笔记">十二、Notes 文学笔记</h2>
+<h3 id="121-现在-notes-页面是怎样组成的">12.1 现在 Notes 页面是怎样组成的</h3>
+<p>顶部 Notes 对应原来的 <code>/说说/</code>，也有 <code>/notes/</code> 别名。入口文件是：</p>
+<pre><code class="language-text">content/pages/wp-170.html
+</code></pre>
+<p>当前 Notes 页面会显示入口页正文和 <code>type: note</code> 的独立笔记列表。现有文学笔记保存在 <code>content/notes/</code>；新笔记按下面的方法新增，不需要写入旧评论数据文件。</p>
+<h3 id="122-新增一条笔记">12.2 新增一条笔记</h3>
+<pre><code class="language-sh">mkdir -p content/notes/my-note
+cp docs/templates/文学笔记模板.md content/notes/my-note/index.md
+open content/notes/my-note
+</code></pre>
+<p>编辑模板：</p>
+<pre><code class="language-yaml">---
+title: &quot;今日随记&quot;
+date: 2026-12-10T20:00:00+08:00
+draft: true
+type: &quot;note&quot;
+url: &quot;/shuoshuo/my-note/&quot;
+hiddenFromHomePage: true
+hiddenFromFeed: true
+description: &quot;今天的一点记录。&quot;
+---
+</code></pre>
+<p><code>type: &quot;note&quot;</code> 是加入当前 Notes 列表的关键。将 <code>my-note</code> 换成新的唯一名字，避免两条笔记使用同一网址。</p>
+<p>正文可写 Markdown，图片同样可放在这条笔记的目录里。预览满意后改为 <code>draft: false</code>，维护检查通过后：</p>
+<pre><code class="language-sh">git add -- content/notes/my-note
+git commit -m &quot;新增：今日随记&quot;
+git push origin HEAD:main
+</code></pre>
+<p>它会出现在 Notes 列表，当前首页主要文章列表与首页 RSS 不会因为这条 <code>notes</code> 目录下的笔记而增加一篇正常文章。</p>
+<h3 id="123-修改-notes-页顶部介绍">12.3 修改 Notes 页顶部介绍</h3>
+<p>编辑 <code>content/pages/wp-170.html</code> 的 JSON 信息块之后，加入或修改 HTML：</p>
+<pre><code class="language-html">&lt;p&gt;在这里收集随笔、诗句和生活片段。&lt;/p&gt;
+</code></pre>
+<p>不要删掉头部的 <code>wordpress_id: 170</code>；当前模板用这个编号识别 Notes 入口并汇总笔记。</p>
+<h2 id="十三friends-友链">十三、Friends 友链</h2>
+<h3 id="131-友链名单在哪里">13.1 友链名单在哪里</h3>
+<p>名单来源：<code>data/friends.json</code>。</p>
+<p>显示模板：<code>layouts/_default/friends.html</code>。</p>
+<p>页面入口：<code>content/pages/wp-172.html</code>，网址是 <code>/youlian/</code>，另有 <code>/friends/</code> 别名。</p>
+<h3 id="132-添加一位朋友">13.2 添加一位朋友</h3>
+<p>先把头像放到：</p>
+<pre><code class="language-text">static/img/friends/new-friend.jpg
+</code></pre>
+<p>然后在 <code>data/friends.json</code> 的数组里新增一个对象：</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;朋友的名字&quot;,
+  &quot;url&quot;: &quot;https://example.com/&quot;,
+  &quot;avatar&quot;: &quot;/img/friends/new-friend.jpg&quot;,
+  &quot;description&quot;: &quot;一句简短的介绍&quot;
+}
+</code></pre>
+<p>真实文件最外层已有 <code>[</code> 和 <code>]</code>。新增后结构应像这样，示例仅展示两个项目：</p>
+<pre><code class="language-json">[
+  {
+    &quot;name&quot;: &quot;原来的朋友&quot;,
+    &quot;url&quot;: &quot;https://example.org/&quot;,
+    &quot;avatar&quot;: &quot;/img/friends/old-friend.jpg&quot;,
+    &quot;description&quot;: &quot;原来的介绍&quot;
+  },
+  {
+    &quot;name&quot;: &quot;新朋友&quot;,
+    &quot;url&quot;: &quot;https://example.com/&quot;,
+    &quot;avatar&quot;: &quot;/img/friends/new-friend.jpg&quot;,
+    &quot;description&quot;: &quot;新的介绍&quot;
+  }
+]
+</code></pre>
+<p>不要用这两个示例项目覆盖完整的 20 条原有名单；只参考格式，在实际文件中增删对应条目。</p>
+<p>JSON 要使用英文双引号；两个对象之间有逗号，最后一个对象后面没有逗号；不能直接写 <code>// 注释</code>。</p>
+<h3 id="133-修改排序和移除">13.3 修改、排序和移除</h3>
+<p>修改对应项目的 <code>name</code>、<code>url</code>、<code>avatar</code>、<code>description</code> 即可。当前模板按 JSON 数组中的顺序显示，所以调整对象位置即可调整展示顺序。</p>
+<p>移除友链时，删除对应完整对象，并处理相邻逗号。头像文件只有确认没有其他地方使用时再删除。</p>
+<p>检查 JSON 语法：</p>
+<pre><code class="language-sh">.venv/bin/python -m json.tool data/friends.json &gt;/dev/null
+</code></pre>
+<p>没有报错表示 JSON 语法可解析；头像路径是否正确还要靠 Hugo 构建和维护检查。</p>
+<h3 id="134-为什么改页面正文没有效果">13.4 为什么改页面正文没有效果</h3>
+<p>当前友链页面的标题“友链”、介绍“山水有相逢，来日皆可期。”以及“交换友链”说明直接写在 <code>layouts/_default/friends.html</code>。</p>
+<p>这个模板没有输出入口页的 <code>.Content</code>，所以只改 <code>content/pages/wp-172.html</code> 的那段正文，当前页面不会跟着改变。</p>
+<p>需要改这些固定文字时，编辑 <code>layouts/_default/friends.html</code> 中对应文字；友链名单仍编辑 JSON。模板中的 <code>{{ ... }}</code> 是 Hugo 语法，不是要显示给读者的正文，改文字时保留其结构。</p>
+<h2 id="十四about-关于页面">十四、About 关于页面</h2>
+<p>当前文件：<code>content/pages/wp-185.html</code>。</p>
+<p>正式地址：<code>/关于/</code>；<code>/about/</code> 是保留的别名入口。</p>
+<h3 id="141-最直接的改法编辑现有-html-正文">14.1 最直接的改法：编辑现有 HTML 正文</h3>
+<p>文件开头 <code>{ ... }</code> 是 JSON front matter。它结束后，才是网页正文。修改 <code>&lt;li&gt;...&lt;/li&gt;</code>、<code>&lt;p&gt;...&lt;/p&gt;</code> 中间的文字，例如：</p>
+<pre><code class="language-html">&lt;ul&gt;
+  &lt;li&gt;这里写你的身份介绍&lt;/li&gt;
+  &lt;li&gt;ID：sunempty&lt;/li&gt;
+  &lt;li&gt;这里写你的学习方向&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;欢迎通过这里的联系方式交流。&lt;/p&gt;
+</code></pre>
+<p>同时可以修改 JSON 头部的 <code>description</code>，更新简介摘要。保留 <code>url</code>、<code>aliases</code>、<code>wordpress_id</code>、<code>type</code> 等关系字段。</p>
+<p>编辑 <code>.html</code> 文件时直接写 <code>## 小标题</code> 不会按 Markdown 自动渲染；HTML 小标题应写 <code>&lt;h2&gt;小标题&lt;/h2&gt;</code>。</p>
+<h3 id="142-如果更习惯-markdown">14.2 如果更习惯 Markdown</h3>
+<p>可以把同一个页面转为 Markdown，但先备份，而且同一时间只保留一个源文件：</p>
+<pre><code class="language-sh">mkdir -p migration/snapshots/manual-before-edit
+cp content/pages/wp-185.html migration/snapshots/manual-before-edit/wp-185.html
+mv content/pages/wp-185.html content/pages/wp-185.md
+</code></pre>
+<p>备份位置已被 Git 忽略，是本机私人副本。不要同时留着 <code>wp-185.html</code> 和 <code>wp-185.md</code>，否则可能产生重复页面。</p>
+<p>将 <code>.md</code> 文件中的内容转换为类似这样：</p>
+<pre><code class="language-markdown">---
+title: &quot;关于&quot;
+date: 2025-01-17T13:12:13+08:00
+lastmod: 2026-12-10T20:00:00+08:00
+draft: false
+url: &quot;/关于/&quot;
+aliases: [&quot;/about/&quot;]
+type: &quot;page&quot;
+wordpress_id: 185
+hiddenFromHomePage: true
+hiddenFromFeed: true
+description: &quot;sunempty 的个人介绍。&quot;
+---
+
+## 关于我
+
+在这里填写真实介绍。
+
+## 联系我
+
+在这里填写准备公开的联系方式。
+</code></pre>
+<p>保留 <code>wp-185</code> 这个文件主体名字，所以现有菜单的 <code>pageRef = &quot;/pages/wp-185&quot;</code> 仍然能找到它。<code>lastmod</code> 使用实际日期。</p>
+<p>发布转换时，把删除的旧 HTML 和新增的 Markdown 一起提交：</p>
+<pre><code class="language-sh">git add -A -- content/pages/wp-185.html content/pages/wp-185.md
+</code></pre>
+<p>运行维护模式检查。完整版迁移审计仍会把新简介与旧简介的差异报告出来，这不妨碍有意更新简介。</p>
+<h2 id="十五guestbook-留言板与评论">十五、Guestbook 留言板与评论</h2>
+<h3 id="151-留言板的介绍文字">15.1 留言板的介绍文字</h3>
+<p>文件：<code>content/pages/wp-179.html</code>。</p>
+<p>地址：<code>/留言板/</code>；另有 <code>/guestbook/</code> 别名。</p>
+<p>在它的 JSON 头部结束后添加正文即可：</p>
+<pre><code class="language-html">&lt;p&gt;欢迎留下你的建议，也欢迎交流学习心得。&lt;/p&gt;
+</code></pre>
+<p>如果希望把这一页也改成 Markdown，可以参考 About 的步骤，但应保持主体文件名 <code>wp-179</code>、<code>wordpress_id: 179</code>、原有 URL 与别名，不能照抄 About 的编号。</p>
+<h3 id="152-目前能不能新增留言">15.2 目前能不能新增留言</h3>
+<p>目前看到的旧留言是静态存档，保存在 <code>data/legacy_comments.json</code>。它们不会自动连回旧 WordPress 数据库，也不会把新留言写入宝塔数据库。</p>
+<p><strong>当前新评论输入功能尚未启用。</strong> 所以如果页面有旧留言但没有输入框，不是发布失败。</p>
+<h3 id="153-可选以后启用-giscus-新评论">15.3 可选：以后启用 giscus 新评论</h3>
+<p>如果你决定启用，可按这个顺序操作：</p>
+<ol>
+<li>在本仓库 Settings → General 的 Features 中启用 Discussions。</li>
+<li>在 Discussions 中准备一个用于评论的分类。</li>
+<li>打开 <a href="https://giscus.app/zh-CN">giscus 官方配置页</a>，按它的要求为该公开仓库安装 giscus 应用并选择分类。安装时只选择实际需要的仓库。</li>
+<li>记录配置页生成的 <code>data-repo-id</code>、<code>data-category</code>、<code>data-category-id</code>。</li>
+<li>修改现有 <code>config/_default/params.toml</code> 中的 <code>[interactiveComments]</code>，填写真实生成的值并启用。</li>
+</ol>
+<pre><code class="language-toml">[interactiveComments]
+  enable = true
+  repo = &quot;sun1028sun/sun1028sun.github.io&quot;
+  repoId = &quot;填写 giscus 生成的 data-repo-id&quot;
+  category = &quot;填写实际分类名称&quot;
+  categoryId = &quot;填写 giscus 生成的 data-category-id&quot;
+</code></pre>
+<p>这些“填写……”是解释文字，不能原样发布。当前仓库的 <code>repoId</code> 已写在配置里，仍应以配置向导核对的结果为准；<code>categoryId</code> 当前为空。</p>
+<p>本项目已经提供加载脚本，不需要把 giscus 生成的整段 <code>&lt;script&gt;</code> 再粘到每篇文章。现有脚本使用特定字符串映射：迁移文章为 <code>wp-编号</code>，新内容为站内路径。保留这些标识，评论才能继续对应同一篇文章。</p>
+<p>启用后本地预览、正式页面都应实测；脚本在评论区接近视口时加载，所以需要滚动到页面底部。新增评论通过 GitHub Discussions 管理，旧 WordPress 评论仍作为独立存档展示。</p>
+<h3 id="154-管理旧评论">15.4 管理旧评论</h3>
+<p>旧评论按 WordPress 编号关联在 <code>data/legacy_comments.json</code>，评论有 ID 和父评论引用。日常不要随意改评论 ID 或 <code>parent</code>；需要删除个别不合适的公开留言时，要同时核对回复关系。</p>
+<h2 id="十六新增页面和导航菜单">十六、新增页面和导航菜单</h2>
+<h3 id="161-新增一个-projects-页面">16.1 新增一个 Projects 页面</h3>
+<pre><code class="language-sh">cp docs/templates/独立页面模板.md content/pages/projects.md
+</code></pre>
+<p>编辑内容，使用唯一网址 <code>/projects/</code>，预览完成后将 <code>draft: true</code> 改为 <code>false</code>。作为独立页面，它通常不需要进入首页文章列表。</p>
+<p>然后在 <code>config/_default/menus.toml</code> 新增：</p>
+<pre><code class="language-toml">[[main]]
+  identifier = &quot;projects&quot;
+  name = &quot;Projects&quot;
+  pageRef = &quot;/pages/projects&quot;
+  weight = 7
+</code></pre>
+<p>构建、检查后同时提交：</p>
+<pre><code class="language-sh">git add -- content/pages/projects.md config/_default/menus.toml
+git commit -m &quot;新增 Projects 页面和导航&quot;
+git push origin HEAD:main
+</code></pre>
+<h3 id="162-菜单字段含义">16.2 菜单字段含义</h3>
+<table>
+  <thead>
+      <tr>
+          <th>字段</th>
+          <th>意思</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>identifier</code></td>
+          <td>菜单项的内部名字，保持唯一</td>
+      </tr>
+      <tr>
+          <td><code>name</code></td>
+          <td>顶部显示文字</td>
+      </tr>
+      <tr>
+          <td><code>pageRef</code></td>
+          <td>指向 Hugo 内容文件的逻辑位置，不写扩展名</td>
+      </tr>
+      <tr>
+          <td><code>url</code></td>
+          <td>直接使用一个网址或站内路径</td>
+      </tr>
+      <tr>
+          <td><code>weight</code></td>
+          <td>菜单排序，当前较小的排前面</td>
+      </tr>
+  </tbody>
+</table>
+<p><code>pageRef</code> 与 <code>url</code> 选一种作为目标即可。迁移页面使用 <code>pageRef</code>，有助于避免中文旧网址与英文菜单名混淆。</p>
+<h3 id="163-当前导航的对应关系">16.3 当前导航的对应关系</h3>
+<table>
+  <thead>
+      <tr>
+          <th>菜单</th>
+          <th>内容来源或目标</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Posts</td>
+          <td><code>/posts/</code>，文章自动列表</td>
+      </tr>
+      <tr>
+          <td>Categories</td>
+          <td><code>/categories/</code>，分类自动列表</td>
+      </tr>
+      <tr>
+          <td>Notes</td>
+          <td><code>/pages/wp-170</code> → <code>/说说/</code></td>
+      </tr>
+      <tr>
+          <td>Friends</td>
+          <td><code>/pages/wp-172</code> → <code>/youlian/</code></td>
+      </tr>
+      <tr>
+          <td>Guestbook</td>
+          <td><code>/pages/wp-179</code> → <code>/留言板/</code></td>
+      </tr>
+      <tr>
+          <td>About</td>
+          <td><code>/pages/wp-185</code> → <code>/关于/</code></td>
+      </tr>
+  </tbody>
+</table>
+<p>只改 <code>name</code> 就是改显示名称，不会改变实际页面地址。不要看到菜单叫 About 就把现有 <code>pageRef</code> 改成不存在的 <code>/pages/about</code>。</p>
+<h2 id="十七搜索与-rss">十七、搜索与 RSS</h2>
+<h3 id="171-搜索">17.1 搜索</h3>
+<p>当前使用站内搜索，数据由 <code>layouts/_default/home.search.json</code> 生成到 <code>/search.json</code>。正常发布新文章后，索引会随构建更新，不需要手动添加搜索记录。</p>
+<p>搜索不到内容时先确认：文章不是草稿、正式部署成功、没有设置 <code>hiddenFromSearch: true</code>，并且浏览器已加载这次部署的新页面。</p>
+<h3 id="172-当前-rss-的实际行为">17.2 当前 RSS 的实际行为</h3>
+<p>当前 RSS 地址为：</p>
+<pre><code class="language-text">https://sun1028.top/index.xml
+</code></pre>
+<p>它由 <code>layouts/partials/sun/rss.xml</code> 等自定义模板提供，当前取 <code>content/posts/</code> 中按日期排序的最近 <strong>30 篇文章</strong>，输出文章标题、链接、日期和简介摘要。</p>
+<p><code>params.toml</code> 虽然还有主题通用的 <code>[feed]</code> 配置，但当前首页 RSS 使用自定义模板；单独修改通用 <code>feed.limit</code> 或 <code>fullText</code>，不会自动替换这套模板的行为。要改 30 篇这个数量，需修改自定义模板中的 <code>first 30</code>，然后检查生成的 <code>public/index.xml</code>。</p>
+<p>当前自定义 RSS 没有额外按 <code>hiddenFromFeed</code> 筛选 <code>posts</code> 中的文章，不要仅靠这个字段期待从当前 RSS 隐藏一篇正常文章。文学笔记位于 <code>notes</code>，已因为 section 不同而不在这份首页文章订阅中。</p>
+<p>旧文章的 RSS GUID 保存在 <code>data/wordpress_guids.json</code>，用于尽量保持迁移前后的条目标识稳定。日常发新文章无需改这个文件。</p>
+<h3 id="173-旧-wordpress-订阅地址">17.3 旧 WordPress 订阅地址</h3>
+<p>原来的 <code>/feed/</code> 与新的 <code>/index.xml</code> 是不同入口。当前纯 GitHub Pages 部署尚未增加专门的 HTTP 301 服务层来兼容旧订阅路径；已有订阅者应更新到 <code>/index.xml</code>。修改文章或恢复旧 WordPress 数据库都不能自动改变这一点。</p>
+<h2 id="十八页脚备案和访问统计">十八、页脚、备案和访问统计</h2>
+<h3 id="181-备案与运行时间">18.1 备案与运行时间</h3>
+<p>编辑 <code>config/_default/params.toml</code> 中已有的 <code>[footer]</code> 与 <code>[footer.siteTime]</code>。</p>
+<p>当前备案显示：<code>鲁ICP备2025140415号</code>，链接指向工信部备案查询。</p>
+<p>网站起始时间保存为：</p>
+<pre><code class="language-toml">[footer.siteTime]
+  enable = true
+  value = &quot;2024-12-05T16:31:03+08:00&quot;
+</code></pre>
+<p>不要因为这次迁移就把起始时间改成今天，否则“本站运行时间”会重新开始计算。页脚结构在 <code>layouts/partials/footer.html</code>。</p>
+<h3 id="182-总访问量与文章阅读量">18.2 总访问量与文章阅读量</h3>
+<p>旧站累计访问量与文章阅读量保存在 <code>data/legacy_stats.json</code>。新访问由 <code>assets/js/visits.js</code> 接入 Vercount，再与历史基数合并显示。</p>
+<p>日常只需保持统计相关配置启用，不用每发一篇文章手动修改计数。新文章没有 WordPress 历史编号，不需要给它编造历史阅读量。</p>
+<p>本地 <code>localhost</code>、<code>127.0.0.1</code> 预览不会发出正式访问统计请求，因此预览中数字不增长是正常的。正式统计也会受服务响应、浏览器扩展、网络和计数规则影响，不应把它当作逐条可审计的服务器访问日志。</p>
+<p>不要为了“更新数字”把历史基数清零。以后真正切换域名或统计服务，应先记录现有累计数据，再设计延续方式。</p>
+<h2 id="十九修改旧文章改链接和删除内容">十九、修改旧文章、改链接和删除内容</h2>
+<h3 id="191-找到旧文章文件">19.1 找到旧文章文件</h3>
+<p>先按标题搜索内容目录。使用编辑器的全局搜索最方便；终端装有 <code>rg</code> 时也可以：</p>
+<pre><code class="language-sh">rg -n '文章标题的一部分' content/posts
+</code></pre>
+<p>找到 <code>content/posts/wp-编号.html</code> 后，修改 JSON 头部后的 HTML 正文。头部的 <code>title</code>、<code>description</code>、<code>lastmod</code> 可以按实际需要更新；<code>url</code> 和 <code>wordpress_id</code> 尽量保持。</p>
+<h3 id="192-如何换旧文章中的一张图片">19.2 如何换旧文章中的一张图片</h3>
+<p>推荐把新图片放入新的 <code>static/img/updates/</code> 路径，更新 HTML 的 <code>&lt;img src=&quot;...&quot;&gt;</code> 引用。这样原媒体文件与旧引用还保留，方便追溯和回滚。</p>
+<pre><code class="language-html">&lt;img src=&quot;/img/updates/new-screenshot.png&quot; alt=&quot;更新后的截图&quot;&gt;
+</code></pre>
+<p>同时把新的图片文件加入 Git，运行维护检查。不要直接删除整个旧 <code>wp-content/uploads</code> 目录。</p>
+<h3 id="193-已发布文章改网址">19.3 已发布文章改网址</h3>
+<p>原则上优先保持旧网址，只修改标题和正文。确实要改时，增加旧路径别名，例如新文章原地址是 <code>/posts/old-note/</code>：</p>
+<pre><code class="language-yaml">slug: &quot;new-note&quot;
+aliases: [&quot;/posts/old-note/&quot;]
+</code></pre>
+<p>Hugo 会生成旧路径到新路径的页面跳转。这里是静态页面跳转，不是能覆盖所有客户端行为的服务器 HTTP 301；RSS 阅读器和第三方客户端的兼容性需另外考虑。<a href="https://gohugo.io/content-management/urls/">Hugo URL 与别名说明</a></p>
+<p>对于 WordPress 迁移文章，还涉及 <code>static/legacy-map.json</code>、旧 RSS GUID、公开评论关联等数据，因此不要只改一个 <code>url</code> 字段就发布。维护检查保留了旧路径保护，避免无意破坏读者已收藏的链接。</p>
+<h3 id="194-删除与下线">19.4 删除与下线</h3>
+<p>新建、尚未发布的文章可以在确认不需要后删除其目录；已经推送的文件删除后，还要把删除记录提交并再次发布。</p>
+<p>已发布的迁移文章不适合直接删掉或仅改成草稿：旧路径映射仍会要求原地址存在。需要下线时，应明确处理旧地址说明页、搜索、RSS 与旧查询映射；这类动作建议单独维护，不要和普通发文章混在一个提交里。</p>
+<p>文件曾经推到公开 GitHub 后，删除当前版本不代表它会从 Git 历史或他人的克隆里消失。敏感内容应在第一次推送前排除。</p>
+<h2 id="二十报错与排查">二十、报错与排查</h2>
+<h3 id="201-文章本地能看到线上没有">20.1 文章本地能看到，线上没有</h3>
+<p>按顺序检查：</p>
+<ol>
+<li><code>draft</code> 是否已经改为 <code>false</code>。</li>
+<li><code>date</code>、<code>publishDate</code> 是否在未来。</li>
+<li>编辑器是否已经保存。</li>
+<li><code>git status</code> 中是否还留着没有提交的文章或图片。</li>
+<li><code>git push origin HEAD:main</code> 是否成功。</li>
+<li>Actions 最新一次 build 与 deploy 是否都成功。</li>
+<li>打开的是否是正式域名，而不是旧标签页或 localhost。</li>
+</ol>
+<p>未来时间不会仅因时钟到了就让旧的静态构建自动改变，需要再触发一次构建。</p>
+<h3 id="202-图片本地正常线上破图">20.2 图片本地正常，线上破图</h3>
+<p>先看 Markdown 的图片路径是否指向桌面或临时目录，再检查图片是否提交，最后核对大小写。</p>
+<pre><code class="language-sh">git status --short
+git ls-files content/posts/my-first-note
+</code></pre>
+<p><code>git ls-files</code> 中没有对应图片时，它可能尚未被 Git 跟踪。图片放在 <code>static/img/a.png</code>，网页路径应写 <code>/img/a.png</code>，不是 <code>/static/img/a.png</code>。</p>
+<h3 id="203-address-already-in-use--端口被占用">20.3 <code>Address already in use</code> / 端口被占用</h3>
+<p>已有预览在运行时，优先继续使用原预览；或者使用另一个端口，例如 1314。不要盲目停止这台电脑所有 Python、Node 或 Hugo 进程。</p>
+<h3 id="204-toml-或-yaml-解析错误">20.4 <code>toml</code> 或 <code>yaml</code> 解析错误</h3>
+<p>按错误中给出的文件和行号检查：引号是否闭合，冒号或等号是否用对，是否用了中文标点，是否重复创建同名 TOML 配置段。</p>
+<p>YAML 例子：<code>title: &quot;标题&quot;</code>。TOML 例子：<code>title = &quot;标题&quot;</code>。JSON 例子：<code>&quot;title&quot;: &quot;标题&quot;</code>。</p>
+<h3 id="205-git-push-提示分支名称不一致">20.5 <code>git push</code> 提示分支名称不一致</h3>
+<p>当前本地分支为 <code>codex/blog-migration</code> 时，使用本手册约定的：</p>
+<pre><code class="language-sh">git push origin HEAD:main
+</code></pre>
+<p>先确认当前分支与准备发布的提交内容，再推送。不要为绕过提示随意强制覆盖远端。</p>
+<h3 id="206-non-fast-forward远端有新提交">20.6 <code>non-fast-forward</code>、远端有新提交</h3>
+<p>表示远端版本与你本地不同，不能直接用本地覆盖。先查看状态，保存好正在编辑的原稿：</p>
+<pre><code class="language-sh">git status
+git log --oneline -5
+git fetch origin
+</code></pre>
+<p>如果本地没有新提交、也没有未提交编辑，可以尝试 <code>git pull --ff-only origin main</code>。若提示存在分叉、冲突或有重叠修改，先停在这里，把状态和报错文本发来处理。<code>git push --force</code> 不是正常发文章的步骤。</p>
+<h3 id="207-nothing-to-commit">20.7 <code>nothing to commit</code></h3>
+<p>没有已暂存的新变化。检查是否忘记保存编辑器文件、是否在正确项目目录、是否执行了对应路径的 <code>git add</code>。不是要重新建仓库。</p>
+<h3 id="208-github-身份验证失败">20.8 GitHub 身份验证失败</h3>
+<p>先执行 <code>gh auth status</code>。确认账号是 <code>sun1028sun</code>，需要时按第九章重新浏览器登录。不要把错误当成 Hugo 构建问题，也不要把网页密码直接写进终端命令。</p>
+<h3 id="209-本地检查出现-article-text-changed">20.9 本地检查出现 <code>article text changed</code></h3>
+<p>如果你主动修改了旧文章或 About，日常发布应使用 <code>--maintenance</code>。如果不记得修改过该文，查看 <code>git diff</code>，确认有没有误改。</p>
+<p>若报的是 <code>missing local target</code>、<code>missing legacy URL</code>、<code>missing from search index</code>，维护模式也不会跳过，应修正实际缺失或错误路径。</p>
+<h3 id="2010-线上页面仍是旧内容">20.10 线上页面仍是旧内容</h3>
+<p>先检查最新部署对应的提交和状态，再尝试 Mac 的 <code>⌘ + Shift + R</code> 强制刷新。日常更新一篇文章通常不需要重新等待域名解析。</p>
+<p>若再次出现旧服务器的宝塔停站页，或不同网络返回不同网站，应比对 DNS 与实际响应服务器。不要仅根据一个浏览器页面就反复改 A 记录、移除域名或关闭 HTTPS。</p>
+<h3 id="2011-浏览器仍显示不安全">20.11 浏览器仍显示“不安全”</h3>
+<p>先确认是正式 HTTPS 地址以及 GitHub Pages 的证书状态。Chrome 如果此前放行过证书错误，普通窗口可能保留异常状态；无痕窗口可以用于对照测试。不要为消除标记关闭证书验证或放行不安全内容。</p>
+<h3 id="2012-public-有旧页面或者草稿被误以为已发布">20.12 <code>public/</code> 有旧页面，或者草稿被误以为已发布</h3>
+<p>确认查看的是哪次构建输出。正式构建按本手册使用 <code>--cleanDestinationDir</code>，并且不带 <code>-D</code>、<code>-F</code>。日常预览使用 <code>--renderToMemory</code>，减少把预览产物与正式检查目录混用的机会。</p>
+<h2 id="二十一误改恢复与版本回退">二十一、误改恢复与版本回退</h2>
+<h3 id="211-先看变化不急着恢复">21.1 先看变化，不急着恢复</h3>
+<pre><code class="language-sh">git status --short
+git diff -- content/posts/my-first-note/index.md
+git diff --cached --stat
+</code></pre>
+<p>需要恢复前，先把当前文件另存一份到私人位置，避免把还想保留的新文字一起丢掉。</p>
+<h3 id="212-只是错误地加入了暂存区">21.2 只是错误地加入了暂存区</h3>
+<pre><code class="language-sh">git restore --staged -- content/posts/my-first-note/index.md
+</code></pre>
+<p>它只把文件从这次准备提交的列表里移出来，工作目录中的编辑内容仍保留。图片等其他文件也要分别核对是否需要取消暂存。</p>
+<h3 id="213-丢弃某个已跟踪文件尚未提交的编辑">21.3 丢弃某个已跟踪文件尚未提交的编辑</h3>
+<p><strong>下面这条会丢弃这个文件的未暂存编辑，先确认确实不要这些文字：</strong></p>
+<pre><code class="language-sh">git restore -- content/posts/my-first-note/index.md
+</code></pre>
+<p>它不是“保存”命令。新建且未被 Git 跟踪的文件也不是用这条命令恢复。</p>
+<h3 id="214-已经发布了错误的一次提交">21.4 已经发布了错误的一次提交</h3>
+<p>先查看提交记录：</p>
+<pre><code class="language-sh">git log --oneline -10
+</code></pre>
+<p>确认要撤销的提交后，用 <code>git revert</code> 创建一个相反的提交，再重新构建、检查并推送。例如把下面的 <code>提交编号</code> 换成真实编号：</p>
+<pre><code class="language-sh">git revert 提交编号
+hugo --environment production --gc --minify --cleanDestinationDir --panicOnWarning
+.venv/bin/python scripts/verify_site.py --maintenance
+git push origin HEAD:main
+</code></pre>
+<p>一次提交可能包含多篇文章或配置，应先看它到底改了什么。出现冲突时先停下处理。恢复默认网页历史一般不需要 <code>reset --hard</code> 和强制推送。</p>
+<h2 id="二十二换电脑与备份">二十二、换电脑与备份</h2>
+<h3 id="221-新电脑恢复项目">22.1 新电脑恢复项目</h3>
+<p>先准备 Git、Hugo Extended 0.152.2、与项目兼容的 Go，以及 Python 3.11 或以上版本。Hugo 与主题版本以本仓库固定组合为准；本机能正常用时，不要为了写文章每天升级它们。</p>
+<p>Hugo 对应版本下载页：<a href="https://github.com/gohugoio/hugo/releases/tag/v0.152.2">v0.152.2 官方发布</a>。Go 下载与历史版本可在 <a href="https://go.dev/dl/">Go 官方下载页</a> 找到。安装后用 <code>hugo version</code>、<code>go version</code> 确认。</p>
+<p>然后克隆仓库：</p>
+<pre><code class="language-sh">git clone https://github.com/sun1028sun/sun1028sun.github.io.git
+cd sun1028sun.github.io
+</code></pre>
+<p><strong>这是新电脑或新目录的操作，不要在这台 Mac 已有的 blog 目录里再次克隆一层同名项目。</strong> 新克隆通常位于本地 <code>main</code>，与目前这台 Mac 的分支名字可以不同。</p>
+<p>创建本机检查环境：</p>
+<pre><code class="language-sh">python3 -m venv .venv
+.venv/bin/python -m pip install -r scripts/requirements.txt
+</code></pre>
+<p>使用本手册的预览、构建与维护检查命令。要推送时，再配置该电脑自己的 GitHub 登录。</p>
+<h3 id="222-哪些内容-github-不会替你备份">22.2 哪些内容 GitHub 不会替你备份</h3>
+<p>GitHub 能保存已经提交并成功推送的源文件、文章和图片。以下内容还需要另外保存：</p>
+<ul>
+<li>没有提交或只在本地 commit、尚未 push 的编辑。</li>
+<li>未公开的草稿与素材原图。</li>
+<li>被 Git 忽略的 <code>migration/inbox/</code>、<code>migration/reports/</code>、<code>migration/snapshots/</code>。</li>
+<li>原 WordPress 的完整网站备份与数据库备份。</li>
+<li>编辑器自己的配置、账号凭据与本机环境。</li>
+</ul>
+<p>可定期把整个工作目录及原始迁移备份复制到自己的私人备份盘。数据库导出、完整 WordPress 备份、凭据等不要用公开仓库保存。</p>
+<h3 id="223-主题升级">22.3 主题升级</h3>
+<p>当前 FixIt 模块版本固定，更新工作流为手动运行。<code>hugo mod get -u</code>、升级 Hugo、修改工作流版本都是维护任务，不是发文章的必需步骤。升级前先保留可恢复版本，在本地验证页面、搜索、图片和旧网址，再发布。</p>
+<h2 id="二十三查找文件与常用命令">二十三、查找文件与常用命令</h2>
+<h3 id="231-我想改速查">23.1 “我想改……”速查</h3>
+<table>
+  <thead>
+      <tr>
+          <th>我想改什么</th>
+          <th>优先打开</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>写新文章</td>
+          <td><code>content/posts/英文目录/index.md</code></td>
+      </tr>
+      <tr>
+          <td>修改旧文章</td>
+          <td>按标题查 <code>content/posts/wp-编号.html</code></td>
+      </tr>
+      <tr>
+          <td>添加文学笔记</td>
+          <td><code>content/notes/英文目录/index.md</code>，类型设 <code>note</code></td>
+      </tr>
+      <tr>
+          <td>添加友链</td>
+          <td><code>data/friends.json</code> + 头像文件</td>
+      </tr>
+      <tr>
+          <td>修改友链页固定标题与说明</td>
+          <td><code>layouts/_default/friends.html</code></td>
+      </tr>
+      <tr>
+          <td>改 About</td>
+          <td><code>content/pages/wp-185.html</code>，或自行转换后的同名 <code>.md</code></td>
+      </tr>
+      <tr>
+          <td>改 Guestbook 顶部介绍</td>
+          <td><code>content/pages/wp-179.html</code></td>
+      </tr>
+      <tr>
+          <td>改 Notes 顶部介绍</td>
+          <td><code>content/pages/wp-170.html</code></td>
+      </tr>
+      <tr>
+          <td>改首页名字、头像、名言</td>
+          <td><code>config/_default/params.toml</code> 的 <code>home.profile</code></td>
+      </tr>
+      <tr>
+          <td>改左上角博客名</td>
+          <td>同文件的 <code>header.title</code></td>
+      </tr>
+      <tr>
+          <td>改作者署名</td>
+          <td>同文件的 <code>author</code></td>
+      </tr>
+      <tr>
+          <td>改社交账号</td>
+          <td>同文件的 <code>social</code></td>
+      </tr>
+      <tr>
+          <td>改导航文字、顺序或加项目页</td>
+          <td><code>config/_default/menus.toml</code></td>
+      </tr>
+      <tr>
+          <td>改全站标题或正式域名</td>
+          <td><code>config/_default/hugo.toml</code></td>
+      </tr>
+      <tr>
+          <td>改字号与基础变量</td>
+          <td><code>assets/css/_override.scss</code></td>
+      </tr>
+      <tr>
+          <td>改自定义布局样式</td>
+          <td><code>assets/css/_custom.scss</code></td>
+      </tr>
+      <tr>
+          <td>改备案与运行时间</td>
+          <td><code>params.toml</code> 的 <code>footer</code> 相关段</td>
+      </tr>
+      <tr>
+          <td>检查访问统计逻辑</td>
+          <td><code>assets/js/visits.js</code>、<code>data/legacy_stats.json</code></td>
+      </tr>
+      <tr>
+          <td>启用新评论</td>
+          <td><code>params.toml</code> 的 <code>interactiveComments</code> + GitHub/giscus 配置</td>
+      </tr>
+      <tr>
+          <td>改当前 RSS 输出数量</td>
+          <td><code>layouts/partials/sun/rss.xml</code></td>
+      </tr>
+      <tr>
+          <td>看发布为何失败</td>
+          <td>GitHub Actions 最新一次工作流日志</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="232-每次发布前的最后核对">23.2 每次发布前的最后核对</h3>
+<ul>
+<li><input disabled="" type="checkbox"> 标题、日期、摘要已经填好，<code>draft</code> 已改为 <code>false</code>。</li>
+<li><input disabled="" type="checkbox"> 图片都在项目内，路径和大小写正确。</li>
+<li><input disabled="" type="checkbox"> 本地预览过正文与图片。</li>
+<li><input disabled="" type="checkbox"> 正式 Hugo 构建与维护检查通过。</li>
+<li><input disabled="" type="checkbox"> <code>git diff --cached --stat</code> 中包含本次所需文章、图片与配置。</li>
+<li><input disabled="" type="checkbox"> 没有把私人草稿、备份或凭据选入公开提交。</li>
+<li><input disabled="" type="checkbox"> 本地提交后已成功推送到远端 <code>main</code>。</li>
+<li><input disabled="" type="checkbox"> Actions 的 build、deploy 都成功，并看过正式网页。</li>
+</ul>
+<h3 id="233-可复制模板">23.3 可复制模板</h3>
+<ul>
+<li><a href="templates/%E6%96%B0%E6%96%87%E7%AB%A0%E6%A8%A1%E6%9D%BF.md">新文章模板</a></li>
+<li><a href="templates/%E6%96%87%E5%AD%A6%E7%AC%94%E8%AE%B0%E6%A8%A1%E6%9D%BF.md">文学笔记模板</a></li>
+<li><a href="templates/%E7%8B%AC%E7%AB%8B%E9%A1%B5%E9%9D%A2%E6%A8%A1%E6%9D%BF.md">独立页面模板</a></li>
+</ul>
+<h3 id="234-进一步查阅">23.4 进一步查阅</h3>
+<p>本手册中的文件位置与功能说明以当前项目源码为依据。查通用行为时可参照：</p>
+<ul>
+<li><a href="https://gohugo.io/getting-started/usage/">Hugo 基本使用与构建</a></li>
+<li><a href="https://gohugo.io/content-management/page-bundles/">Hugo 页面包</a></li>
+<li><a href="https://gohugo.io/content-management/front-matter/">Hugo front matter</a></li>
+<li><a href="https://gohugo.io/content-management/urls/">Hugo URL 与别名</a></li>
+<li><a href="https://cli.github.com/manual/gh_auth_login">GitHub CLI 登录</a></li>
+<li><a href="https://giscus.app/zh-CN">giscus 配置</a></li>
+</ul>
+<p>网上教程可能针对其他 Hugo 或主题版本。遇到与本手册不一致的写法，先以这套项目的固定版本、实际模板和构建结果为准。</p>
+  </main>
+</div>
+</body>
+</html>

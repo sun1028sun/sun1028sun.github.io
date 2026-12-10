@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Fail the build for broken local URLs, missing article pages or changed code blocks."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -9,6 +10,14 @@ from urllib.parse import unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 from bs4 import BeautifulSoup
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument(
+    "--maintenance",
+    action="store_true",
+    help="Check the current site without comparing intentional edits against WordPress migration snapshots and original media checksums.",
+)
+args = parser.parse_args()
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
@@ -89,7 +98,8 @@ if mapping_file.exists():
 # Available locally during migration; CI still performs all public-file checks.
 audited_articles = 0
 audited_code_blocks = 0
-for name in ("posts", "pages"):
+snapshot_names = () if args.maintenance else ("posts", "pages")
+for name in snapshot_names:
     snapshot = ROOT / f"migration/inbox/{name}.json"
     if not snapshot.exists():
         continue
@@ -122,7 +132,7 @@ for name in ("posts", "pages"):
 manifest_file = ROOT / "migration/reports/media-manifest.json"
 verified_media = 0
 media_failures = []
-if manifest_file.exists():
+if manifest_file.exists() and not args.maintenance:
     manifest = json.loads(manifest_file.read_text())
     for url, record in manifest.items():
         if not record["ok"]:
@@ -161,7 +171,7 @@ if guid_path.exists():
     except (ET.ParseError, OSError) as error:
         errors.append({"file": "index.xml", "reason": str(error)})
 
-report = {"html_pages": len(html_files), "checked_local_links": checked_links, "checked_redirects": checked_redirects, "checked_image_references": checked_images, "original_records_audited": audited_articles, "code_blocks_audited": audited_code_blocks, "media_checksums_verified": verified_media, "external_media_remaining": sorted(external_media), "media_download_failures": media_failures, "errors": errors}
+report = {"mode": "maintenance" if args.maintenance else "migration-audit", "html_pages": len(html_files), "checked_local_links": checked_links, "checked_redirects": checked_redirects, "checked_image_references": checked_images, "original_records_audited": audited_articles, "code_blocks_audited": audited_code_blocks, "media_checksums_verified": verified_media, "external_media_remaining": sorted(external_media), "media_download_failures": media_failures, "errors": errors}
 report_dir = ROOT / "migration/reports"
 report_dir.mkdir(parents=True, exist_ok=True)
 (report_dir / "site-validation.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
@@ -170,4 +180,7 @@ if errors:
     print(f"FAIL: {len(errors)} errors", file=sys.stderr)
     print(json.dumps(errors[:30], ensure_ascii=False, indent=2), file=sys.stderr)
     sys.exit(1)
-print("PASS: local links, original URLs, article fidelity, media checksums, RSS and sitemap")
+if args.maintenance:
+    print("PASS: local links, original URLs, redirects, RSS identifiers and sitemap (maintenance mode; migration fidelity audit skipped)")
+else:
+    print("PASS: local links, original URLs, article fidelity, media checksums, RSS and sitemap")

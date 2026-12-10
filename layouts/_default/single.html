@@ -27,7 +27,7 @@
     {{- dict "Content" $content "Password" $params.password "Message" $params.message | partial "plugin/fixit-encryptor.html" -}}
 
     {{- /* Comment */ -}}
-    {{- if eq .Params.wordpress_id 170 -}}
+    {{- if eq (string .Params.wordpress_id) "170" -}}
       <section class="restored-notes" aria-label="文学笔记列表">
         {{ range (where site.RegularPages "Type" "note").ByDate.Reverse }}
           <p><time>{{ .Date.Format "2006-01-02" }}</time> · <a href="{{ .RelPermalink }}">{{ .Title }}</a></p>

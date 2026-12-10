@@ -14,7 +14,7 @@ sunempty 的个人 Hugo 博客，记录 Web 安全、CTF、技术学习与生活
 Hugo Extended 0.152.2、Go 1.24.4。
 
 ```sh
-hugo server --bind 127.0.0.1 --port 1313
+hugo server --bind 127.0.0.1 --port 1313 --environment production --renderToMemory --disableFastRender -D
 ```
 
 ## 构建与检查
@@ -22,14 +22,18 @@ hugo server --bind 127.0.0.1 --port 1313
 ```sh
 python3 -m venv .venv
 .venv/bin/pip install -r scripts/requirements.txt
-hugo --gc --minify --cleanDestinationDir --panicOnWarning
-.venv/bin/python scripts/verify_site.py
+hugo --environment production --gc --minify --cleanDestinationDir --panicOnWarning
+.venv/bin/python scripts/verify_site.py --maintenance
 ```
 
 GitHub Actions 对 PR 构建并验证，`main` 更新后部署 Pages。
 
+日常维护使用 `--maintenance`；不带参数时，会在本机迁移快照存在的情况下额外审计旧正文和原始媒体。当前本地分支名与远端 `main` 不同，发布使用 `git push origin HEAD:main`。
+
 ## 维护文档
 
+- [博客使用完整指南：从写文章、放图片到推送发布及各页面维护](docs/博客使用完整指南.md)
+- [完整指南的离线 HTML 阅读版](docs/博客使用完整指南.html)
 - [日常写作](docs/日常写作.md)
 - [迁移、验收与回滚](docs/迁移与回滚.md)
 
