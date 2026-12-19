@@ -1,11 +1,13 @@
 ```
+---
 title: "HTB-Reddish"
-date: 2026-12-119T20:00:00+08:00
+date: 2026-12-19T20:00:00+08:00
 draft: false
-slug: "HTB-Reddish"
-description: "HTB-Reddish 靶机不错"
+slug: "htb-reddish"
+description: "HTB-Reddish 靶机复盘"
 categories: ["HTB"]
 tags: ["学习笔记"]
+---
 ```
 
 ![](asert/Pasted%20image%2020261219104156.png)
