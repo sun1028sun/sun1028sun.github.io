@@ -241,8 +241,6 @@ ntpdate -b -u 10.129.244.95
 
 再重新申请票据。不要一看到 PREAUTH_FAILED 就直接认为密码不对
 
-Pasted image 20261209213214.png
-
 ## 1.4 读取 gMSA 密码
 
 使用初始用户 pentest 直接执行 --gmsa 没有权限读取 gMSA 密码，MS01$ 属于 Domain Secure Servers，这个组拥有读取 gMSA 密码的权限，改用 MS01$：
