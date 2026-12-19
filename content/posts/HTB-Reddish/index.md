@@ -1,4 +1,3 @@
-```
 ---
 title: "HTB-Reddish"
 date: 2026-12-19T18:33:00+08:00
@@ -8,7 +7,6 @@ description: "HTB-Reddish 靶机复盘"
 categories: ["HTB"]
 tags: ["学习笔记"]
 ---
-```
 
 ![](asert/Pasted%20image%2020261219104156.png)
 
